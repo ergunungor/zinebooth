@@ -1,0 +1,100 @@
+{
+  "id": "seasons_contents",
+  "name": {
+    "tr": "Yaşam · İçindekiler",
+    "en": "Living · Contents"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "seasons",
+  "background": "card",
+  "elements": [
+    {
+      "id": "kicker",
+      "type": "text",
+      "style": "seasonMeta",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "İçindekiler",
+        "en": "Contents"
+      },
+      "placeholder": {
+        "tr": "Üst yazı",
+        "en": "Kicker"
+      },
+      "box": {
+        "x": 14,
+        "y": 14,
+        "w": 120,
+        "h": 4
+      }
+    },
+    {
+      "id": "heading",
+      "type": "text",
+      "style": "seasonDisplay",
+      "maxLines": 2,
+      "defaultText": {
+        "tr": "Bu\nsayıda",
+        "en": "In this\nissue"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Heading"
+      },
+      "box": {
+        "x": 14,
+        "y": 22,
+        "w": 120,
+        "h": 36
+      }
+    },
+    {
+      "id": "rule",
+      "type": "rule",
+      "style": "solid",
+      "color": "ink",
+      "weightPt": 0.6,
+      "box": {
+        "x": 14,
+        "y": 64,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "list",
+      "type": "contents",
+      "numberStyle": "seasonContentsNumber",
+      "titleStyle": "seasonContentsTitle",
+      "subtitleStyle": "seasonContentsSub",
+      "rowHeight": 14,
+      "numberWidth": 16,
+      "ruleColor": "line",
+      "placeholder": {
+        "tr": "Başlık yazdığın sayfalar burada sayfa numarasıyla listelenir.",
+        "en": "Pages you give a heading are listed here with their page numbers."
+      },
+      "box": {
+        "x": 14,
+        "y": 70,
+        "w": 120,
+        "h": 112
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "pageNumber",
+      "align": "left",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 196,
+        "w": 60,
+        "h": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "seasons",
+  "name": {
+    "tr": "Yaşam",
+    "en": "Living"
+  },
+  "description": {
+    "tr": "Bağımsız bir yaşam dergisi gibi: zarif serif yazı, kenara kadar fotoğraflar.",
+    "en": "Like an independent lifestyle magazine: elegant serif type, edge-to-edge photos."
+  },
+  "startPages": [
+    "seasons_cover",
+    "seasons_contents",
+    "seasons_full",
+    "seasons_article",
+    "seasons_grid4",
+    "seasons_numbers",
+    "seasons_grid2",
+    "seasons_back"
+  ],
+  "pages": [
+    "seasons_cover",
+    "seasons_contents",
+    "seasons_full",
+    "seasons_article",
+    "seasons_grid2",
+    "seasons_grid4",
+    "seasons_grid6",
+    "seasons_numbers",
+    "seasons_back"
+  ]
+}

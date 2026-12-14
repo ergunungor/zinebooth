@@ -1,0 +1,30 @@
+{
+  "id": "cover",
+  "name": { "tr": "Kapak", "en": "Cover" },
+  "kind": "cover",
+  "format": "a5",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "title", "type": "text", "style": "coverTitle", "autoFill": "issueTitle", "maxLines": 1,
+      "box": { "x": 12, "y": 13, "w": 124, "h": 22 }
+    },
+    {
+      "id": "issueLine", "type": "text", "style": "coverMeta", "autoFill": "issueLine", "maxLines": 1,
+      "box": { "x": 12, "y": 37, "w": 124, "h": 5 }
+    },
+    {
+      "id": "rule", "type": "rule", "color": "ink", "weightPt": 0.75,
+      "box": { "x": 12, "y": 45, "w": 124, "h": 0 }
+    },
+    {
+      "id": "photo", "type": "photo",
+      "box": { "x": 12, "y": 49, "w": 124, "h": 124 }
+    },
+    {
+      "id": "coverLine", "type": "text", "style": "coverLine", "autoFill": "coverSummary", "maxLines": 2,
+      "placeholder": { "tr": "Bu sayıda…", "en": "In this issue…" },
+      "box": { "x": 12, "y": 178, "w": 124, "h": 18 }
+    }
+  ]
+}

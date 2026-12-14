@@ -1,0 +1,117 @@
+{
+  "id": "airmail_cover",
+  "name": {
+    "tr": "Hava Postası · Kapak",
+    "en": "Air Mail · Cover"
+  },
+  "kind": "cover",
+  "format": "a5",
+  "family": "airmail",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "bandTop",
+      "type": "stripes",
+      "colors": [
+        "postalRed",
+        "card",
+        "postalBlue",
+        "card"
+      ],
+      "stripeMm": 2.2,
+      "box": {
+        "x": 10,
+        "y": 10,
+        "w": 128,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "bandBottom",
+      "type": "stripes",
+      "colors": [
+        "postalRed",
+        "card",
+        "postalBlue",
+        "card"
+      ],
+      "stripeMm": 2.2,
+      "box": {
+        "x": 10,
+        "y": 196.5,
+        "w": 128,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "airTitle",
+      "autoFill": "issueTitle",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 17,
+        "w": 124,
+        "h": 16
+      }
+    },
+    {
+      "id": "issueLine",
+      "type": "text",
+      "style": "airMeta",
+      "autoFill": "issueLine",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 35,
+        "w": 90,
+        "h": 4
+      }
+    },
+    {
+      "id": "parAvion",
+      "type": "text",
+      "style": "airMeta",
+      "defaultText": {
+        "tr": "PAR AVION",
+        "en": "PAR AVION"
+      },
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 100,
+        "y": 35,
+        "w": 36,
+        "h": 4
+      }
+    },
+    {
+      "id": "cover",
+      "type": "stamp",
+      "box": {
+        "x": 22,
+        "y": 44,
+        "w": 104,
+        "h": 128,
+        "rotation": -2
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "style": "handNote",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Bu albüme bir not yaz…",
+        "en": "Write a note for this album…"
+      },
+      "box": {
+        "x": 14,
+        "y": 177,
+        "w": 120,
+        "h": 16
+      }
+    }
+  ]
+}

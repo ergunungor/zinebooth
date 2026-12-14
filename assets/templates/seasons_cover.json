@@ -1,0 +1,187 @@
+{
+  "id": "seasons_cover",
+  "name": {
+    "tr": "Yaşam · Kapak",
+    "en": "Living · Cover"
+  },
+  "kind": "cover",
+  "format": "a5",
+  "family": "seasons",
+  "background": "card",
+  "elements": [
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      }
+    },
+    {
+      "id": "scrimTop",
+      "type": "gradient",
+      "from": "top",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 78
+      },
+      "stops": [
+        {
+          "color": "ink",
+          "opacity": 0.45,
+          "at": 0
+        },
+        {
+          "color": "ink",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "scrimBottom",
+      "type": "gradient",
+      "from": "bottom",
+      "box": {
+        "x": -3,
+        "y": 118,
+        "w": 154,
+        "h": 95
+      },
+      "stops": [
+        {
+          "color": "ink",
+          "opacity": 0.6,
+          "at": 0
+        },
+        {
+          "color": "ink",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "seasonMasthead",
+      "autoFill": "issueTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 12,
+        "w": 124,
+        "h": 32
+      }
+    },
+    {
+      "id": "issueLine",
+      "type": "text",
+      "style": "seasonCoverStat",
+      "autoFill": "issueLine",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 47,
+        "w": 62,
+        "h": 4
+      }
+    },
+    {
+      "id": "season",
+      "type": "text",
+      "style": "seasonCoverStat",
+      "autoFill": "season",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 74,
+        "y": 47,
+        "w": 62,
+        "h": 4
+      }
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "style": "seasonCoverHeadline",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Kapak başlığı",
+        "en": "Cover headline"
+      },
+      "box": {
+        "x": 12,
+        "y": 146,
+        "w": 96,
+        "h": 26
+      }
+    },
+    {
+      "id": "subline",
+      "type": "text",
+      "style": "seasonCoverSub",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Bir cümlelik özet…",
+        "en": "A one-line summary…"
+      },
+      "box": {
+        "x": 12,
+        "y": 176,
+        "w": 84,
+        "h": 8
+      }
+    },
+    {
+      "id": "photos",
+      "type": "text",
+      "style": "seasonCoverStat",
+      "autoFill": "photoCountLine",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 184,
+        "w": 40,
+        "h": 4
+      }
+    },
+    {
+      "id": "cities",
+      "type": "text",
+      "style": "seasonCoverStat",
+      "autoFill": "cityCountLine",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 189,
+        "w": 40,
+        "h": 4
+      }
+    },
+    {
+      "id": "extra",
+      "type": "text",
+      "style": "seasonCoverStat",
+      "align": "right",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "1 tramvay",
+        "en": "1 tram"
+      },
+      "box": {
+        "x": 96,
+        "y": 194,
+        "w": 40,
+        "h": 4
+      }
+    }
+  ]
+}

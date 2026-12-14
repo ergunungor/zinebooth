@@ -1,0 +1,12 @@
+{
+  "id": "stamps_2",
+  "name": { "tr": "Pul sayfası · 2", "en": "Stamp page · 2" },
+  "kind": "inner",
+  "format": "a5",
+  "family": "stamps",
+  "background": "paper",
+  "elements": [
+    { "id": "s1", "type": "stamp", "box": { "x": 18, "y": 14, "w": 72, "h": 88, "rotation": -2 } },
+    { "id": "s2", "type": "stamp", "box": { "x": 56, "y": 106, "w": 72, "h": 88, "rotation": 2.5 } }
+  ]
+}

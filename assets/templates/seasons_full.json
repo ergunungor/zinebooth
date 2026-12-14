@@ -1,0 +1,77 @@
+{
+  "id": "seasons_full",
+  "name": {
+    "tr": "Yaşam · Tam sayfa",
+    "en": "Living · Full page"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "seasons",
+  "background": "card",
+  "elements": [
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      }
+    },
+    {
+      "id": "scrimBottom",
+      "type": "gradient",
+      "from": "bottom",
+      "box": {
+        "x": -3,
+        "y": 128,
+        "w": 154,
+        "h": 85
+      },
+      "stops": [
+        {
+          "color": "ink",
+          "opacity": 0.55,
+          "at": 0
+        },
+        {
+          "color": "ink",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "seasonOverHeadline",
+      "toc": "title",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Başlık (isteğe bağlı)",
+        "en": "Title (optional)"
+      },
+      "box": {
+        "x": 14,
+        "y": 164,
+        "w": 120,
+        "h": 24
+      }
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "style": "seasonPhotoLabel",
+      "autoFill": "photoLabel",
+      "photo": "photo",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 194,
+        "w": 100,
+        "h": 4
+      }
+    }
+  ]
+}

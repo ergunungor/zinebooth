@@ -1,0 +1,340 @@
+{
+  "id": "seasons_list",
+  "name": {
+    "tr": "Yaşam · Liste",
+    "en": "Living · List"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "seasons",
+  "background": "card",
+  "elements": [
+    {
+      "id": "number",
+      "type": "text",
+      "style": "seasonListNumber",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "6",
+        "en": "6"
+      },
+      "placeholder": {
+        "tr": "Sayı",
+        "en": "Number"
+      },
+      "box": {
+        "x": 14,
+        "y": 12,
+        "w": 120,
+        "h": 38
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "seasonHeading",
+      "toc": "title",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Listenin başlığı",
+        "en": "List title"
+      },
+      "box": {
+        "x": 14,
+        "y": 54,
+        "w": 120,
+        "h": 16
+      }
+    },
+    {
+      "id": "rule",
+      "type": "rule",
+      "style": "solid",
+      "color": "ink",
+      "weightPt": 0.6,
+      "box": {
+        "x": 14,
+        "y": 80,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "item1",
+      "type": "text",
+      "style": "seasonListItem",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "1 · Madde",
+        "en": "1 · Item"
+      },
+      "box": {
+        "x": 14,
+        "y": 91,
+        "w": 72,
+        "h": 5
+      }
+    },
+    {
+      "id": "note1",
+      "type": "text",
+      "style": "seasonListNote",
+      "align": "right",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "kısa not",
+        "en": "short note"
+      },
+      "box": {
+        "x": 86,
+        "y": 90,
+        "w": 48,
+        "h": 6
+      }
+    },
+    {
+      "id": "r1",
+      "type": "rule",
+      "style": "solid",
+      "color": "line",
+      "weightPt": 0.5,
+      "box": {
+        "x": 14,
+        "y": 100,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "item2",
+      "type": "text",
+      "style": "seasonListItem",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "2 · Madde",
+        "en": "2 · Item"
+      },
+      "box": {
+        "x": 14,
+        "y": 106,
+        "w": 72,
+        "h": 5
+      }
+    },
+    {
+      "id": "note2",
+      "type": "text",
+      "style": "seasonListNote",
+      "align": "right",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "kısa not",
+        "en": "short note"
+      },
+      "box": {
+        "x": 86,
+        "y": 105,
+        "w": 48,
+        "h": 6
+      }
+    },
+    {
+      "id": "r2",
+      "type": "rule",
+      "style": "solid",
+      "color": "line",
+      "weightPt": 0.5,
+      "box": {
+        "x": 14,
+        "y": 115,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "item3",
+      "type": "text",
+      "style": "seasonListItem",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "3 · Madde",
+        "en": "3 · Item"
+      },
+      "box": {
+        "x": 14,
+        "y": 121,
+        "w": 72,
+        "h": 5
+      }
+    },
+    {
+      "id": "note3",
+      "type": "text",
+      "style": "seasonListNote",
+      "align": "right",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "kısa not",
+        "en": "short note"
+      },
+      "box": {
+        "x": 86,
+        "y": 120,
+        "w": 48,
+        "h": 6
+      }
+    },
+    {
+      "id": "r3",
+      "type": "rule",
+      "style": "solid",
+      "color": "line",
+      "weightPt": 0.5,
+      "box": {
+        "x": 14,
+        "y": 130,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "item4",
+      "type": "text",
+      "style": "seasonListItem",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "4 · Madde",
+        "en": "4 · Item"
+      },
+      "box": {
+        "x": 14,
+        "y": 136,
+        "w": 72,
+        "h": 5
+      }
+    },
+    {
+      "id": "note4",
+      "type": "text",
+      "style": "seasonListNote",
+      "align": "right",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "kısa not",
+        "en": "short note"
+      },
+      "box": {
+        "x": 86,
+        "y": 135,
+        "w": 48,
+        "h": 6
+      }
+    },
+    {
+      "id": "r4",
+      "type": "rule",
+      "style": "solid",
+      "color": "line",
+      "weightPt": 0.5,
+      "box": {
+        "x": 14,
+        "y": 145,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "item5",
+      "type": "text",
+      "style": "seasonListItem",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "5 · Madde",
+        "en": "5 · Item"
+      },
+      "box": {
+        "x": 14,
+        "y": 151,
+        "w": 72,
+        "h": 5
+      }
+    },
+    {
+      "id": "note5",
+      "type": "text",
+      "style": "seasonListNote",
+      "align": "right",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "kısa not",
+        "en": "short note"
+      },
+      "box": {
+        "x": 86,
+        "y": 150,
+        "w": 48,
+        "h": 6
+      }
+    },
+    {
+      "id": "r5",
+      "type": "rule",
+      "style": "solid",
+      "color": "line",
+      "weightPt": 0.5,
+      "box": {
+        "x": 14,
+        "y": 160,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "item6",
+      "type": "text",
+      "style": "seasonListItem",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "6 · Madde",
+        "en": "6 · Item"
+      },
+      "box": {
+        "x": 14,
+        "y": 166,
+        "w": 72,
+        "h": 5
+      }
+    },
+    {
+      "id": "note6",
+      "type": "text",
+      "style": "seasonListNote",
+      "align": "right",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "kısa not",
+        "en": "short note"
+      },
+      "box": {
+        "x": 86,
+        "y": 165,
+        "w": 48,
+        "h": 6
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 74,
+        "y": 196,
+        "w": 60,
+        "h": 4
+      }
+    }
+  ]
+}

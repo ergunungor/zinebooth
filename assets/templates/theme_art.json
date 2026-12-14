@@ -1,0 +1,31 @@
+{
+  "id": "art",
+  "name": {
+    "tr": "Sanat",
+    "en": "Art"
+  },
+  "description": {
+    "tr": "Cesur bir sanat dergisi gibi: dev Bodoni rakamlar, kenara taşan fotoğraflar.",
+    "en": "Like a bold art magazine: huge Bodoni numerals, photos that bleed off the page."
+  },
+  "startPages": [
+    "art_cover",
+    "art_day",
+    "art_grid2",
+    "art_full",
+    "art_grid4",
+    "art_numbers",
+    "art_grid6",
+    "art_back"
+  ],
+  "pages": [
+    "art_cover",
+    "art_day",
+    "art_full",
+    "art_grid2",
+    "art_grid4",
+    "art_grid6",
+    "art_numbers",
+    "art_back"
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "seasons_article",
+  "name": {
+    "tr": "Yaşam · Yazı",
+    "en": "Living · Story"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "seasons",
+  "background": "card",
+  "elements": [
+    {
+      "id": "runIssue",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "issueTitle",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 12,
+        "w": 60,
+        "h": 4
+      }
+    },
+    {
+      "id": "runDay",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "tripDay",
+      "photo": "photo",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 74,
+        "y": 12,
+        "w": 60,
+        "h": 4
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "seasonHeading",
+      "toc": "title",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Yazının başlığı",
+        "en": "Story title"
+      },
+      "box": {
+        "x": 14,
+        "y": 24,
+        "w": 120,
+        "h": 22
+      }
+    },
+    {
+      "id": "standfirst",
+      "type": "text",
+      "style": "seasonStandfirst",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Yazıyı açan bir iki cümle…",
+        "en": "A sentence or two to open the story…"
+      },
+      "box": {
+        "x": 14,
+        "y": 50,
+        "w": 120,
+        "h": 16
+      }
+    },
+    {
+      "id": "rule1",
+      "type": "rule",
+      "style": "solid",
+      "color": "ink",
+      "weightPt": 0.6,
+      "box": {
+        "x": 14,
+        "y": 71,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "body",
+      "type": "text",
+      "style": "seasonArticleBody",
+      "columns": 2,
+      "columnGap": 6,
+      "dropCap": 3,
+      "placeholder": {
+        "tr": "Bu sayfanın yazısı. Kısa tut; iki sütuna akar.",
+        "en": "This page's story. Keep it short; it flows into two columns."
+      },
+      "box": {
+        "x": 14,
+        "y": 77,
+        "w": 120,
+        "h": 62
+      }
+    },
+    {
+      "id": "rule2",
+      "type": "rule",
+      "style": "solid",
+      "color": "ink",
+      "weightPt": 0.6,
+      "box": {
+        "x": 14,
+        "y": 145,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "quote",
+      "type": "text",
+      "style": "seasonPullQuote",
+      "maxLines": 4,
+      "placeholder": {
+        "tr": "“Öne çıkan bir cümle.”",
+        "en": "“A line worth pulling out.”"
+      },
+      "box": {
+        "x": 14,
+        "y": 151,
+        "w": 58,
+        "h": 30
+      }
+    },
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": 78,
+        "y": 151,
+        "w": 56,
+        "h": 40
+      }
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "photoLabel",
+      "photo": "photo",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 187,
+        "w": 58,
+        "h": 4
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 74,
+        "y": 196,
+        "w": 60,
+        "h": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "id": "art_numbers",
+  "name": {
+    "tr": "Sanat · Rakamlarla",
+    "en": "Art · In numbers"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "art",
+  "background": "card",
+  "elements": [
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 90
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "artMetaInk",
+      "toc": "title",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Rakamlarla",
+        "en": "In numbers"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "box": {
+        "x": 12,
+        "y": 96,
+        "w": 124,
+        "h": 4
+      }
+    },
+    {
+      "id": "km",
+      "type": "text",
+      "style": "artStatNumber",
+      "autoFill": "distanceKm",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 104,
+        "w": 60,
+        "h": 17
+      }
+    },
+    {
+      "id": "kmLabel",
+      "type": "text",
+      "style": "artStatLabel",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "kilometre",
+        "en": "kilometres"
+      },
+      "box": {
+        "x": 12,
+        "y": 122,
+        "w": 60,
+        "h": 4
+      },
+      "when": {
+        "filled": "km"
+      }
+    },
+    {
+      "id": "early",
+      "type": "text",
+      "style": "artStatNumber",
+      "autoFill": "earliestTime",
+      "maxLines": 1,
+      "box": {
+        "x": 78,
+        "y": 104,
+        "w": 60,
+        "h": 17
+      }
+    },
+    {
+      "id": "earlyLabel",
+      "type": "text",
+      "style": "artStatLabel",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "en erken fotoğraf",
+        "en": "earliest photo"
+      },
+      "box": {
+        "x": 78,
+        "y": 122,
+        "w": 60,
+        "h": 4
+      },
+      "when": {
+        "filled": "early"
+      }
+    },
+    {
+      "id": "late",
+      "type": "text",
+      "style": "artStatNumber",
+      "autoFill": "latestTime",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 134,
+        "w": 60,
+        "h": 17
+      }
+    },
+    {
+      "id": "lateLabel",
+      "type": "text",
+      "style": "artStatLabel",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "en geç fotoğraf",
+        "en": "latest photo"
+      },
+      "box": {
+        "x": 12,
+        "y": 152,
+        "w": 60,
+        "h": 4
+      },
+      "when": {
+        "filled": "late"
+      }
+    },
+    {
+      "id": "photos",
+      "type": "text",
+      "style": "artStatNumber",
+      "autoFill": "photoCount",
+      "maxLines": 1,
+      "box": {
+        "x": 78,
+        "y": 134,
+        "w": 60,
+        "h": 17
+      }
+    },
+    {
+      "id": "photosLabel",
+      "type": "text",
+      "style": "artStatLabel",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "fotoğraf",
+        "en": "photos"
+      },
+      "box": {
+        "x": 78,
+        "y": 152,
+        "w": 60,
+        "h": 4
+      },
+      "when": {
+        "filled": "photos"
+      }
+    },
+    {
+      "id": "cities",
+      "type": "text",
+      "style": "artStatNumber",
+      "autoFill": "cityCount",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 164,
+        "w": 60,
+        "h": 17
+      }
+    },
+    {
+      "id": "citiesLabel",
+      "type": "text",
+      "style": "artStatLabel",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "şehir",
+        "en": "cities"
+      },
+      "box": {
+        "x": 12,
+        "y": 182,
+        "w": 60,
+        "h": 4
+      },
+      "when": {
+        "filled": "cities"
+      }
+    },
+    {
+      "id": "days",
+      "type": "text",
+      "style": "artStatNumber",
+      "autoFill": "dayCount",
+      "maxLines": 1,
+      "box": {
+        "x": 78,
+        "y": 164,
+        "w": 60,
+        "h": 17
+      }
+    },
+    {
+      "id": "daysLabel",
+      "type": "text",
+      "style": "artStatLabel",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "gün",
+        "en": "days"
+      },
+      "box": {
+        "x": 78,
+        "y": 182,
+        "w": 60,
+        "h": 4
+      },
+      "when": {
+        "filled": "days"
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "artMetaInk",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 74,
+        "y": 196,
+        "w": 62,
+        "h": 4
+      }
+    }
+  ]
+}

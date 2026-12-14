@@ -1,0 +1,208 @@
+{
+  "id": "year_month",
+  "name": {
+    "tr": "Yılımız · Yılın ayı",
+    "en": "Our year · Month of the year"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "year",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowBlue",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": -10,
+        "y": 190
+      },
+      "radius": 95,
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      },
+      "stops": [
+        {
+          "color": "mist",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "glow",
+          "opacity": 1,
+          "at": 0.2
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.9,
+          "at": 0.36
+        },
+        {
+          "color": "flare",
+          "opacity": 0.35,
+          "at": 0.48
+        },
+        {
+          "color": "glow",
+          "opacity": 0.6,
+          "at": 0.58
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.3,
+          "at": 0.74
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 46,
+        "y": 13,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "autoFill": "issueTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 48,
+        "y": 15.1,
+        "w": 52,
+        "h": 2.6
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrKicker",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Yılın ayı",
+        "en": "Month of the year"
+      },
+      "toc": "title",
+      "box": {
+        "x": 12,
+        "y": 26,
+        "w": 124,
+        "h": 4
+      }
+    },
+    {
+      "id": "month",
+      "type": "text",
+      "style": "yrMonth",
+      "autoFill": "topMonth",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 33,
+        "w": 124,
+        "h": 16
+      }
+    },
+    {
+      "id": "count",
+      "type": "text",
+      "style": "yrSub",
+      "autoFill": "topMonthCountLine",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 52,
+        "w": 124,
+        "h": 4
+      }
+    },
+    {
+      "id": "p1",
+      "type": "photo",
+      "box": {
+        "x": 14,
+        "y": 64,
+        "w": 60,
+        "h": 62
+      }
+    },
+    {
+      "id": "p2",
+      "type": "photo",
+      "box": {
+        "x": 74,
+        "y": 64,
+        "w": 60,
+        "h": 62
+      }
+    },
+    {
+      "id": "p3",
+      "type": "photo",
+      "box": {
+        "x": 14,
+        "y": 126,
+        "w": 60,
+        "h": 62
+      }
+    },
+    {
+      "id": "p4",
+      "type": "photo",
+      "box": {
+        "x": 74,
+        "y": 126,
+        "w": 60,
+        "h": 62
+      }
+    },
+    {
+      "id": "runner",
+      "type": "text",
+      "style": "yrFolio",
+      "defaultText": {
+        "tr": "Yılımız",
+        "en": "Our year"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 197,
+        "w": 60,
+        "h": 3
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "yrFolio",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 197,
+        "w": 40,
+        "h": 3
+      }
+    }
+  ]
+}

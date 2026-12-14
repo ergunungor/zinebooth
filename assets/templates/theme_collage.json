@@ -1,0 +1,14 @@
+{
+  "id": "collage",
+  "name": {
+    "tr": "Kolaj Defteri",
+    "en": "Scrapbook"
+  },
+  "description": {
+    "tr": "Bant, polaroid ve el yazısı.",
+    "en": "Tape, polaroids and handwriting."
+  },
+  "startPages": [],
+  "pages": [],
+  "available": false
+}

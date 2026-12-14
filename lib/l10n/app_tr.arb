@@ -1,0 +1,457 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Zine",
+  "@appTitle": {
+    "description": "Geçici uygulama adı. Uygulama adı belli olunca değişir; çevrilmez."
+  },
+  "commonLoading": "Yükleniyor",
+  "@commonLoading": {
+    "description": "Yüklenirken butonun VoiceOver değeri."
+  },
+  "commonClear": "Temizle",
+  "@commonClear": {
+    "description": "Metin alanındaki temizle ikonunun VoiceOver etiketi."
+  },
+  "commonClose": "Kapat",
+  "@commonClose": {
+    "description": "Sheet'in kapat ikonu ve scrim'in VoiceOver etiketi."
+  },
+  "devPhotoProbe": "Fotoğraf denemesi",
+  "@devPhotoProbe": {
+    "description": "Yalnızca geliştirme sürümünde görünen fotoğraf metadata deneme ekranı."
+  },
+  "devGallery": "Tasarım sistemi",
+  "@devGallery": {
+    "description": "Yalnızca geliştirme sürümünde görünen galeri ekranının adı."
+  },
+  "pageSeason": "{season, select, winter{Kış} spring{İlkbahar} summer{Yaz} autumn{Sonbahar} other{}} {year}",
+  "@pageSeason": {
+    "description": "Mevsim temasının kapağında albümün mevsimi ve yılı. Örn. \"Kış 2026\".",
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String",
+        "example": "2026"
+      }
+    }
+  },
+  "pagePhotoCount": "{count} fotoğraf",
+  "@pagePhotoCount": {
+    "description": "Kapak istatistiği: albümdeki fotoğraf sayısı. Sayfada büyük harfle basılır.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pageCityCount": "{count} şehir",
+  "@pageCityCount": {
+    "description": "Kapak istatistiği: fotoğraflardaki farklı şehir sayısı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pageIssueLine": "Sayı {number} · {date}",
+  "@pageIssueLine": {
+    "description": "Kapakta ve arka kapakta dergi sayısı ve tarihi. Örn. \"Sayı 03 · Eylül 2026\". Sayfada büyük harfle basılır.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "03"
+      },
+      "date": {
+        "type": "String",
+        "example": "Eylül 2026"
+      }
+    }
+  },
+  "pageCoverSummary": "Bu sayıda: {cities} şehir, {photos} fotoğraf.",
+  "@pageCoverSummary": {
+    "description": "Kapaktaki otomatik özet satırı.",
+    "placeholders": {
+      "cities": {
+        "type": "int"
+      },
+      "photos": {
+        "type": "int"
+      }
+    }
+  },
+  "pageCoverSummaryPhotos": "Bu sayıda: {photos} fotoğraf.",
+  "@pageCoverSummaryPhotos": {
+    "description": "Kapaktaki özet, fotoğrafların hiçbirinde şehir yokken.",
+    "placeholders": {
+      "photos": {
+        "type": "int"
+      }
+    }
+  },
+  "pageAppCredit": "{app} ile yapıldı",
+  "@pageAppCredit": {
+    "description": "Arka kapaktaki küçük not. Büyük harfle basılır.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Zine"
+      }
+    }
+  },
+  "pageStampNumber": "No. {number}",
+  "@pageStampNumber": {
+    "description": "Pulun köşesindeki sıra numarası, örn. \"No. 024\".",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "024"
+      }
+    }
+  },
+  "devTemplatePreview": "Şablon önizleme",
+  "@devTemplatePreview": {
+    "description": "Yalnızca geliştirme sürümünde görünen şablon önizleme ekranının adı."
+  },
+  "commonCancel": "Vazgeç",
+  "@commonCancel": {
+    "description": "İşlemden vazgeçme butonu."
+  },
+  "commonOptions": "Seçenekler",
+  "@commonOptions": {
+    "description": "\"Daha fazla\" ikonunun VoiceOver etiketi."
+  },
+  "newIssueNameLabel": "Albüm adı",
+  "@newIssueNameLabel": {
+    "description": "Yeni albüm sheet'indeki ad alanının etiketi."
+  },
+  "newIssueNameHint": "ör. Lizbon",
+  "@newIssueNameHint": {
+    "description": "Ad alanının ipucu."
+  },
+  "newIssueNameHelper": "Sayı numarası otomatik verilir: {number}.",
+  "@newIssueNameHelper": {
+    "description": "Ad alanının altındaki açıklama.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "03"
+      }
+    }
+  },
+  "newIssueCreate": "Oluştur",
+  "@newIssueCreate": {
+    "description": "Yeni dergiyi oluşturan buton."
+  },
+  "deleteIssueTitle": "Albümü sil",
+  "@deleteIssueTitle": {
+    "description": "Dergi silme sheet'inin başlığı ve butonu."
+  },
+  "deleteIssueBody": "“{title}” ve bütün sayfaları silinecek. Galerindeki fotoğraflar etkilenmez. Bu işlem geri alınamaz.",
+  "@deleteIssueBody": {
+    "description": "Dergi silme onayı.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Lizbon"
+      }
+    }
+  },
+  "tabHome": "Ana sayfa",
+  "@tabHome": {
+    "description": "Sekme çubuğu: ana sayfa."
+  },
+  "tabAlbums": "Albümler",
+  "@tabAlbums": {
+    "description": "Sekme çubuğu: albüm listesi."
+  },
+  "tabCustomize": "Özelleştir",
+  "@tabCustomize": {
+    "description": "Sekme çubuğu: pul ve photobooth stilleri."
+  },
+  "newAlbum": "Yeni albüm",
+  "@newAlbum": {
+    "description": "\"+\" butonunun VoiceOver etiketi, boş durum butonu ve yeni albüm sheet başlığı."
+  },
+  "commonRetry": "Tekrar dene",
+  "@commonRetry": {
+    "description": "Başarısız bir işlemi yeniden deneyen eylem."
+  },
+  "commonSoon": "Yakında",
+  "@commonSoon": {
+    "description": "Henüz hazır olmayan özellik etiketi."
+  },
+  "libraryLoading": "Albümlerin açılıyor",
+  "@libraryLoading": {
+    "description": "Yükleme göstergesinin VoiceOver etiketi."
+  },
+  "libraryFailedTitle": "Albümlerin açılamadı",
+  "@libraryFailedTitle": {
+    "description": "Kütüphane okunamadığında başlık."
+  },
+  "libraryFailedBody": "Bir sorun albümlerinin okunmasını engelledi. Tekrar dene; düzelmezse uygulamayı kapatıp yeniden aç.",
+  "@libraryFailedBody": {
+    "description": "Kütüphane okunamadığında açıklama."
+  },
+  "saveFailed": "Değişikliklerin kaydedilemedi. Cihazında yer olduğundan emin ol.",
+  "@saveFailed": {
+    "description": "Kayıt hatasında alttaki kalıcı uyarı."
+  },
+  "homeThisMonth": "Bu ay",
+  "@homeThisMonth": {
+    "description": "Ana sayfa başlığı; üstünde ay ve yıl yazar."
+  },
+  "homeContinue": "Devam et",
+  "@homeContinue": {
+    "description": "Son düzenlenen albüm kartının üst etiketi (büyük harfle)."
+  },
+  "homePrintHint": "Baskı için {count} sayfa daha ekle",
+  "@homePrintHint": {
+    "description": "Kitapçık baskısı için sayfa sayısı 4'ün katı olmalı; eksik sayfa sayısı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePrintReady": "Sayfa sayısı baskıya uygun",
+  "@homePrintReady": {
+    "description": "Sayfa sayısı 4'ün katıyken kartta yazar."
+  },
+  "homeEmptyTitle": "İlk albümünü oluştur",
+  "@homeEmptyTitle": {
+    "description": "Hiç albüm yokken ana sayfa başlığı."
+  },
+  "homeEmptyBody": "Fotoğraflarını sayfalara yerleştir, pul ve damgalarla süsle, sonra dergi olarak bastır.",
+  "@homeEmptyBody": {
+    "description": "Hiç albüm yokken ana sayfa açıklaması."
+  },
+  "albumsTitle": "Albümlerin",
+  "@albumsTitle": {
+    "description": "Albümler sekmesinin başlığı."
+  },
+  "albumsEmptyTitle": "Henüz bir albümün yok",
+  "@albumsEmptyTitle": {
+    "description": "Hiç albüm yokken Albümler sekmesindeki başlık."
+  },
+  "albumsEmptyBody": "Fotoğraflarından ilk albümünü oluştur, sonra onu dergi olarak bastır.",
+  "@albumsEmptyBody": {
+    "description": "Hiç albüm yokken Albümler sekmesindeki açıklama."
+  },
+  "albumMeta": "Sayı {number} · {pages} sayfa",
+  "@albumMeta": {
+    "description": "Albüm kartında adın altındaki bilgi. \"Sayı\" basılı dergideki sayı numarasıdır.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "03"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "albumsLoadFailures": "{count} albüm açılamadı.",
+  "@albumsLoadFailures": {
+    "description": "Bozuk dosyası olan albümler için not.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customizeBody": "Pullarının ve photobooth sayfalarının görünümünü burada ayarlayacaksın. Albümlerindeki sayfalar bu stilleri kullanır.",
+  "@customizeBody": {
+    "description": "Özelleştir sekmesinin açıklaması."
+  },
+  "customizeStamps": "Pul stilleri",
+  "@customizeStamps": {
+    "description": "Özelleştir: pul stilleri bölümü."
+  },
+  "customizeStampsBody": "Kenar, kağıt rengi, posta damgası",
+  "@customizeStampsBody": {
+    "description": "Pul stillerinde neler ayarlanır."
+  },
+  "customizePhotobooth": "Photobooth stilleri",
+  "@customizePhotobooth": {
+    "description": "Özelleştir: photobooth stilleri bölümü."
+  },
+  "customizePhotoboothBody": "Şerit düzeni, çerçeve, tarih",
+  "@customizePhotoboothBody": {
+    "description": "Photobooth stillerinde neler ayarlanır."
+  },
+  "commonBack": "Geri",
+  "@commonBack": {
+    "description": "Geri butonu."
+  },
+  "commonSave": "Kaydet",
+  "@commonSave": {
+    "description": "Kaydet butonu."
+  },
+  "newAlbumTheme": "Tema",
+  "@newAlbumTheme": {
+    "description": "Yeni albüm formunda tema seçicinin başlığı."
+  },
+  "albumOpenHint": "Albümü açar",
+  "@albumOpenHint": {
+    "description": "Albüm kartı VoiceOver ipucu."
+  },
+  "albumPageLabel": "Sayfa {number}",
+  "@albumPageLabel": {
+    "description": "Sayfa küçük resminin etiketi.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "albumCoverLabel": "Kapak",
+  "@albumCoverLabel": {
+    "description": "Kapak sayfasının etiketi."
+  },
+  "albumBackLabel": "Arka kapak",
+  "@albumBackLabel": {
+    "description": "Arka kapak sayfasının etiketi."
+  },
+  "editorPageOf": "{current} / {total}",
+  "@editorPageOf": {
+    "description": "Büyük sayfa ekranında sayfa sırası.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "editorPageSettings": "Sayfa ayarları",
+  "@editorPageSettings": {
+    "description": "Sayfanın aç/kapa seçenekleri."
+  },
+  "editorChoosePhoto": "Fotoğraf seç",
+  "@editorChoosePhoto": {
+    "description": "Boş fotoğraf yuvası."
+  },
+  "editorReplacePhoto": "Fotoğrafı değiştir",
+  "@editorReplacePhoto": {
+    "description": "Dolu fotoğraf yuvası."
+  },
+  "editorEditText": "Metni düzenle",
+  "@editorEditText": {
+    "description": "Metin alanı."
+  },
+  "editorTextLabel": "Metin",
+  "@editorTextLabel": {
+    "description": "Metin düzenleme alanının etiketi."
+  },
+  "editorTextColor": "Yazı rengi",
+  "@editorTextColor": {
+    "description": "Metin düzenlerken renk seçicinin başlığı."
+  },
+  "editorColorDefault": "Şablondaki",
+  "@editorColorDefault": {
+    "description": "Şablonun kendi rengine dönme seçeneği."
+  },
+  "colorInk": "Mürekkep",
+  "@colorInk": {
+    "description": "Koyu metin rengi."
+  },
+  "colorCard": "Kırık beyaz",
+  "@colorCard": {
+    "description": "Açık metin rengi."
+  },
+  "colorPostalRed": "Kırmızı",
+  "@colorPostalRed": {
+    "description": "Posta kırmızısı."
+  },
+  "colorPostalBlue": "Lacivert",
+  "@colorPostalBlue": {
+    "description": "Posta mavisi."
+  },
+  "colorKraft": "Kraft",
+  "@colorKraft": {
+    "description": "Kraft kağıt rengi."
+  },
+  "colorInkMuted": "Gri",
+  "@colorInkMuted": {
+    "description": "Soluk metin rengi."
+  },
+  "editorStampCaption": "Pul başlığı",
+  "@editorStampCaption": {
+    "description": "Pulun altındaki başlık."
+  },
+  "editorPhotoFailed": "Fotoğraf eklenemedi. Başka bir fotoğraf dene.",
+  "@editorPhotoFailed": {
+    "description": "Fotoğraf içe aktarılamadığında."
+  },
+  "editorNoSettings": "Bu sayfanın ayarı yok.",
+  "@editorNoSettings": {
+    "description": "Ayarsız sayfa."
+  },
+  "toggleTicket": "Yolculuk bileti",
+  "@toggleTicket": {
+    "description": "Bilet anahtarı."
+  },
+  "toggleTicketHelp": "Kapatırsan yerine bir not alanı gelir.",
+  "@toggleTicketHelp": {
+    "description": "Bilet anahtarının açıklaması."
+  },
+  "togglePostmark": "Pul {number} damgası",
+  "@togglePostmark": {
+    "description": "Pulun damga anahtarı.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "albumSharePdf": "PDF olarak paylaş",
+  "@albumSharePdf": {
+    "description": "Albüm ekranının sağ üstündeki paylaş butonunun VoiceOver etiketi. Basım PDF'ini hazırlayıp paylaşım sayfasını açar."
+  },
+  "albumPdfPreparing": "PDF hazırlanıyor",
+  "@albumPdfPreparing": {
+    "description": "PDF üretilirken paylaş butonunun yerindeki yükleniyor göstergesinin VoiceOver etiketi."
+  },
+  "albumPdfFailed": "PDF hazırlanamadı. Tekrar dene.",
+  "@albumPdfFailed": {
+    "description": "PDF üretimi başarısız olduğunda alt kısımda çıkan kısa mesaj."
+  },
+  "albumPdfFileName": "{title} · Sayı {number}",
+  "@albumPdfFileName": {
+    "description": "Paylaşılan PDF dosyasının adı (uzantısız).",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Lizbon"
+      },
+      "number": {
+        "type": "String",
+        "example": "03"
+      }
+    }
+  },
+  "pageTripDay": "{day}. gün",
+  "@pageTripDay": {
+    "description": "Albümün kaçıncı günü, gün açılışı sayfasında. Sayfada büyük harfle basılabilir.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "pageCityStats": "{photos} fotoğraf · {days} gün",
+  "@pageCityStats": {
+    "description": "Bir şehrin satırı: kaç fotoğraf, kaç gün. Gün yoksa yalnızca fotoğraf satırı kullanılır.",
+    "placeholders": {
+      "photos": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  }
+}

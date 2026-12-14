@@ -1,0 +1,77 @@
+{
+  "id": "art_full",
+  "name": {
+    "tr": "Sanat · Tam sayfa",
+    "en": "Art · Full page"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "art",
+  "background": "card",
+  "elements": [
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      }
+    },
+    {
+      "id": "scrimBottom",
+      "type": "gradient",
+      "from": "bottom",
+      "box": {
+        "x": -3,
+        "y": 118,
+        "w": 154,
+        "h": 95
+      },
+      "stops": [
+        {
+          "color": "ink",
+          "opacity": 0.6,
+          "at": 0
+        },
+        {
+          "color": "ink",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "artOverTitle",
+      "toc": "title",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Başlık (isteğe bağlı)",
+        "en": "Title (optional)"
+      },
+      "box": {
+        "x": 12,
+        "y": 150,
+        "w": 124,
+        "h": 30
+      }
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "style": "artPhotoLabel",
+      "autoFill": "photoLabel",
+      "photo": "photo",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 194,
+        "w": 100,
+        "h": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "styles": {
+    "coverTitle": {
+      "font": "serif",
+      "sizePt": 60,
+      "color": "ink",
+      "lineHeight": 0.95,
+      "tracking": -0.015
+    },
+    "coverMeta": {
+      "font": "sans",
+      "sizePt": 8.5,
+      "weight": 600,
+      "color": "inkMuted",
+      "tracking": 0.12,
+      "case": "upper"
+    },
+    "coverLine": {
+      "font": "hand",
+      "sizePt": 17,
+      "color": "ink",
+      "lineHeight": 1.1
+    },
+    "caption": {
+      "font": "sans",
+      "sizePt": 8,
+      "color": "inkMuted",
+      "lineHeight": 1.35
+    },
+    "stampCaption": {
+      "font": "serif",
+      "sizePt": 13,
+      "color": "ink",
+      "lineHeight": 1.0,
+      "tracking": -0.01
+    },
+    "stampNumber": {
+      "font": "sans",
+      "sizePt": 6.5,
+      "weight": 600,
+      "color": "inkMuted",
+      "tracking": 0.08
+    },
+    "postmark": {
+      "font": "sans",
+      "sizePt": 5.5,
+      "weight": 600,
+      "color": "ink",
+      "tracking": 0.06,
+      "case": "upper"
+    },
+    "backTitle": {
+      "font": "serif",
+      "sizePt": 30,
+      "color": "ink",
+      "lineHeight": 1.0
+    },
+    "smallNote": {
+      "font": "sans",
+      "sizePt": 6,
+      "weight": 600,
+      "color": "inkMuted",
+      "tracking": 0.14,
+      "case": "upper"
+    },
+    "airTitle": {
+      "font": "serif",
+      "sizePt": 46,
+      "color": "ink",
+      "lineHeight": 0.9,
+      "tracking": -0.01
+    },
+    "airMeta": {
+      "font": "sans",
+      "sizePt": 6.5,
+      "weight": 600,
+      "color": "inkMuted",
+      "tracking": 0.14,
+      "case": "upper"
+    },
+    "handNote": {
+      "font": "hand",
+      "sizePt": 15,
+      "color": "ink",
+      "lineHeight": 1.05
+    },
+    "handNoteBlue": {
+      "font": "hand",
+      "sizePt": 13,
+      "color": "postalBlue",
+      "lineHeight": 1.05
+    },
+    "handAddress": {
+      "font": "hand",
+      "sizePt": 15,
+      "color": "ink",
+      "lineHeight": 1.42
+    },
+    "ticketLabel": {
+      "font": "sans",
+      "sizePt": 5,
+      "weight": 600,
+      "color": "inkMuted",
+      "tracking": 0.12,
+      "case": "upper"
+    },
+    "ticketRoute": {
+      "font": "serif",
+      "sizePt": 28,
+      "color": "ink",
+      "lineHeight": 1.0
+    },
+    "ticketValue": {
+      "font": "sans",
+      "sizePt": 7,
+      "weight": 600,
+      "color": "ink",
+      "tracking": 0.04,
+      "case": "upper"
+    },
+    "seasonDisplay": {
+      "font": "caslonDisplay",
+      "sizePt": 52,
+      "color": "ink",
+      "lineHeight": 0.95,
+      "tracking": -0.015
+    },
+    "seasonHeading": {
+      "font": "caslonDisplay",
+      "sizePt": 30,
+      "color": "ink",
+      "lineHeight": 1.0,
+      "tracking": -0.01
+    },
+    "seasonBody": {
+      "font": "caslonText",
+      "sizePt": 9.5,
+      "color": "ink",
+      "lineHeight": 1.45
+    },
+    "seasonQuote": {
+      "font": "caslonDisplay",
+      "sizePt": 26,
+      "color": "ink",
+      "lineHeight": 1.1,
+      "tracking": -0.01
+    },
+    "seasonCaption": {
+      "font": "hanken",
+      "sizePt": 7,
+      "color": "inkMuted",
+      "lineHeight": 1.3
+    },
+    "seasonMeta": {
+      "font": "hanken",
+      "sizePt": 6.5,
+      "color": "inkMuted",
+      "weight": 600,
+      "tracking": 0.16,
+      "case": "upper",
+      "lineHeight": 1.2
+    },
+    "seasonMasthead": {
+      "font": "caslonDisplay",
+      "sizePt": 88,
+      "color": "card",
+      "lineHeight": 0.9,
+      "tracking": -0.01
+    },
+    "seasonCoverHeadline": {
+      "font": "caslonText",
+      "sizePt": 21,
+      "color": "card",
+      "italic": true,
+      "lineHeight": 1.1
+    },
+    "seasonCoverSub": {
+      "font": "hanken",
+      "sizePt": 7.5,
+      "color": "card",
+      "lineHeight": 1.35
+    },
+    "seasonCoverStat": {
+      "font": "hanken",
+      "sizePt": 6.5,
+      "color": "card",
+      "weight": 600,
+      "tracking": 0.14,
+      "case": "upper",
+      "lineHeight": 1.2
+    },
+    "seasonPullQuote": {
+      "font": "caslonText",
+      "sizePt": 14,
+      "color": "ink",
+      "italic": true,
+      "lineHeight": 1.2
+    },
+    "seasonArticleBody": {
+      "font": "caslonText",
+      "sizePt": 8.5,
+      "color": "ink",
+      "lineHeight": 1.45
+    },
+    "seasonOverHeadline": {
+      "font": "caslonDisplay",
+      "sizePt": 32,
+      "color": "card",
+      "lineHeight": 1.0,
+      "tracking": -0.01
+    },
+    "seasonPhotoLabel": {
+      "font": "hanken",
+      "sizePt": 6,
+      "color": "card",
+      "weight": 600,
+      "tracking": 0.12,
+      "case": "upper",
+      "lineHeight": 1.2
+    },
+    "seasonContentsNumber": {
+      "font": "caslonDisplay",
+      "sizePt": 18,
+      "color": "ink",
+      "lineHeight": 1.0
+    },
+    "seasonContentsTitle": {
+      "font": "caslonDisplay",
+      "sizePt": 14,
+      "color": "ink",
+      "lineHeight": 1.1
+    },
+    "seasonContentsSub": {
+      "font": "hanken",
+      "sizePt": 6.5,
+      "color": "inkMuted",
+      "lineHeight": 1.3
+    },
+    "seasonListNumber": {
+      "font": "caslonDisplay",
+      "sizePt": 110,
+      "color": "ink",
+      "lineHeight": 0.85,
+      "tracking": -0.03
+    },
+    "seasonListItem": {
+      "font": "hanken",
+      "sizePt": 7.5,
+      "color": "ink",
+      "lineHeight": 1.3
+    },
+    "seasonListNote": {
+      "font": "caslonText",
+      "sizePt": 10,
+      "color": "ink",
+      "italic": true,
+      "lineHeight": 1.2
+    },
+    "seasonStandfirst": {
+      "font": "caslonText",
+      "sizePt": 12,
+      "color": "ink",
+      "italic": true,
+      "lineHeight": 1.3
+    },
+    "seasonStatNumber": {
+      "font": "caslonDisplay",
+      "sizePt": 34,
+      "color": "ink",
+      "lineHeight": 1.0,
+      "tracking": -0.01
+    },
+    "seasonStatLabel": {
+      "font": "hanken",
+      "sizePt": 7.5,
+      "color": "inkMuted",
+      "lineHeight": 1.25
+    },
+    "artMasthead": {
+      "font": "bodoni",
+      "sizePt": 100,
+      "color": "card",
+      "weight": 600,
+      "lineHeight": 0.9,
+      "tracking": -0.02
+    },
+    "artCoverLine": {
+      "font": "bodoni",
+      "sizePt": 28,
+      "color": "card",
+      "italic": true,
+      "lineHeight": 1.05
+    },
+    "artIssueNumber": {
+      "font": "bodoni",
+      "sizePt": 62,
+      "color": "card",
+      "lineHeight": 0.9
+    },
+    "artMeta": {
+      "font": "hanken",
+      "sizePt": 6.5,
+      "color": "card",
+      "weight": 600,
+      "tracking": 0.16,
+      "case": "upper",
+      "lineHeight": 1.2
+    },
+    "artMetaInk": {
+      "font": "hanken",
+      "sizePt": 6.5,
+      "color": "ink",
+      "weight": 600,
+      "tracking": 0.16,
+      "case": "upper",
+      "lineHeight": 1.2
+    },
+    "artDayNumber": {
+      "font": "bodoni",
+      "sizePt": 185,
+      "color": "ink",
+      "lineHeight": 0.85,
+      "tracking": -0.03
+    },
+    "artItalic": {
+      "font": "bodoni",
+      "sizePt": 32,
+      "color": "ink",
+      "italic": true,
+      "lineHeight": 1.05
+    },
+    "artOverTitle": {
+      "font": "bodoni",
+      "sizePt": 40,
+      "color": "card",
+      "weight": 600,
+      "lineHeight": 0.95,
+      "tracking": -0.015
+    },
+    "artPhotoLabel": {
+      "font": "hanken",
+      "sizePt": 6,
+      "color": "card",
+      "weight": 600,
+      "tracking": 0.12,
+      "case": "upper",
+      "lineHeight": 1.2
+    },
+    "artStatNumber": {
+      "font": "bodoni",
+      "sizePt": 46,
+      "color": "ink",
+      "lineHeight": 1.0,
+      "tracking": -0.02
+    },
+    "artStatLabel": {
+      "font": "hanken",
+      "sizePt": 6,
+      "color": "inkMuted",
+      "weight": 600,
+      "tracking": 0.12,
+      "case": "upper",
+      "lineHeight": 1.25
+    },
+    "artBackTitle": {
+      "font": "bodoni",
+      "sizePt": 44,
+      "color": "card",
+      "weight": 600,
+      "lineHeight": 0.95,
+      "tracking": -0.015
+    },
+    "artBackBody": {
+      "font": "hanken",
+      "sizePt": 7.5,
+      "color": "card",
+      "lineHeight": 1.4
+    },
+    "yrTag": {
+      "font": "archivoWide",
+      "sizePt": 5.5,
+      "color": "card",
+      "weight": 800,
+      "tracking": 0.08,
+      "case": "upper",
+      "lineHeight": 1.0
+    },
+    "yrYear": {
+      "font": "archivoWide",
+      "sizePt": 70,
+      "color": "card",
+      "weight": 900,
+      "tracking": -0.03,
+      "lineHeight": 0.9
+    },
+    "yrTitle": {
+      "font": "archivoWide",
+      "sizePt": 21,
+      "color": "card",
+      "weight": 900,
+      "tracking": -0.02,
+      "lineHeight": 1.0
+    },
+    "yrKicker": {
+      "font": "figtree",
+      "sizePt": 8,
+      "color": "card",
+      "weight": 600,
+      "lineHeight": 1.2
+    },
+    "yrSub": {
+      "font": "figtree",
+      "sizePt": 7.5,
+      "color": "fog",
+      "weight": 500,
+      "lineHeight": 1.3
+    },
+    "yrStat": {
+      "font": "archivoWide",
+      "sizePt": 40,
+      "color": "card",
+      "weight": 900,
+      "tracking": -0.02,
+      "lineHeight": 1.0
+    },
+    "yrStatRed": {
+      "font": "archivoWide",
+      "sizePt": 40,
+      "color": "flare",
+      "weight": 900,
+      "tracking": -0.02,
+      "lineHeight": 1.0
+    },
+    "yrStatLabel": {
+      "font": "figtree",
+      "sizePt": 7.5,
+      "color": "card",
+      "weight": 600,
+      "lineHeight": 1.2
+    },
+    "yrMonth": {
+      "font": "archivoWide",
+      "sizePt": 42,
+      "color": "flare",
+      "weight": 900,
+      "tracking": -0.02,
+      "lineHeight": 1.0
+    },
+    "yrCaption": {
+      "font": "archivoWide",
+      "sizePt": 20,
+      "color": "card",
+      "weight": 900,
+      "tracking": -0.01,
+      "lineHeight": 1.0
+    },
+    "yrRank": {
+      "font": "archivoWide",
+      "sizePt": 11,
+      "color": "flare",
+      "weight": 900,
+      "lineHeight": 1.0
+    },
+    "yrCity": {
+      "font": "archivoWide",
+      "sizePt": 13,
+      "color": "card",
+      "weight": 800,
+      "lineHeight": 1.0
+    },
+    "yrCityMeta": {
+      "font": "figtree",
+      "sizePt": 6,
+      "color": "fog",
+      "weight": 600,
+      "tracking": 0.1,
+      "case": "upper",
+      "lineHeight": 1.2
+    },
+    "yrPhotoTag": {
+      "font": "archivoWide",
+      "sizePt": 4.5,
+      "color": "card",
+      "weight": 800,
+      "tracking": 0.06,
+      "case": "upper",
+      "lineHeight": 1.0
+    },
+    "yrWish": {
+      "font": "serif",
+      "sizePt": 15,
+      "color": "card",
+      "italic": true,
+      "lineHeight": 1.1
+    },
+    "yrNote": {
+      "font": "serif",
+      "sizePt": 10,
+      "color": "ink",
+      "italic": true,
+      "lineHeight": 1.1
+    },
+    "yrQuote": {
+      "font": "serif",
+      "sizePt": 13,
+      "color": "blush",
+      "italic": true,
+      "lineHeight": 1.15
+    },
+    "yrLetterHead": {
+      "font": "archivoWide",
+      "sizePt": 18,
+      "color": "card",
+      "weight": 900,
+      "tracking": -0.01,
+      "lineHeight": 1.0
+    },
+    "yrLetter": {
+      "font": "serif",
+      "sizePt": 13.5,
+      "color": "card",
+      "italic": true,
+      "lineHeight": 1.25
+    },
+    "yrSign": {
+      "font": "serif",
+      "sizePt": 14,
+      "color": "flare",
+      "italic": true,
+      "lineHeight": 1.1
+    },
+    "yrFolio": {
+      "font": "figtree",
+      "sizePt": 5.5,
+      "color": "fog",
+      "weight": 600,
+      "tracking": 0.14,
+      "case": "upper",
+      "lineHeight": 1.2
+    }
+  }
+}

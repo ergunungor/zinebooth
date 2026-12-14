@@ -1,0 +1,177 @@
+{
+  "id": "art_grid2",
+  "name": {
+    "tr": "Sanat · İkili",
+    "en": "Art · Two"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "art",
+  "background": "card",
+  "elements": [
+    {
+      "id": "p1",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 108
+      }
+    },
+    {
+      "id": "p2",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": 105,
+        "w": 154,
+        "h": 108
+      }
+    },
+    {
+      "id": "scrimTop",
+      "type": "gradient",
+      "from": "top",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 32
+      },
+      "stops": [
+        {
+          "color": "ink",
+          "opacity": 0.35,
+          "at": 0
+        },
+        {
+          "color": "ink",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "scrimBottom",
+      "type": "gradient",
+      "from": "bottom",
+      "box": {
+        "x": -3,
+        "y": 178,
+        "w": 154,
+        "h": 35
+      },
+      "stops": [
+        {
+          "color": "ink",
+          "opacity": 0.5,
+          "at": 0
+        },
+        {
+          "color": "ink",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "bandUp",
+      "type": "gradient",
+      "from": "bottom",
+      "when": {
+        "filled": "title"
+      },
+      "box": {
+        "x": -3,
+        "y": 81,
+        "w": 154,
+        "h": 24
+      },
+      "stops": [
+        {
+          "color": "ink",
+          "opacity": 0.35,
+          "at": 0
+        },
+        {
+          "color": "ink",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "bandDown",
+      "type": "gradient",
+      "from": "top",
+      "when": {
+        "filled": "title"
+      },
+      "box": {
+        "x": -3,
+        "y": 105,
+        "w": 154,
+        "h": 24
+      },
+      "stops": [
+        {
+          "color": "ink",
+          "opacity": 0.35,
+          "at": 0
+        },
+        {
+          "color": "ink",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "artOverTitle",
+      "toc": "title",
+      "align": "center",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Başlık (isteğe bağlı)",
+        "en": "Title (optional)"
+      },
+      "box": {
+        "x": 12,
+        "y": 90,
+        "w": 124,
+        "h": 30
+      }
+    },
+    {
+      "id": "l1",
+      "type": "text",
+      "style": "artPhotoLabel",
+      "autoFill": "photoLabel",
+      "photo": "p1",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 12,
+        "w": 124,
+        "h": 4
+      }
+    },
+    {
+      "id": "l2",
+      "type": "text",
+      "style": "artPhotoLabel",
+      "autoFill": "photoLabel",
+      "photo": "p2",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 196,
+        "w": 124,
+        "h": 4
+      }
+    }
+  ]
+}

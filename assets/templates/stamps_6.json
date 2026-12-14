@@ -1,0 +1,16 @@
+{
+  "id": "stamps_6",
+  "name": { "tr": "Pul sayfası · 6", "en": "Stamp page · 6" },
+  "kind": "inner",
+  "format": "a5",
+  "family": "stamps",
+  "background": "paper",
+  "elements": [
+    { "id": "s1", "type": "stamp", "box": { "x": 16, "y": 13, "w": 52, "h": 58, "rotation": -2.5 } },
+    { "id": "s2", "type": "stamp", "box": { "x": 80, "y": 13, "w": 52, "h": 58, "rotation": 1.5 } },
+    { "id": "s3", "type": "stamp", "box": { "x": 16, "y": 76, "w": 52, "h": 58, "rotation": 1 } },
+    { "id": "s4", "type": "stamp", "box": { "x": 80, "y": 76, "w": 52, "h": 58, "rotation": -2 } },
+    { "id": "s5", "type": "stamp", "box": { "x": 16, "y": 139, "w": 52, "h": 58, "rotation": 2 } },
+    { "id": "s6", "type": "stamp", "box": { "x": 80, "y": 139, "w": 52, "h": 58, "rotation": -1 } }
+  ]
+}

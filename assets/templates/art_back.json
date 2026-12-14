@@ -1,0 +1,79 @@
+{
+  "id": "art_back",
+  "name": {
+    "tr": "Sanat · Arka kapak",
+    "en": "Art · Back cover"
+  },
+  "kind": "back",
+  "format": "a5",
+  "family": "art",
+  "background": "ink",
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "style": "artBackTitle",
+      "autoFill": "issueTitle",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 140,
+        "w": 124,
+        "h": 16
+      }
+    },
+    {
+      "id": "season",
+      "type": "text",
+      "style": "artMeta",
+      "autoFill": "season",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 160,
+        "w": 62,
+        "h": 4
+      }
+    },
+    {
+      "id": "dates",
+      "type": "text",
+      "style": "artMeta",
+      "autoFill": "dateRange",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 74,
+        "y": 160,
+        "w": 62,
+        "h": 4
+      }
+    },
+    {
+      "id": "summary",
+      "type": "text",
+      "style": "artBackBody",
+      "autoFill": "coverSummary",
+      "maxLines": 2,
+      "box": {
+        "x": 12,
+        "y": 170,
+        "w": 124,
+        "h": 12
+      }
+    },
+    {
+      "id": "credit",
+      "type": "text",
+      "style": "artMeta",
+      "autoFill": "appCredit",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 194,
+        "w": 124,
+        "h": 4
+      }
+    }
+  ]
+}

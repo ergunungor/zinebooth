@@ -1,0 +1,64 @@
+{
+  "id": "airmail_photo",
+  "name": {
+    "tr": "Hava Postası · Fotoğraf",
+    "en": "Air Mail · Photo"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "airmail",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": 14,
+        "y": 14,
+        "w": 120,
+        "h": 150
+      }
+    },
+    {
+      "id": "postmark",
+      "type": "postmark",
+      "box": {
+        "x": 94,
+        "y": 148,
+        "w": 38,
+        "h": 24,
+        "rotation": 10
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "style": "handNote",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Bu fotoğrafın hikâyesi…",
+        "en": "The story of this photo…"
+      },
+      "box": {
+        "x": 14,
+        "y": 172,
+        "w": 100,
+        "h": 16
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "smallNote",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 118,
+        "y": 194,
+        "w": 20,
+        "h": 3
+      }
+    }
+  ]
+}

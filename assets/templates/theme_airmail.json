@@ -1,0 +1,31 @@
+{
+  "id": "airmail",
+  "name": {
+    "tr": "Hava Postası",
+    "en": "Air Mail"
+  },
+  "description": {
+    "tr": "Pullar, damgalar ve bir yolculuk bileti.",
+    "en": "Stamps, postmarks and a boarding pass."
+  },
+  "startPages": [
+    "airmail_cover",
+    "airmail_ticket",
+    "airmail_stamps_4",
+    "airmail_photo",
+    "airmail_stamps_2",
+    "airmail_stamps_6",
+    "airmail_big_stamp",
+    "airmail_back"
+  ],
+  "pages": [
+    "airmail_cover",
+    "airmail_ticket",
+    "airmail_stamps_4",
+    "airmail_photo",
+    "airmail_stamps_2",
+    "airmail_stamps_6",
+    "airmail_big_stamp",
+    "airmail_back"
+  ]
+}

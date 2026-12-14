@@ -1,0 +1,95 @@
+name: zine
+description: "Fotoğraflardan basılabilir dergi (zine) oluşturma uygulaması."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  exif: ^3.3.0
+  flutter:
+    sdk: flutter
+  flutter_image_compress: ^2.5.1
+  flutter_localizations:
+    sdk: flutter
+  image_picker: ^1.2.4
+  intl: any
+  liquid_glass_renderer: 1.0.0-dev.3
+  motor: 1.1.0
+  path_provider: ^2.1.6
+  pdf: ^3.11.3
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/templates/
+
+  # Ekran ve PDF aynı dosyaları kullanır. Lisanslar: assets/fonts/licenses/
+  fonts:
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif-Regular.ttf
+        - asset: assets/fonts/InstrumentSerif-Italic.ttf
+          style: italic
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat-Regular.ttf
+    - family: LibreCaslonDisplay
+      fonts:
+        - asset: assets/fonts/LibreCaslonDisplay-Regular.ttf
+    - family: LibreCaslonText
+      fonts:
+        - asset: assets/fonts/LibreCaslonText-Regular.ttf
+        - asset: assets/fonts/LibreCaslonText-Italic.ttf
+          style: italic
+    - family: HankenGrotesk
+      fonts:
+        - asset: assets/fonts/HankenGrotesk-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/HankenGrotesk-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HankenGrotesk-SemiBold.ttf
+          weight: 600
+    - family: BodoniModa
+      fonts:
+        - asset: assets/fonts/BodoniModa-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/BodoniModa-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/BodoniModa-SemiBold.ttf
+          weight: 600
+    - family: ArchivoExpanded
+      fonts:
+        - asset: assets/fonts/ArchivoExpanded-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/ArchivoExpanded-Black.ttf
+          weight: 900
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Figtree-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Figtree-SemiBold.ttf
+          weight: 600
+    - family: PhosphorRegular
+      fonts:
+        - asset: assets/fonts/Phosphor-Regular.ttf

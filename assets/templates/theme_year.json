@@ -1,0 +1,39 @@
+{
+  "id": "year",
+  "name": {
+    "tr": "Yılımız",
+    "en": "Our Year"
+  },
+  "description": {
+    "tr": "Bir yılın özeti: rakamlar, yerler, en güzel kareler ve bir mektup. Sevgiliye ya da arkadaşa hediye.",
+    "en": "A year in review: numbers, places, best shots and a letter. A gift for someone you love."
+  },
+  "startPages": [
+    "year_cover",
+    "year_numbers",
+    "year_month",
+    "year_places",
+    "year_top6",
+    "year_food",
+    "year_photo",
+    "year_months",
+    "year_firsts",
+    "year_wishes",
+    "year_letter",
+    "year_back"
+  ],
+  "pages": [
+    "year_cover",
+    "year_numbers",
+    "year_month",
+    "year_places",
+    "year_top6",
+    "year_food",
+    "year_photo",
+    "year_months",
+    "year_firsts",
+    "year_wishes",
+    "year_letter",
+    "year_back"
+  ]
+}

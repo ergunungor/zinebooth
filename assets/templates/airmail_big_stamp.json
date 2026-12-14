@@ -1,0 +1,54 @@
+{
+  "id": "airmail_big_stamp",
+  "name": {
+    "tr": "Hava Postası · Büyük pul",
+    "en": "Air Mail · Big stamp"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "airmail",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "stamp",
+      "type": "stamp",
+      "box": {
+        "x": 24,
+        "y": 16,
+        "w": 100,
+        "h": 126,
+        "rotation": 1.5
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "style": "handNote",
+      "maxLines": 3,
+      "placeholder": {
+        "tr": "Son bir not…",
+        "en": "One last note…"
+      },
+      "box": {
+        "x": 20,
+        "y": 152,
+        "w": 108,
+        "h": 22
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "smallNote",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 118,
+        "y": 194,
+        "w": 20,
+        "h": 3
+      }
+    }
+  ]
+}

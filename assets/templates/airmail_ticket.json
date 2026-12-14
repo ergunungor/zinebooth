@@ -1,0 +1,281 @@
+{
+  "id": "airmail_ticket",
+  "name": {
+    "tr": "Hava Postası · Bilet",
+    "en": "Air Mail · Ticket"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "airmail",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "ticket",
+      "type": "box",
+      "fill": "card",
+      "stroke": "line",
+      "notchAt": 94,
+      "notchRadius": 3,
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      },
+      "box": {
+        "x": 14,
+        "y": 14,
+        "w": 120,
+        "h": 42
+      }
+    },
+    {
+      "id": "ticketTear",
+      "type": "rule",
+      "style": "dotted",
+      "color": "line",
+      "weightPt": 1,
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      },
+      "box": {
+        "x": 108,
+        "y": 19,
+        "w": 0,
+        "h": 32
+      }
+    },
+    {
+      "id": "ticketHead",
+      "type": "text",
+      "style": "ticketLabel",
+      "defaultText": {
+        "tr": "YOLCULUK BİLETİ",
+        "en": "BOARDING PASS"
+      },
+      "align": "left",
+      "maxLines": 1,
+      "box": {
+        "x": 20,
+        "y": 19,
+        "w": 80,
+        "h": 2.6
+      },
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      }
+    },
+    {
+      "id": "route",
+      "type": "text",
+      "style": "ticketRoute",
+      "maxLines": 1,
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      },
+      "placeholder": {
+        "tr": "IST → LIS",
+        "en": "IST → LIS"
+      },
+      "box": {
+        "x": 20,
+        "y": 24,
+        "w": 84,
+        "h": 11
+      }
+    },
+    {
+      "id": "dateLabel",
+      "type": "text",
+      "style": "ticketLabel",
+      "defaultText": {
+        "tr": "TARİH",
+        "en": "DATES"
+      },
+      "align": "left",
+      "maxLines": 1,
+      "box": {
+        "x": 20,
+        "y": 40,
+        "w": 26,
+        "h": 2.6
+      },
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      }
+    },
+    {
+      "id": "photoLabel",
+      "type": "text",
+      "style": "ticketLabel",
+      "defaultText": {
+        "tr": "FOTOĞRAF",
+        "en": "PHOTOS"
+      },
+      "align": "left",
+      "maxLines": 1,
+      "box": {
+        "x": 50,
+        "y": 40,
+        "w": 22,
+        "h": 2.6
+      },
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      }
+    },
+    {
+      "id": "cityLabel",
+      "type": "text",
+      "style": "ticketLabel",
+      "defaultText": {
+        "tr": "ŞEHİR",
+        "en": "CITIES"
+      },
+      "align": "left",
+      "maxLines": 1,
+      "box": {
+        "x": 76,
+        "y": 40,
+        "w": 18,
+        "h": 2.6
+      },
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      }
+    },
+    {
+      "id": "dates",
+      "type": "text",
+      "style": "ticketValue",
+      "autoFill": "dateRange",
+      "maxLines": 1,
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      },
+      "box": {
+        "x": 20,
+        "y": 43.5,
+        "w": 28,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "photoCount",
+      "type": "text",
+      "style": "ticketValue",
+      "autoFill": "photoCount",
+      "maxLines": 1,
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      },
+      "box": {
+        "x": 50,
+        "y": 43.5,
+        "w": 22,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "cityCount",
+      "type": "text",
+      "style": "ticketValue",
+      "autoFill": "cityCount",
+      "maxLines": 1,
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      },
+      "box": {
+        "x": 76,
+        "y": 43.5,
+        "w": 18,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "stub",
+      "type": "postmark",
+      "when": {
+        "toggle": "ticket",
+        "on": true
+      },
+      "box": {
+        "x": 110,
+        "y": 25,
+        "w": 22,
+        "h": 14,
+        "rotation": -8
+      }
+    },
+    {
+      "id": "letter",
+      "type": "text",
+      "style": "handNote",
+      "maxLines": 7,
+      "placeholder": {
+        "tr": "Bir not yaz: kim, ne zaman, neden…",
+        "en": "Write a note: who, when, why…"
+      },
+      "box": {
+        "x": 14,
+        "y": 14,
+        "w": 120,
+        "h": 42
+      },
+      "when": {
+        "toggle": "ticket",
+        "on": false
+      }
+    },
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": 14,
+        "y": 62,
+        "w": 120,
+        "h": 116
+      }
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "style": "handNoteBlue",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Fotoğrafa bir not",
+        "en": "A note for the photo"
+      },
+      "box": {
+        "x": 14,
+        "y": 181,
+        "w": 100,
+        "h": 6
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "smallNote",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 118,
+        "y": 194,
+        "w": 20,
+        "h": 3
+      }
+    }
+  ],
+  "toggles": {
+    "ticket": true
+  }
+}

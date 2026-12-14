@@ -1,0 +1,23 @@
+{
+  "id": "classic",
+  "name": {
+    "tr": "Sade",
+    "en": "Simple"
+  },
+  "description": {
+    "tr": "Kapak, pullar ve fotoğraflar.",
+    "en": "Cover, stamps and photos."
+  },
+  "startPages": [
+    "cover",
+    "back_simple"
+  ],
+  "pages": [
+    "cover",
+    "full_photo",
+    "stamps_2",
+    "stamps_4",
+    "stamps_6",
+    "back_simple"
+  ]
+}

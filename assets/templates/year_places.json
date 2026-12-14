@@ -1,0 +1,436 @@
+{
+  "id": "year_places",
+  "name": {
+    "tr": "Yılımız · Gittiğimiz yerler",
+    "en": "Our year · Places we went"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "year",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowRed",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 151,
+        "y": -10
+      },
+      "radius": 105,
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      },
+      "stops": [
+        {
+          "color": "blush",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "flare",
+          "opacity": 1,
+          "at": 0.16
+        },
+        {
+          "color": "ember",
+          "opacity": 0.95,
+          "at": 0.3
+        },
+        {
+          "color": "glow",
+          "opacity": 0.55,
+          "at": 0.4
+        },
+        {
+          "color": "flare",
+          "opacity": 0.85,
+          "at": 0.5
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.45,
+          "at": 0.6
+        },
+        {
+          "color": "flare",
+          "opacity": 0.55,
+          "at": 0.7
+        },
+        {
+          "color": "glow",
+          "opacity": 0.25,
+          "at": 0.82
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 46,
+        "y": 13,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "autoFill": "issueTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 48,
+        "y": 15.1,
+        "w": 52,
+        "h": 2.6
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrTitle",
+      "toc": "title",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Gittiğimiz yerler",
+        "en": "Places we went"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "box": {
+        "x": 12,
+        "y": 24,
+        "w": 124,
+        "h": 9
+      }
+    },
+    {
+      "id": "sub",
+      "type": "text",
+      "style": "yrSub",
+      "align": "center",
+      "maxLines": 1,
+      "autoFill": "cityCountLine",
+      "box": {
+        "x": 12,
+        "y": 35,
+        "w": 124,
+        "h": 4
+      }
+    },
+    {
+      "id": "p1",
+      "type": "photo",
+      "box": {
+        "x": 14,
+        "y": 52,
+        "w": 46,
+        "h": 32
+      }
+    },
+    {
+      "id": "rank1",
+      "type": "text",
+      "style": "yrRank",
+      "defaultText": {
+        "tr": "01",
+        "en": "01"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 66,
+        "y": 55,
+        "w": 14,
+        "h": 4
+      }
+    },
+    {
+      "id": "city1",
+      "type": "text",
+      "style": "yrCity",
+      "autoFill": "topCity",
+      "rank": 1,
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Şehir",
+        "en": "City"
+      },
+      "box": {
+        "x": 66,
+        "y": 62,
+        "w": 70,
+        "h": 5
+      }
+    },
+    {
+      "id": "cityLine1",
+      "type": "text",
+      "style": "yrCityMeta",
+      "autoFill": "topCityLine",
+      "rank": 1,
+      "maxLines": 1,
+      "box": {
+        "x": 66,
+        "y": 70,
+        "w": 70,
+        "h": 3
+      }
+    },
+    {
+      "id": "rule1",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 66,
+        "y": 86,
+        "w": 70,
+        "h": 0
+      }
+    },
+    {
+      "id": "p2",
+      "type": "photo",
+      "box": {
+        "x": 14,
+        "y": 88,
+        "w": 46,
+        "h": 32
+      }
+    },
+    {
+      "id": "rank2",
+      "type": "text",
+      "style": "yrRank",
+      "defaultText": {
+        "tr": "02",
+        "en": "02"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 66,
+        "y": 91,
+        "w": 14,
+        "h": 4
+      }
+    },
+    {
+      "id": "city2",
+      "type": "text",
+      "style": "yrCity",
+      "autoFill": "topCity",
+      "rank": 2,
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Şehir",
+        "en": "City"
+      },
+      "box": {
+        "x": 66,
+        "y": 98,
+        "w": 70,
+        "h": 5
+      }
+    },
+    {
+      "id": "cityLine2",
+      "type": "text",
+      "style": "yrCityMeta",
+      "autoFill": "topCityLine",
+      "rank": 2,
+      "maxLines": 1,
+      "box": {
+        "x": 66,
+        "y": 106,
+        "w": 70,
+        "h": 3
+      }
+    },
+    {
+      "id": "rule2",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 66,
+        "y": 122,
+        "w": 70,
+        "h": 0
+      }
+    },
+    {
+      "id": "p3",
+      "type": "photo",
+      "box": {
+        "x": 14,
+        "y": 124,
+        "w": 46,
+        "h": 32
+      }
+    },
+    {
+      "id": "rank3",
+      "type": "text",
+      "style": "yrRank",
+      "defaultText": {
+        "tr": "03",
+        "en": "03"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 66,
+        "y": 127,
+        "w": 14,
+        "h": 4
+      }
+    },
+    {
+      "id": "city3",
+      "type": "text",
+      "style": "yrCity",
+      "autoFill": "topCity",
+      "rank": 3,
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Şehir",
+        "en": "City"
+      },
+      "box": {
+        "x": 66,
+        "y": 134,
+        "w": 70,
+        "h": 5
+      }
+    },
+    {
+      "id": "cityLine3",
+      "type": "text",
+      "style": "yrCityMeta",
+      "autoFill": "topCityLine",
+      "rank": 3,
+      "maxLines": 1,
+      "box": {
+        "x": 66,
+        "y": 142,
+        "w": 70,
+        "h": 3
+      }
+    },
+    {
+      "id": "rule3",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 66,
+        "y": 158,
+        "w": 70,
+        "h": 0
+      }
+    },
+    {
+      "id": "p4",
+      "type": "photo",
+      "box": {
+        "x": 14,
+        "y": 160,
+        "w": 46,
+        "h": 32
+      }
+    },
+    {
+      "id": "rank4",
+      "type": "text",
+      "style": "yrRank",
+      "defaultText": {
+        "tr": "04",
+        "en": "04"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 66,
+        "y": 163,
+        "w": 14,
+        "h": 4
+      }
+    },
+    {
+      "id": "city4",
+      "type": "text",
+      "style": "yrCity",
+      "autoFill": "topCity",
+      "rank": 4,
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Şehir",
+        "en": "City"
+      },
+      "box": {
+        "x": 66,
+        "y": 170,
+        "w": 70,
+        "h": 5
+      }
+    },
+    {
+      "id": "cityLine4",
+      "type": "text",
+      "style": "yrCityMeta",
+      "autoFill": "topCityLine",
+      "rank": 4,
+      "maxLines": 1,
+      "box": {
+        "x": 66,
+        "y": 178,
+        "w": 70,
+        "h": 3
+      }
+    },
+    {
+      "id": "runner",
+      "type": "text",
+      "style": "yrFolio",
+      "defaultText": {
+        "tr": "Yılımız",
+        "en": "Our year"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 197,
+        "w": 60,
+        "h": 3
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "yrFolio",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 197,
+        "w": 40,
+        "h": 3
+      }
+    }
+  ]
+}

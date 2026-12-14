@@ -1,0 +1,277 @@
+{
+  "id": "seasons_numbers",
+  "name": {
+    "tr": "Yaşam · Rakamlarla",
+    "en": "Living · In numbers"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "seasons",
+  "background": "card",
+  "elements": [
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 100
+      }
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "photoLabel",
+      "photo": "photo",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 104,
+        "w": 120,
+        "h": 4
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "seasonHeading",
+      "toc": "title",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Rakamlarla",
+        "en": "In numbers"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "box": {
+        "x": 14,
+        "y": 113,
+        "w": 120,
+        "h": 13
+      }
+    },
+    {
+      "id": "rule",
+      "type": "rule",
+      "style": "solid",
+      "color": "ink",
+      "weightPt": 0.6,
+      "box": {
+        "x": 14,
+        "y": 130,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "km",
+      "type": "text",
+      "style": "seasonStatNumber",
+      "autoFill": "distanceKm",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 136,
+        "w": 38,
+        "h": 13
+      }
+    },
+    {
+      "id": "kmLabel",
+      "type": "text",
+      "style": "seasonStatLabel",
+      "maxLines": 2,
+      "defaultText": {
+        "tr": "kilometre yol",
+        "en": "kilometres"
+      },
+      "box": {
+        "x": 14,
+        "y": 150,
+        "w": 38,
+        "h": 8
+      },
+      "when": {
+        "filled": "km"
+      }
+    },
+    {
+      "id": "early",
+      "type": "text",
+      "style": "seasonStatNumber",
+      "autoFill": "earliestTime",
+      "maxLines": 1,
+      "box": {
+        "x": 56,
+        "y": 136,
+        "w": 38,
+        "h": 13
+      }
+    },
+    {
+      "id": "earlyLabel",
+      "type": "text",
+      "style": "seasonStatLabel",
+      "maxLines": 2,
+      "defaultText": {
+        "tr": "en erken fotoğraf",
+        "en": "earliest photo"
+      },
+      "box": {
+        "x": 56,
+        "y": 150,
+        "w": 38,
+        "h": 8
+      },
+      "when": {
+        "filled": "early"
+      }
+    },
+    {
+      "id": "late",
+      "type": "text",
+      "style": "seasonStatNumber",
+      "autoFill": "latestTime",
+      "maxLines": 1,
+      "box": {
+        "x": 98,
+        "y": 136,
+        "w": 38,
+        "h": 13
+      }
+    },
+    {
+      "id": "lateLabel",
+      "type": "text",
+      "style": "seasonStatLabel",
+      "maxLines": 2,
+      "defaultText": {
+        "tr": "en geç fotoğraf",
+        "en": "latest photo"
+      },
+      "box": {
+        "x": 98,
+        "y": 150,
+        "w": 38,
+        "h": 8
+      },
+      "when": {
+        "filled": "late"
+      }
+    },
+    {
+      "id": "photos",
+      "type": "text",
+      "style": "seasonStatNumber",
+      "autoFill": "photoCount",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 165,
+        "w": 38,
+        "h": 13
+      }
+    },
+    {
+      "id": "photosLabel",
+      "type": "text",
+      "style": "seasonStatLabel",
+      "maxLines": 2,
+      "defaultText": {
+        "tr": "fotoğraf",
+        "en": "photos"
+      },
+      "box": {
+        "x": 14,
+        "y": 179,
+        "w": 38,
+        "h": 8
+      },
+      "when": {
+        "filled": "photos"
+      }
+    },
+    {
+      "id": "cities",
+      "type": "text",
+      "style": "seasonStatNumber",
+      "autoFill": "cityCount",
+      "maxLines": 1,
+      "box": {
+        "x": 56,
+        "y": 165,
+        "w": 38,
+        "h": 13
+      }
+    },
+    {
+      "id": "citiesLabel",
+      "type": "text",
+      "style": "seasonStatLabel",
+      "maxLines": 2,
+      "defaultText": {
+        "tr": "şehir",
+        "en": "cities"
+      },
+      "box": {
+        "x": 56,
+        "y": 179,
+        "w": 38,
+        "h": 8
+      },
+      "when": {
+        "filled": "cities"
+      }
+    },
+    {
+      "id": "days",
+      "type": "text",
+      "style": "seasonStatNumber",
+      "autoFill": "dayCount",
+      "maxLines": 1,
+      "box": {
+        "x": 98,
+        "y": 165,
+        "w": 38,
+        "h": 13
+      }
+    },
+    {
+      "id": "daysLabel",
+      "type": "text",
+      "style": "seasonStatLabel",
+      "maxLines": 2,
+      "defaultText": {
+        "tr": "gün",
+        "en": "days"
+      },
+      "box": {
+        "x": 98,
+        "y": 179,
+        "w": 38,
+        "h": 8
+      },
+      "when": {
+        "filled": "days"
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 74,
+        "y": 196,
+        "w": 60,
+        "h": 4
+      }
+    }
+  ]
+}

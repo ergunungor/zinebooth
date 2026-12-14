@@ -1,0 +1,18 @@
+{
+  "id": "full_photo",
+  "name": { "tr": "Tam sayfa fotoğraf", "en": "Full-page photo" },
+  "kind": "inner",
+  "format": "a5",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "photo", "type": "photo",
+      "box": { "x": 10, "y": 10, "w": 128, "h": 176 }
+    },
+    {
+      "id": "caption", "type": "text", "style": "caption", "maxLines": 2,
+      "placeholder": { "tr": "Alt yazı (isteğe bağlı)", "en": "Caption (optional)" },
+      "box": { "x": 10, "y": 189, "w": 128, "h": 10 }
+    }
+  ]
+}

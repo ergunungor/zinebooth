@@ -1,0 +1,465 @@
+{
+  "id": "year_months",
+  "name": {
+    "tr": "Yılımız · Ay ay",
+    "en": "Our year · Month by month"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "year",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowBlue",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 120,
+        "y": -15
+      },
+      "radius": 95,
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      },
+      "stops": [
+        {
+          "color": "mist",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "glow",
+          "opacity": 1,
+          "at": 0.2
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.9,
+          "at": 0.36
+        },
+        {
+          "color": "flare",
+          "opacity": 0.35,
+          "at": 0.48
+        },
+        {
+          "color": "glow",
+          "opacity": 0.6,
+          "at": 0.58
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.3,
+          "at": 0.74
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 46,
+        "y": 13,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "autoFill": "issueTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 48,
+        "y": 15.1,
+        "w": 52,
+        "h": 2.6
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrTitle",
+      "toc": "title",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Ay ay",
+        "en": "Month by month"
+      },
+      "box": {
+        "x": 12,
+        "y": 24,
+        "w": 90,
+        "h": 9
+      }
+    },
+    {
+      "id": "year",
+      "type": "text",
+      "style": "yrTitle",
+      "autoFill": "albumYear",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 102,
+        "y": 24,
+        "w": 34,
+        "h": 9
+      }
+    },
+    {
+      "id": "m1",
+      "type": "photo",
+      "box": {
+        "x": 14.0,
+        "y": 40.0,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m2",
+      "type": "photo",
+      "box": {
+        "x": 54.5,
+        "y": 40.0,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m3",
+      "type": "photo",
+      "box": {
+        "x": 95.0,
+        "y": 40.0,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m4",
+      "type": "photo",
+      "box": {
+        "x": 14.0,
+        "y": 76.88,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m5",
+      "type": "photo",
+      "box": {
+        "x": 54.5,
+        "y": 76.88,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m6",
+      "type": "photo",
+      "box": {
+        "x": 95.0,
+        "y": 76.88,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m7",
+      "type": "photo",
+      "box": {
+        "x": 14.0,
+        "y": 113.75,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m8",
+      "type": "photo",
+      "box": {
+        "x": 54.5,
+        "y": 113.75,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m9",
+      "type": "photo",
+      "box": {
+        "x": 95.0,
+        "y": 113.75,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m10",
+      "type": "photo",
+      "box": {
+        "x": 14.0,
+        "y": 150.62,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m11",
+      "type": "photo",
+      "box": {
+        "x": 54.5,
+        "y": 150.62,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "m12",
+      "type": "photo",
+      "box": {
+        "x": 95.0,
+        "y": 150.62,
+        "w": 39.0,
+        "h": 35.38
+      }
+    },
+    {
+      "id": "mLabel1",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Ocak",
+        "en": "Jan"
+      },
+      "box": {
+        "x": 16.0,
+        "y": 42.0,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel2",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Şubat",
+        "en": "Feb"
+      },
+      "box": {
+        "x": 56.5,
+        "y": 42.0,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel3",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Mart",
+        "en": "Mar"
+      },
+      "box": {
+        "x": 97.0,
+        "y": 42.0,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel4",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Nisan",
+        "en": "Apr"
+      },
+      "box": {
+        "x": 16.0,
+        "y": 78.88,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel5",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Mayıs",
+        "en": "May"
+      },
+      "box": {
+        "x": 56.5,
+        "y": 78.88,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel6",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Haziran",
+        "en": "Jun"
+      },
+      "box": {
+        "x": 97.0,
+        "y": 78.88,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel7",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Temmuz",
+        "en": "Jul"
+      },
+      "box": {
+        "x": 16.0,
+        "y": 115.75,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel8",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Ağustos",
+        "en": "Aug"
+      },
+      "box": {
+        "x": 56.5,
+        "y": 115.75,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel9",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Eylül",
+        "en": "Sep"
+      },
+      "box": {
+        "x": 97.0,
+        "y": 115.75,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel10",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Ekim",
+        "en": "Oct"
+      },
+      "box": {
+        "x": 16.0,
+        "y": 152.62,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel11",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Kasım",
+        "en": "Nov"
+      },
+      "box": {
+        "x": 56.5,
+        "y": 152.62,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "mLabel12",
+      "type": "text",
+      "style": "yrPhotoTag",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Aralık",
+        "en": "Dec"
+      },
+      "box": {
+        "x": 97.0,
+        "y": 152.62,
+        "w": 30,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "runner",
+      "type": "text",
+      "style": "yrFolio",
+      "defaultText": {
+        "tr": "Yılımız",
+        "en": "Our year"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 197,
+        "w": 60,
+        "h": 3
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "yrFolio",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 197,
+        "w": 40,
+        "h": 3
+      }
+    }
+  ]
+}

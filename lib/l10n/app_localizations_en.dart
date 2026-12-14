@@ -1,0 +1,367 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Zine';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String get commonClear => 'Clear';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get devPhotoProbe => 'Photo probe';
+
+  @override
+  String get devGallery => 'Design system';
+
+  @override
+  String pageSeason(String season, String year) {
+    String _temp0 = intl.Intl.selectLogic(season, {
+      'winter': 'Winter',
+      'spring': 'Spring',
+      'summer': 'Summer',
+      'autumn': 'Autumn',
+      'other': '',
+    });
+    return '$_temp0 $year';
+  }
+
+  @override
+  String pagePhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pageCityCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cities',
+      one: '1 city',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pageIssueLine(String number, String date) {
+    return 'Issue $number · $date';
+  }
+
+  @override
+  String pageCoverSummary(int cities, int photos) {
+    String _temp0 = intl.Intl.pluralLogic(
+      cities,
+      locale: localeName,
+      other: '$cities cities',
+      one: '1 city',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos photos',
+      one: '1 photo',
+    );
+    return 'In this issue: $_temp0, $_temp1.';
+  }
+
+  @override
+  String pageCoverSummaryPhotos(int photos) {
+    String _temp0 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos photos',
+      one: '1 photo',
+    );
+    return 'In this issue: $_temp0.';
+  }
+
+  @override
+  String pageAppCredit(String app) {
+    return 'Made with $app';
+  }
+
+  @override
+  String pageStampNumber(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String get devTemplatePreview => 'Template preview';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonOptions => 'Options';
+
+  @override
+  String get newIssueNameLabel => 'Album name';
+
+  @override
+  String get newIssueNameHint => 'e.g. Lisbon';
+
+  @override
+  String newIssueNameHelper(String number) {
+    return 'The issue number is set automatically: $number.';
+  }
+
+  @override
+  String get newIssueCreate => 'Create';
+
+  @override
+  String get deleteIssueTitle => 'Delete album';
+
+  @override
+  String deleteIssueBody(String title) {
+    return '“$title” and all its pages will be deleted. Photos in your library aren\'t affected. This can\'t be undone.';
+  }
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabAlbums => 'Albums';
+
+  @override
+  String get tabCustomize => 'Custom';
+
+  @override
+  String get newAlbum => 'New album';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String get commonSoon => 'Coming soon';
+
+  @override
+  String get libraryLoading => 'Opening your albums';
+
+  @override
+  String get libraryFailedTitle => 'Your albums couldn\'t be opened';
+
+  @override
+  String get libraryFailedBody =>
+      'Something stopped your albums from loading. Try again, and if it keeps happening, close and reopen the app.';
+
+  @override
+  String get saveFailed =>
+      'Your changes couldn\'t be saved. Make sure your device has free space.';
+
+  @override
+  String get homeThisMonth => 'This month';
+
+  @override
+  String get homeContinue => 'Continue';
+
+  @override
+  String homePrintHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count more pages to print',
+      one: 'Add 1 more page to print',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePrintReady => 'Page count is ready to print';
+
+  @override
+  String get homeEmptyTitle => 'Start your first album';
+
+  @override
+  String get homeEmptyBody =>
+      'Place your photos on pages, add stamps and postmarks, then print it as a zine.';
+
+  @override
+  String get albumsTitle => 'Your albums';
+
+  @override
+  String get albumsEmptyTitle => 'You don\'t have an album yet';
+
+  @override
+  String get albumsEmptyBody =>
+      'Turn your photos into your first album, then print it as a zine.';
+
+  @override
+  String albumMeta(String number, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '1 page',
+    );
+    return 'Issue $number · $_temp0';
+  }
+
+  @override
+  String albumsLoadFailures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count albums couldn\'t be opened.',
+      one: '1 album couldn\'t be opened.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customizeBody =>
+      'Set how your stamps and photobooth pages look. Pages in your albums use these styles.';
+
+  @override
+  String get customizeStamps => 'Stamp styles';
+
+  @override
+  String get customizeStampsBody => 'Edge, paper color, postmark';
+
+  @override
+  String get customizePhotobooth => 'Photobooth styles';
+
+  @override
+  String get customizePhotoboothBody => 'Strip layout, frame, date';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get newAlbumTheme => 'Theme';
+
+  @override
+  String get albumOpenHint => 'Opens the album';
+
+  @override
+  String albumPageLabel(int number) {
+    return 'Page $number';
+  }
+
+  @override
+  String get albumCoverLabel => 'Cover';
+
+  @override
+  String get albumBackLabel => 'Back cover';
+
+  @override
+  String editorPageOf(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get editorPageSettings => 'Page settings';
+
+  @override
+  String get editorChoosePhoto => 'Choose photo';
+
+  @override
+  String get editorReplacePhoto => 'Replace photo';
+
+  @override
+  String get editorEditText => 'Edit text';
+
+  @override
+  String get editorTextLabel => 'Text';
+
+  @override
+  String get editorTextColor => 'Text colour';
+
+  @override
+  String get editorColorDefault => 'Template';
+
+  @override
+  String get colorInk => 'Ink';
+
+  @override
+  String get colorCard => 'Off-white';
+
+  @override
+  String get colorPostalRed => 'Red';
+
+  @override
+  String get colorPostalBlue => 'Navy';
+
+  @override
+  String get colorKraft => 'Kraft';
+
+  @override
+  String get colorInkMuted => 'Grey';
+
+  @override
+  String get editorStampCaption => 'Stamp caption';
+
+  @override
+  String get editorPhotoFailed => 'Couldn\'t add the photo. Try another one.';
+
+  @override
+  String get editorNoSettings => 'This page has no settings.';
+
+  @override
+  String get toggleTicket => 'Boarding pass';
+
+  @override
+  String get toggleTicketHelp => 'Turn it off to get a note area instead.';
+
+  @override
+  String togglePostmark(int number) {
+    return 'Stamp $number postmark';
+  }
+
+  @override
+  String get albumSharePdf => 'Share as PDF';
+
+  @override
+  String get albumPdfPreparing => 'Preparing PDF';
+
+  @override
+  String get albumPdfFailed => 'Couldn\'t prepare the PDF. Try again.';
+
+  @override
+  String albumPdfFileName(String title, String number) {
+    return '$title · Issue $number';
+  }
+
+  @override
+  String pageTripDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String pageCityStats(int photos, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos photos',
+      one: '1 photo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0 · $_temp1';
+  }
+}

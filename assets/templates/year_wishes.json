@@ -1,0 +1,340 @@
+{
+  "id": "year_wishes",
+  "name": {
+    "tr": "Yılımız · Dileklerimiz",
+    "en": "Our year · Our wishes"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "year",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowRed",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 151,
+        "y": 213
+      },
+      "radius": 110,
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      },
+      "stops": [
+        {
+          "color": "blush",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "flare",
+          "opacity": 1,
+          "at": 0.16
+        },
+        {
+          "color": "ember",
+          "opacity": 0.95,
+          "at": 0.3
+        },
+        {
+          "color": "glow",
+          "opacity": 0.55,
+          "at": 0.4
+        },
+        {
+          "color": "flare",
+          "opacity": 0.85,
+          "at": 0.5
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.45,
+          "at": 0.6
+        },
+        {
+          "color": "flare",
+          "opacity": 0.55,
+          "at": 0.7
+        },
+        {
+          "color": "glow",
+          "opacity": 0.25,
+          "at": 0.82
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 46,
+        "y": 13,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "autoFill": "issueTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 48,
+        "y": 15.1,
+        "w": 52,
+        "h": 2.6
+      }
+    },
+    {
+      "id": "year",
+      "type": "text",
+      "style": "yrYear",
+      "autoFill": "nextYear",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 24,
+        "w": 124,
+        "h": 24
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrKicker",
+      "toc": "title",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "için dileklerimiz",
+        "en": "our wishes for next year"
+      },
+      "box": {
+        "x": 12,
+        "y": 50,
+        "w": 124,
+        "h": 4
+      }
+    },
+    {
+      "id": "n1",
+      "type": "text",
+      "style": "yrRank",
+      "defaultText": {
+        "tr": "01",
+        "en": "01"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 70,
+        "w": 12,
+        "h": 4
+      }
+    },
+    {
+      "id": "wish1",
+      "type": "text",
+      "style": "yrWish",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Bir dilek",
+        "en": "A wish"
+      },
+      "box": {
+        "x": 28,
+        "y": 68,
+        "w": 106,
+        "h": 7
+      }
+    },
+    {
+      "id": "rule1",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 14,
+        "y": 78,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "n2",
+      "type": "text",
+      "style": "yrRank",
+      "defaultText": {
+        "tr": "02",
+        "en": "02"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 89,
+        "w": 12,
+        "h": 4
+      }
+    },
+    {
+      "id": "wish2",
+      "type": "text",
+      "style": "yrWish",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Bir dilek",
+        "en": "A wish"
+      },
+      "box": {
+        "x": 28,
+        "y": 87,
+        "w": 106,
+        "h": 7
+      }
+    },
+    {
+      "id": "rule2",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 14,
+        "y": 97,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "n3",
+      "type": "text",
+      "style": "yrRank",
+      "defaultText": {
+        "tr": "03",
+        "en": "03"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 108,
+        "w": 12,
+        "h": 4
+      }
+    },
+    {
+      "id": "wish3",
+      "type": "text",
+      "style": "yrWish",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Bir dilek",
+        "en": "A wish"
+      },
+      "box": {
+        "x": 28,
+        "y": 106,
+        "w": 106,
+        "h": 7
+      }
+    },
+    {
+      "id": "rule3",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 14,
+        "y": 116,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "n4",
+      "type": "text",
+      "style": "yrRank",
+      "defaultText": {
+        "tr": "04",
+        "en": "04"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 127,
+        "w": 12,
+        "h": 4
+      }
+    },
+    {
+      "id": "wish4",
+      "type": "text",
+      "style": "yrWish",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Bir dilek",
+        "en": "A wish"
+      },
+      "box": {
+        "x": 28,
+        "y": 125,
+        "w": 106,
+        "h": 7
+      }
+    },
+    {
+      "id": "rule4",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 14,
+        "y": 135,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "runner",
+      "type": "text",
+      "style": "yrFolio",
+      "defaultText": {
+        "tr": "Yılımız",
+        "en": "Our year"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 197,
+        "w": 60,
+        "h": 3
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "yrFolio",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 197,
+        "w": 40,
+        "h": 3
+      }
+    }
+  ]
+}

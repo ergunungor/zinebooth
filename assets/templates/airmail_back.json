@@ -1,0 +1,160 @@
+{
+  "id": "airmail_back",
+  "name": {
+    "tr": "Hava Postası · Zarf",
+    "en": "Air Mail · Envelope"
+  },
+  "kind": "back",
+  "format": "a5",
+  "family": "airmail",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "bandTop",
+      "type": "stripes",
+      "colors": [
+        "postalRed",
+        "card",
+        "postalBlue",
+        "card"
+      ],
+      "stripeMm": 2.2,
+      "box": {
+        "x": 10,
+        "y": 10,
+        "w": 128,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "bandBottom",
+      "type": "stripes",
+      "colors": [
+        "postalRed",
+        "card",
+        "postalBlue",
+        "card"
+      ],
+      "stripeMm": 2.2,
+      "box": {
+        "x": 10,
+        "y": 196.5,
+        "w": 128,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "stampPlace",
+      "type": "box",
+      "stroke": "inkMuted",
+      "strokePt": 0.6,
+      "dashed": true,
+      "box": {
+        "x": 18,
+        "y": 22,
+        "w": 26,
+        "h": 32
+      }
+    },
+    {
+      "id": "stampLabel",
+      "type": "text",
+      "style": "ticketLabel",
+      "defaultText": {
+        "tr": "PUL YERİ",
+        "en": "STAMP"
+      },
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 18,
+        "y": 36.5,
+        "w": 26,
+        "h": 2.6
+      }
+    },
+    {
+      "id": "postmark",
+      "type": "postmark",
+      "box": {
+        "x": 34,
+        "y": 34,
+        "w": 38,
+        "h": 24,
+        "rotation": -8
+      }
+    },
+    {
+      "id": "toLabel",
+      "type": "text",
+      "style": "ticketLabel",
+      "defaultText": {
+        "tr": "ALICI",
+        "en": "TO"
+      },
+      "align": "left",
+      "maxLines": 1,
+      "box": {
+        "x": 72,
+        "y": 110,
+        "w": 60,
+        "h": 2.6
+      }
+    },
+    {
+      "id": "address",
+      "type": "text",
+      "style": "handAddress",
+      "maxLines": 3,
+      "placeholder": {
+        "tr": "Ad, adres…",
+        "en": "Name, address…"
+      },
+      "box": {
+        "x": 72,
+        "y": 114,
+        "w": 60,
+        "h": 22.5
+      }
+    },
+    {
+      "id": "addressLines",
+      "type": "lines",
+      "spacingMm": 7.5,
+      "color": "line",
+      "weightPt": 0.5,
+      "box": {
+        "x": 72,
+        "y": 114,
+        "w": 60,
+        "h": 22.5
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "backTitle",
+      "autoFill": "issueTitle",
+      "maxLines": 1,
+      "box": {
+        "x": 16,
+        "y": 176,
+        "w": 100,
+        "h": 11
+      }
+    },
+    {
+      "id": "issueLine",
+      "type": "text",
+      "style": "smallNote",
+      "autoFill": "issueLine",
+      "maxLines": 1,
+      "box": {
+        "x": 16,
+        "y": 189,
+        "w": 100,
+        "h": 3
+      }
+    }
+  ]
+}

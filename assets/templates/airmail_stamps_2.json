@@ -1,0 +1,78 @@
+{
+  "id": "airmail_stamps_2",
+  "name": {
+    "tr": "Hava Postası · 2 pul ve not",
+    "en": "Air Mail · 2 stamps & note"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "airmail",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "s1",
+      "type": "stamp",
+      "box": {
+        "x": 14,
+        "y": 16,
+        "w": 64,
+        "h": 82,
+        "rotation": -2
+      }
+    },
+    {
+      "id": "s2",
+      "type": "stamp",
+      "box": {
+        "x": 16,
+        "y": 106,
+        "w": 64,
+        "h": 82,
+        "rotation": 2
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "style": "handNote",
+      "maxLines": 11,
+      "placeholder": {
+        "tr": "Notlar…",
+        "en": "Notes…"
+      },
+      "box": {
+        "x": 86,
+        "y": 18,
+        "w": 48,
+        "h": 62
+      }
+    },
+    {
+      "id": "writeLines",
+      "type": "lines",
+      "spacingMm": 7,
+      "color": "line",
+      "weightPt": 0.5,
+      "box": {
+        "x": 86,
+        "y": 84,
+        "w": 48,
+        "h": 98
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "smallNote",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 118,
+        "y": 194,
+        "w": 20,
+        "h": 3
+      }
+    }
+  ]
+}

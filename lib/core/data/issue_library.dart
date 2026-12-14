@@ -1,0 +1,229 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+import '../domain/issue/issue.dart';
+import '../domain/template/album_theme.dart';
+import '../domain/template/template.dart';
+import 'issue_store.dart';
+import 'photo_image_cache.dart';
+import 'template_catalog.dart';
+
+enum LibraryStatus { loading, ready, failed }
+
+/// Uygulamanın dergileri ve onlara bağlı servisler (DECISIONS.md, karar 6).
+///
+/// Değişiklikler [update] ile gelir: liste hemen güncellenir, diske kısa bir gecikmeyle
+/// yazılır (art arda gelen düzenlemeler tek kayda iner). Uygulama arka plana geçerken ve
+/// editörden çıkarken [flush] çağrılır.
+class IssueLibrary extends ChangeNotifier {
+  IssueLibrary({
+    required this.openStore,
+    this.bundle,
+    PhotoImageCache? photos,
+    this.saveDelay = const Duration(milliseconds: 400),
+  }) : photos = photos ?? PhotoImageCache();
+
+  /// Depoyu açar (uygulamada [IssueStore.open], testlerde geçici klasör).
+  final Future<IssueStore> Function() openStore;
+
+  /// Şablon dosyalarının okunduğu bundle (null: uygulamanınki).
+  final AssetBundle? bundle;
+  final Duration saveDelay;
+
+  /// Ekran önizlemeleri.
+  final PhotoImageCache photos;
+
+  LibraryStatus _status = LibraryStatus.loading;
+  LibraryStatus get status => _status;
+
+  late IssueStore _store;
+  IssueStore get store => _store;
+
+  late TemplateCatalog _catalog;
+  TemplateCatalog get catalog => _catalog;
+
+  List<Issue> _issues = const [];
+
+  /// Son düzenlenen önce.
+  List<Issue> get issues => _issues;
+
+  List<IssueLoadFailure> _failures = const [];
+  List<IssueLoadFailure> get failures => _failures;
+
+  /// Son kayıt hatası; arayüz bildirir. Başarılı kayıt temizler.
+  Object? _saveError;
+  Object? get saveError => _saveError;
+
+  /// Son kaydı başarısız olan dergiler; [retrySaves] yeniden yazar.
+  final Set<String> _unsaved = {};
+
+  final Map<String, Timer> _timers = {};
+  final Map<String, Future<void>> _writes = {};
+
+  /// Depoyu açar ve dergileri okur. Açılamazsa tekrar çağrılabilir ("Tekrar dene").
+  Future<void> init() async {
+    if (_status != LibraryStatus.loading) {
+      _status = LibraryStatus.loading;
+      notifyListeners();
+    }
+    try {
+      _store = await openStore();
+      _catalog = await TemplateCatalog.load(bundle);
+      final listing = await _store.list();
+      _issues = listing.issues;
+      _failures = listing.failures;
+      _status = LibraryStatus.ready;
+    } catch (e, s) {
+      debugPrint('Kütüphane açılamadı: $e\n$s');
+      _status = LibraryStatus.failed;
+    }
+    notifyListeners();
+  }
+
+  /// Sıradaki sayı numarası: okunabilen dergilerin en büyüğünün bir fazlası.
+  ///
+  /// Bellekteki listeden hesaplanır, diske gitmez (formu bekletmemek için).
+  int get nextIssueNumber {
+    var max = 0;
+    for (final i in _issues) {
+      if (i.number > max) max = i.number;
+    }
+    return max + 1;
+  }
+
+  Issue? byId(String id) {
+    for (final i in _issues) {
+      if (i.id == id) return i;
+    }
+    return null;
+  }
+
+  /// Yeni dergi: temanın başlangıç sayfalarıyla açılır (karar 22). Tema bulunmazsa
+  /// kapak ve arka kapakla başlar (PRODUCT.md §4). Hemen kaydedilir.
+  Future<Issue> create({
+    required String title,
+    required String languageCode,
+    String themeId = AlbumTheme.classicId,
+  }) async {
+    final now = DateTime.now().toUtc();
+    final theme = _catalog.theme(themeId);
+    final templateIds =
+        theme?.startPages ??
+        [
+          for (final kind in const [TemplateKind.cover, TemplateKind.back])
+            _catalog.ofKind(kind).first.id,
+        ];
+    final issue = Issue(
+      id: LocalId.next(),
+      title: title.trim(),
+      number: nextIssueNumber,
+      languageCode: languageCode,
+      createdAt: now,
+      updatedAt: now,
+      themeId: theme?.id ?? AlbumTheme.classicId,
+      pages: [
+        for (final templateId in templateIds)
+          IssuePage(id: LocalId.next(), templateId: templateId),
+      ],
+    );
+    try {
+      await _store.save(issue);
+    } catch (e) {
+      _saveError = e;
+      notifyListeners();
+      rethrow;
+    }
+    _issues = [issue, ..._issues];
+    notifyListeners();
+    return issue;
+  }
+
+  /// Dergiyi değiştirir; düzenleme zamanı güncellenir, kayıt kısa bir gecikmeyle yapılır.
+  void update(Issue issue) {
+    final updated = issue.copyWith(updatedAt: DateTime.now().toUtc());
+    _issues = [
+      updated,
+      for (final i in _issues)
+        if (i.id != issue.id) i,
+    ];
+    _timers[issue.id]?.cancel();
+    _timers[issue.id] = Timer(saveDelay, () => _write(issue.id));
+    notifyListeners();
+  }
+
+  /// Bekleyen bütün kayıtları hemen yapar.
+  Future<void> flush() async {
+    final ids = _timers.keys.toList();
+    for (final t in _timers.values) {
+      t.cancel();
+    }
+    _timers.clear();
+    await Future.wait([for (final id in ids) _write(id)]);
+  }
+
+  /// Kaydedilemeyen dergileri yeniden yazar. Bekleyen bir şey yoksa hatayı temizler.
+  Future<void> retrySaves() async {
+    final ids = _unsaved.toList();
+    if (ids.isEmpty) {
+      if (_saveError != null) {
+        _saveError = null;
+        notifyListeners();
+      }
+      return;
+    }
+    await Future.wait([for (final id in ids) _write(id)]);
+  }
+
+  /// Aynı derginin kayıtları sırayla yapılır; her kayıt o anki en son hâli yazar.
+  Future<void> _write(String id) {
+    _timers.remove(id);
+    final previous = _writes[id] ?? Future<void>.value();
+    final next = previous.then((_) async {
+      final issue = byId(id);
+      if (issue == null) return;
+      try {
+        await _store.save(issue);
+        _unsaved.remove(id);
+        if (_saveError != null && _unsaved.isEmpty) {
+          _saveError = null;
+          notifyListeners();
+        }
+      } catch (e) {
+        _unsaved.add(id);
+        _saveError = e;
+        notifyListeners();
+      }
+    });
+    _writes[id] = next;
+    return next.whenComplete(() {
+      if (identical(_writes[id], next)) _writes.remove(id);
+    });
+  }
+
+  /// Dergiyi ve fotoğraflarını siler (onayı arayüz alır).
+  Future<void> delete(String id) async {
+    _timers.remove(id)?.cancel();
+    _unsaved.remove(id);
+    await _writes[id];
+    await _store.delete(id);
+    photos.evictPrefix('$id/');
+    _issues = [
+      for (final i in _issues)
+        if (i.id != id) i,
+    ];
+    notifyListeners();
+  }
+
+  /// Önizleme önbelleğinin anahtarı.
+  static String photoKey(String issueId, String photoId) => '$issueId/$photoId';
+
+  @override
+  void dispose() {
+    for (final t in _timers.values) {
+      t.cancel();
+    }
+    super.dispose();
+  }
+}

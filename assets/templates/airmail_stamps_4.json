@@ -1,0 +1,87 @@
+{
+  "id": "airmail_stamps_4",
+  "name": {
+    "tr": "Hava Postası · 4 pul",
+    "en": "Air Mail · 4 stamps"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "airmail",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "s1",
+      "type": "stamp",
+      "box": {
+        "x": 13,
+        "y": 16,
+        "w": 58,
+        "h": 72,
+        "rotation": -2
+      }
+    },
+    {
+      "id": "s2",
+      "type": "stamp",
+      "box": {
+        "x": 77,
+        "y": 16,
+        "w": 58,
+        "h": 72,
+        "rotation": 1.5
+      }
+    },
+    {
+      "id": "s3",
+      "type": "stamp",
+      "box": {
+        "x": 13,
+        "y": 108,
+        "w": 58,
+        "h": 72,
+        "rotation": 2
+      }
+    },
+    {
+      "id": "s4",
+      "type": "stamp",
+      "box": {
+        "x": 77,
+        "y": 108,
+        "w": 58,
+        "h": 72,
+        "rotation": -1.5
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "style": "handNoteBlue",
+      "maxLines": 1,
+      "placeholder": {
+        "tr": "Kısa bir not",
+        "en": "A short note"
+      },
+      "box": {
+        "x": 14,
+        "y": 187,
+        "w": 90,
+        "h": 6
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "smallNote",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 118,
+        "y": 194,
+        "w": 20,
+        "h": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "id": "year_numbers",
+  "name": {
+    "tr": "Yılımız · Rakamlarla",
+    "en": "Our year · In numbers"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "year",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowRed",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 74,
+        "y": -20
+      },
+      "radius": 110,
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      },
+      "stops": [
+        {
+          "color": "blush",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "flare",
+          "opacity": 1,
+          "at": 0.16
+        },
+        {
+          "color": "ember",
+          "opacity": 0.95,
+          "at": 0.3
+        },
+        {
+          "color": "glow",
+          "opacity": 0.55,
+          "at": 0.4
+        },
+        {
+          "color": "flare",
+          "opacity": 0.85,
+          "at": 0.5
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.45,
+          "at": 0.6
+        },
+        {
+          "color": "flare",
+          "opacity": 0.55,
+          "at": 0.7
+        },
+        {
+          "color": "glow",
+          "opacity": 0.25,
+          "at": 0.82
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 46,
+        "y": 13,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "autoFill": "issueTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 48,
+        "y": 15.1,
+        "w": 52,
+        "h": 2.6
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrKicker",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Rakamlarla yılımız",
+        "en": "Our year in numbers"
+      },
+      "toc": "title",
+      "box": {
+        "x": 12,
+        "y": 26,
+        "w": 124,
+        "h": 4
+      }
+    },
+    {
+      "id": "photos",
+      "type": "text",
+      "style": "yrStat",
+      "autoFill": "photoCount",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 44,
+        "w": 58,
+        "h": 15
+      }
+    },
+    {
+      "id": "photosLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "fotoğraf",
+        "en": "photos"
+      },
+      "box": {
+        "x": 14,
+        "y": 61,
+        "w": 58,
+        "h": 3.5
+      },
+      "when": {
+        "filled": "photos"
+      }
+    },
+    {
+      "id": "days",
+      "type": "text",
+      "style": "yrStat",
+      "autoFill": "dayCount",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 76,
+        "y": 44,
+        "w": 58,
+        "h": 15
+      }
+    },
+    {
+      "id": "daysLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "gün",
+        "en": "days"
+      },
+      "box": {
+        "x": 76,
+        "y": 61,
+        "w": 58,
+        "h": 3.5
+      },
+      "when": {
+        "filled": "days"
+      }
+    },
+    {
+      "id": "cities",
+      "type": "text",
+      "style": "yrStatRed",
+      "autoFill": "cityCount",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 80,
+        "w": 58,
+        "h": 15
+      }
+    },
+    {
+      "id": "citiesLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "şehir",
+        "en": "cities"
+      },
+      "box": {
+        "x": 14,
+        "y": 97,
+        "w": 58,
+        "h": 3.5
+      },
+      "when": {
+        "filled": "cities"
+      }
+    },
+    {
+      "id": "km",
+      "type": "text",
+      "style": "yrStatRed",
+      "autoFill": "distanceKm",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 76,
+        "y": 80,
+        "w": 58,
+        "h": 15
+      }
+    },
+    {
+      "id": "kmLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "kilometre",
+        "en": "kilometres"
+      },
+      "box": {
+        "x": 76,
+        "y": 97,
+        "w": 58,
+        "h": 3.5
+      },
+      "when": {
+        "filled": "km"
+      }
+    },
+    {
+      "id": "rule",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 24,
+        "y": 128,
+        "w": 100,
+        "h": 0
+      }
+    },
+    {
+      "id": "dayKicker",
+      "type": "text",
+      "style": "yrSub",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "En çok fotoğraf çektiğimiz gün",
+        "en": "The day we took the most photos"
+      },
+      "box": {
+        "x": 12,
+        "y": 138,
+        "w": 124,
+        "h": 3.6
+      }
+    },
+    {
+      "id": "busiest",
+      "type": "text",
+      "style": "yrCaption",
+      "autoFill": "busiestDay",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 145,
+        "w": 124,
+        "h": 8
+      }
+    },
+    {
+      "id": "busiestCount",
+      "type": "text",
+      "style": "yrSub",
+      "autoFill": "busiestDayCountLine",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 156,
+        "w": 124,
+        "h": 4
+      }
+    },
+    {
+      "id": "runner",
+      "type": "text",
+      "style": "yrFolio",
+      "defaultText": {
+        "tr": "Yılımız",
+        "en": "Our year"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 197,
+        "w": 60,
+        "h": 3
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "yrFolio",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 197,
+        "w": 40,
+        "h": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "back_simple",
+  "name": { "tr": "Arka kapak", "en": "Back cover" },
+  "kind": "back",
+  "format": "a5",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "title", "type": "text", "style": "backTitle", "autoFill": "issueTitle", "align": "center", "maxLines": 1,
+      "box": { "x": 14, "y": 78, "w": 120, "h": 12 }
+    },
+    {
+      "id": "issueLine", "type": "text", "style": "coverMeta", "autoFill": "issueLine", "align": "center", "maxLines": 1,
+      "box": { "x": 14, "y": 93, "w": 120, "h": 5 }
+    },
+    {
+      "id": "postmark", "type": "postmark",
+      "box": { "x": 56, "y": 108, "w": 36, "h": 22, "rotation": -6 }
+    },
+    {
+      "id": "credit", "type": "text", "style": "smallNote", "autoFill": "appCredit", "align": "center", "maxLines": 1,
+      "box": { "x": 14, "y": 190, "w": 120, "h": 5 }
+    }
+  ]
+}

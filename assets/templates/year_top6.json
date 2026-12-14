@@ -1,0 +1,123 @@
+{
+  "id": "year_top6",
+  "name": {
+    "tr": "Yılımız · Yılın kareleri",
+    "en": "Our year · Shots of the year"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "year",
+  "background": "night",
+  "elements": [
+    {
+      "id": "p1",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 77,
+        "h": 72
+      }
+    },
+    {
+      "id": "p2",
+      "type": "photo",
+      "box": {
+        "x": 74,
+        "y": -3,
+        "w": 77,
+        "h": 72
+      }
+    },
+    {
+      "id": "p3",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": 69,
+        "w": 77,
+        "h": 72
+      }
+    },
+    {
+      "id": "p4",
+      "type": "photo",
+      "box": {
+        "x": 74,
+        "y": 69,
+        "w": 77,
+        "h": 72
+      }
+    },
+    {
+      "id": "p5",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": 141,
+        "w": 77,
+        "h": 72
+      }
+    },
+    {
+      "id": "p6",
+      "type": "photo",
+      "box": {
+        "x": 74,
+        "y": 141,
+        "w": 77,
+        "h": 72
+      }
+    },
+    {
+      "id": "band",
+      "type": "box",
+      "fill": "night",
+      "box": {
+        "x": 34,
+        "y": 92,
+        "w": 80,
+        "h": 26
+      }
+    },
+    {
+      "id": "kicker",
+      "type": "text",
+      "style": "yrSub",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Yılın kareleri",
+        "en": "Shots of the year"
+      },
+      "box": {
+        "x": 36,
+        "y": 96.5,
+        "w": 76,
+        "h": 3.6
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrTitle",
+      "toc": "title",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Top 6",
+        "en": "Top 6"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "box": {
+        "x": 36,
+        "y": 103,
+        "w": 76,
+        "h": 9
+      }
+    }
+  ]
+}

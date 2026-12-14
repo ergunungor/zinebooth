@@ -1,0 +1,126 @@
+{
+  "id": "seasons_hero3",
+  "name": {
+    "tr": "Yaşam · Bir büyük, üç küçük",
+    "en": "Living · One big, three small"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "seasons",
+  "background": "card",
+  "elements": [
+    {
+      "id": "p1",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 143
+      }
+    },
+    {
+      "id": "p2",
+      "type": "photo",
+      "box": {
+        "x": -3,
+        "y": 140,
+        "w": 51,
+        "h": 73
+      }
+    },
+    {
+      "id": "p3",
+      "type": "photo",
+      "box": {
+        "x": 48,
+        "y": 140,
+        "w": 52,
+        "h": 73
+      }
+    },
+    {
+      "id": "p4",
+      "type": "photo",
+      "box": {
+        "x": 100,
+        "y": 140,
+        "w": 51,
+        "h": 73
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "seasonOverHeadline",
+      "toc": "title",
+      "maxLines": 2,
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "box": {
+        "x": 14,
+        "y": 104,
+        "w": 120,
+        "h": 22
+      }
+    },
+    {
+      "id": "l1",
+      "type": "text",
+      "style": "seasonPhotoLabel",
+      "autoFill": "photoLabel",
+      "photo": "p1",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 129,
+        "w": 120,
+        "h": 4
+      }
+    },
+    {
+      "id": "l2",
+      "type": "text",
+      "style": "seasonPhotoLabel",
+      "autoFill": "photoLabel",
+      "photo": "p2",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 194,
+        "w": 32,
+        "h": 4
+      }
+    },
+    {
+      "id": "l3",
+      "type": "text",
+      "style": "seasonPhotoLabel",
+      "autoFill": "photoLabel",
+      "photo": "p3",
+      "maxLines": 1,
+      "box": {
+        "x": 54,
+        "y": 194,
+        "w": 40,
+        "h": 4
+      }
+    },
+    {
+      "id": "l4",
+      "type": "text",
+      "style": "seasonPhotoLabel",
+      "autoFill": "photoLabel",
+      "photo": "p4",
+      "maxLines": 1,
+      "box": {
+        "x": 106,
+        "y": 194,
+        "w": 30,
+        "h": 4
+      }
+    }
+  ]
+}
