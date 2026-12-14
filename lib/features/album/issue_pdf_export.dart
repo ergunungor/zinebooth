@@ -6,29 +6,47 @@ import 'package:path_provider/path_provider.dart';
 import '../../core/data/issue_library.dart';
 import '../../core/domain/issue/issue.dart';
 import '../../core/pdf/pdf_fonts.dart';
+import '../../core/pdf/booklet_pdf.dart';
 import '../../core/pdf/reading_pdf.dart';
 
-/// Derginin okuma PDF'ini geçici klasöre yazar. Fotoğraflar cihazdan çıkmaz; dosyayı
+/// PDF türü (karar 30): okuma sırasıyla A5 sayfalar ya da baskı kitapçığı.
+enum PdfKind { reading, booklet }
+
+/// Derginin PDF'ini geçici klasöre yazar. Fotoğraflar cihazdan çıkmaz; dosyayı
 /// nereye göndereceğine kullanıcı paylaşım sayfasında karar verir.
-Future<File> exportReadingPdf({
+Future<File> exportIssuePdf({
   required IssueLibrary library,
   required Issue issue,
+  required PdfKind kind,
   required String fileName,
   required String creator,
 }) async {
   final fonts = await PdfFontSet.load(rootBundle.load);
   final store = library.store;
-  final bytes = await ReadingPdf.build(
-    issue: issue,
-    catalog: library.catalog,
-    fonts: fonts,
-    creator: creator,
-    pathOf: (p) => store.photoFile(issue.id, p).path,
-    read: (path) async {
-      final f = File(path);
-      return await f.exists() ? f.readAsBytes() : null;
-    },
-  );
+  String pathOf(PhotoAsset p) => store.photoFile(issue.id, p).path;
+  Future<Uint8List?> read(String path) async {
+    final f = File(path);
+    return await f.exists() ? f.readAsBytes() : null;
+  }
+
+  final bytes = switch (kind) {
+    PdfKind.reading => await ReadingPdf.build(
+      issue: issue,
+      catalog: library.catalog,
+      fonts: fonts,
+      creator: creator,
+      pathOf: pathOf,
+      read: read,
+    ),
+    PdfKind.booklet => await BookletPdf.build(
+      issue: issue,
+      catalog: library.catalog,
+      fonts: fonts,
+      creator: creator,
+      pathOf: pathOf,
+      read: read,
+    ),
+  };
   final dir = Directory('${(await getTemporaryDirectory()).path}/pdf');
   // Önceki dışa aktarmalar silinir; geçici klasör büyümesin.
   if (await dir.exists()) await dir.delete(recursive: true);

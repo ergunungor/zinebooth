@@ -1,0 +1,68 @@
+{
+  "id": "seasons_notes",
+  "name": {
+    "tr": "Yaşam · Notlar",
+    "en": "Living · Notes"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "seasons",
+  "background": "card",
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "style": "seasonHeading",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Notlar",
+        "en": "Notes"
+      },
+      "box": {
+        "x": 14,
+        "y": 18,
+        "w": 120,
+        "h": 11
+      }
+    },
+    {
+      "id": "rule",
+      "type": "rule",
+      "color": "ink",
+      "weightPt": 0.4,
+      "box": {
+        "x": 14,
+        "y": 34,
+        "w": 120,
+        "h": 0
+      }
+    },
+    {
+      "id": "lines",
+      "type": "lines",
+      "spacingMm": 8,
+      "color": "line",
+      "weightPt": 0.4,
+      "box": {
+        "x": 14,
+        "y": 36,
+        "w": 120,
+        "h": 152
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "seasonMeta",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 194,
+        "w": 38,
+        "h": 3
+      }
+    }
+  ]
+}

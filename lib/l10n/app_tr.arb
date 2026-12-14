@@ -453,5 +453,71 @@
         "type": "int"
       }
     }
+  },
+  "pdfReadingTitle": "Okuma PDF'i",
+  "@pdfReadingTitle": {
+    "description": "Paylaş menüsü: okuma PDF seçeneği"
+  },
+  "pdfReadingBody": "Sayfa sayfa; ekranda okumak ve göndermek için.",
+  "@pdfReadingBody": {
+    "description": "Okuma PDF açıklaması"
+  },
+  "pdfBookletTitle": "Baskı kitapçığı",
+  "@pdfBookletTitle": {
+    "description": "Paylaş menüsü: kitapçık seçeneği"
+  },
+  "pdfBookletBody": "A4'e bas, ortadan katla, zımbala: A5 bir dergi olur.",
+  "@pdfBookletBody": {
+    "description": "Kitapçık açıklaması"
+  },
+  "printGuideTitle": "Baskı rehberi",
+  "@printGuideTitle": {
+    "description": "Kitapçık öncesi rehber başlığı"
+  },
+  "printGuideSheets": "{sheets, plural, =1{1 A4 yaprak, çift taraflı} other{{sheets} A4 yaprak, çift taraflı}}",
+  "@printGuideSheets": {
+    "description": "Kaç yaprak basılacağı",
+    "placeholders": {
+      "sheets": {
+        "type": "int"
+      }
+    }
+  },
+  "printGuideNotes": "{count, plural, =1{Sayfa sayısı 4'ün katı olsun diye arka kapaktan önce 1 notlar sayfası eklenecek.} other{Sayfa sayısı 4'ün katı olsun diye arka kapaktan önce {count} notlar sayfası eklenecek.}}",
+  "@printGuideNotes": {
+    "description": "Eklenecek notlar sayfası",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printGuideTell": "Fotokopiciye şunu söyle",
+  "@printGuideTell": {
+    "description": "Rehber alt başlığı"
+  },
+  "printGuideSettings": "A4, çift taraflı, kısa kenardan çevir, %100 ölçek (sayfaya sığdır kapalı).",
+  "@printGuideSettings": {
+    "description": "Baskı ayarları"
+  },
+  "printGuideFold": "Sonra yaprakları sırasıyla üst üste koy, ortadan katla ve sırtından zımbala.",
+  "@printGuideFold": {
+    "description": "Katlama adımı"
+  },
+  "printGuideCreate": "Kitapçık PDF'ini hazırla",
+  "@printGuideCreate": {
+    "description": "Rehberdeki ana buton"
+  },
+  "albumBookletFileName": "{title} · Sayı {number} · Kitapçık",
+  "@albumBookletFileName": {
+    "description": "Kitapçık PDF dosya adı",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

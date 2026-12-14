@@ -13,6 +13,7 @@ class AlbumTheme {
     required this.description,
     required this.startPages,
     required this.pages,
+    this.notes,
     this.available = true,
   });
 
@@ -31,6 +32,7 @@ class AlbumTheme {
       ),
       startPages: ids('startPages'),
       pages: ids('pages'),
+      notes: r.optString('notes'),
       available: r.optBool('available', true),
     );
   }
@@ -47,6 +49,10 @@ class AlbumTheme {
 
   /// Bu albüme eklenebilecek sayfa şablonları ([startPages] dahil).
   final List<String> pages;
+
+  /// Kitapçıkta sayfa sayısını 4'e tamamlayan notlar sayfası (karar 30). Verilmezse
+  /// ortak notlar sayfası ([TemplateCatalog.commonNotesId]).
+  final String? notes;
 
   /// Yanlışsa seçicide "Yakında" görünür, seçilemez.
   final bool available;

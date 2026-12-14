@@ -1,0 +1,137 @@
+{
+  "id": "year_notes",
+  "name": {
+    "tr": "Yılımız · Notlar",
+    "en": "Our year · Notes"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "year",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowBlue",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 151,
+        "y": 213
+      },
+      "radius": 95,
+      "box": {
+        "x": -3,
+        "y": -3,
+        "w": 154,
+        "h": 216
+      },
+      "stops": [
+        {
+          "color": "mist",
+          "opacity": 0.9,
+          "at": 0
+        },
+        {
+          "color": "glow",
+          "opacity": 0.85,
+          "at": 0.25
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.5,
+          "at": 0.55
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 46,
+        "y": 13,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "autoFill": "issueTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 48,
+        "y": 15.1,
+        "w": 52,
+        "h": 2.6
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrTitle",
+      "align": "center",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Notlar",
+        "en": "Notes"
+      },
+      "box": {
+        "x": 12,
+        "y": 24,
+        "w": 124,
+        "h": 9
+      }
+    },
+    {
+      "id": "lines",
+      "type": "lines",
+      "spacingMm": 9,
+      "color": "fog",
+      "weightPt": 0.3,
+      "box": {
+        "x": 14,
+        "y": 40,
+        "w": 120,
+        "h": 148
+      }
+    },
+    {
+      "id": "runner",
+      "type": "text",
+      "style": "yrFolio",
+      "defaultText": {
+        "tr": "Yılımız",
+        "en": "Our year"
+      },
+      "maxLines": 1,
+      "box": {
+        "x": 12,
+        "y": 197,
+        "w": 60,
+        "h": 3
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "yrFolio",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 96,
+        "y": 197,
+        "w": 40,
+        "h": 3
+      }
+    }
+  ]
+}

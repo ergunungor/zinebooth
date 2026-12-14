@@ -102,6 +102,14 @@ Bu mantık ayrı, saf (UI'dan bağımsız) bir fonksiyon olarak yazılır ve **b
 
 **Baskı ayarı:** A4, çift taraflı, **kısa kenardan çevirme**, %100 ölçek ("sayfaya sığdır" kapalı). Bu bilgiler uygulamadaki baskı rehberinde de yazar.
 
+**Uygulamadaki karşılığı (karar 30):**
+- Dizilim `lib/core/pdf/booklet_order.dart` (saf fonksiyon, testli), PDF `lib/core/pdf/booklet_pdf.dart`.
+- Her PDF sayfası yatay A4 (297 × 210 mm); iki A5 sayfa ortada yan yana, katlama çizgisi tam ortada. Her sayfa kendi kesim alanında kırpılır; taşma payına uzanan öğe komşu sayfaya geçmez. Sayfalar okuma PDF'iyle ve ekranla aynı çizim fonksiyonundan gelir.
+- Sayfa sayısı 4'ün katı değilse eksikler **arka kapaktan hemen önce** notlar sayfasıyla tamamlanır (albüm arka kapakla bitmiyorsa sona). Notlar sayfası temanın `notes` alanından; yoksa ortak `notes` şablonu (noktalı kâğıt). Notlar sayfası kullanıcının ekleyebileceği sayfalarda görünmez.
+- Katlamada iç sayfaların taşmasını dengeleme (creep) yapılmaz; sayfa sayısı az.
+- Paylaş butonu alttan menü açar: **Okuma PDF'i** ya da **Baskı kitapçığı**. Kitapçıkta önce baskı rehberi (yaprak sayısı, eklenecek notlar sayfası, fotokopiciye söylenecekler), sonra paylaşım sayfası.
+- **Doğrulanmadı:** gerçek baskı. Fotokopicide çift taraflı basılıp katlanarak sıra ve ön-arka hizası kontrol edilmeli.
+
 ---
 
 ## 4. Şablon modeli

@@ -589,6 +589,78 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{photos} fotoğraf · {days} gün'**
   String pageCityStats(int photos, int days);
+
+  /// Paylaş menüsü: okuma PDF seçeneği
+  ///
+  /// In tr, this message translates to:
+  /// **'Okuma PDF\'i'**
+  String get pdfReadingTitle;
+
+  /// Okuma PDF açıklaması
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa sayfa; ekranda okumak ve göndermek için.'**
+  String get pdfReadingBody;
+
+  /// Paylaş menüsü: kitapçık seçeneği
+  ///
+  /// In tr, this message translates to:
+  /// **'Baskı kitapçığı'**
+  String get pdfBookletTitle;
+
+  /// Kitapçık açıklaması
+  ///
+  /// In tr, this message translates to:
+  /// **'A4\'e bas, ortadan katla, zımbala: A5 bir dergi olur.'**
+  String get pdfBookletBody;
+
+  /// Kitapçık öncesi rehber başlığı
+  ///
+  /// In tr, this message translates to:
+  /// **'Baskı rehberi'**
+  String get printGuideTitle;
+
+  /// Kaç yaprak basılacağı
+  ///
+  /// In tr, this message translates to:
+  /// **'{sheets, plural, =1{1 A4 yaprak, çift taraflı} other{{sheets} A4 yaprak, çift taraflı}}'**
+  String printGuideSheets(int sheets);
+
+  /// Eklenecek notlar sayfası
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{Sayfa sayısı 4\'ün katı olsun diye arka kapaktan önce 1 notlar sayfası eklenecek.} other{Sayfa sayısı 4\'ün katı olsun diye arka kapaktan önce {count} notlar sayfası eklenecek.}}'**
+  String printGuideNotes(int count);
+
+  /// Rehber alt başlığı
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotokopiciye şunu söyle'**
+  String get printGuideTell;
+
+  /// Baskı ayarları
+  ///
+  /// In tr, this message translates to:
+  /// **'A4, çift taraflı, kısa kenardan çevir, %100 ölçek (sayfaya sığdır kapalı).'**
+  String get printGuideSettings;
+
+  /// Katlama adımı
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra yaprakları sırasıyla üst üste koy, ortadan katla ve sırtından zımbala.'**
+  String get printGuideFold;
+
+  /// Rehberdeki ana buton
+  ///
+  /// In tr, this message translates to:
+  /// **'Kitapçık PDF\'ini hazırla'**
+  String get printGuideCreate;
+
+  /// Kitapçık PDF dosya adı
+  ///
+  /// In tr, this message translates to:
+  /// **'{title} · Sayı {number} · Kitapçık'**
+  String albumBookletFileName(String title, String number);
 }
 
 class _AppLocalizationsDelegate

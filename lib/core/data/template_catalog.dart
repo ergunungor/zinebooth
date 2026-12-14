@@ -49,6 +49,15 @@ class TemplateCatalog {
           );
         }
       }
+      if (theme.notes case final notes?) {
+        final t = _templates[notes];
+        if (t == null || t.kind != TemplateKind.inner) {
+          throw JsonFormatException(
+            'tema ${theme.id}',
+            'notlar sayfası bilinen bir iç sayfa olmalı: $notes',
+          );
+        }
+      }
       for (final id in theme.startPages) {
         if (!theme.pages.contains(id)) {
           throw JsonFormatException(
@@ -80,6 +89,14 @@ class TemplateCatalog {
     }
     return null;
   }
+
+  /// Temasız ya da notlar sayfası belirtmeyen temalar için kitapçık notlar sayfası.
+  static const String commonNotesId = 'notes';
+
+  /// Albümün kitapçık notlar sayfası: temanınki, yoksa ortak olan.
+  Template? notesFor(String? themeId) =>
+      _templates[theme(themeId ?? AlbumTheme.classicId)?.notes ??
+          commonNotesId];
 
   List<Template> ofKind(TemplateKind kind) =>
       all.where((t) => t.kind == kind).toList();

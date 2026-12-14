@@ -81,5 +81,17 @@
   "albumPdfFailed": "Couldn't prepare the PDF. Try again.",
   "albumPdfFileName": "{title} · Issue {number}",
   "pageTripDay": "Day {day}",
-  "pageCityStats": "{photos, plural, =1{1 photo} other{{photos} photos}} · {days, plural, =1{1 day} other{{days} days}}"
+  "pageCityStats": "{photos, plural, =1{1 photo} other{{photos} photos}} · {days, plural, =1{1 day} other{{days} days}}",
+  "pdfReadingTitle": "Reading PDF",
+  "pdfReadingBody": "Page by page, for reading on screen and sending.",
+  "pdfBookletTitle": "Print booklet",
+  "pdfBookletBody": "Print on A4, fold in half, staple: an A5 zine.",
+  "printGuideTitle": "Print guide",
+  "printGuideSheets": "{sheets, plural, =1{1 A4 sheet, double-sided} other{{sheets} A4 sheets, double-sided}}",
+  "printGuideNotes": "{count, plural, =1{To make the page count a multiple of 4, 1 notes page will be added before the back cover.} other{To make the page count a multiple of 4, {count} notes pages will be added before the back cover.}}",
+  "printGuideTell": "Tell the print shop",
+  "printGuideSettings": "A4, double-sided, flip on the short edge, 100% scale (fit to page off).",
+  "printGuideFold": "Then stack the sheets in order, fold them in half and staple along the spine.",
+  "printGuideCreate": "Prepare booklet PDF",
+  "albumBookletFileName": "{title} · Issue {number} · Booklet"
 }

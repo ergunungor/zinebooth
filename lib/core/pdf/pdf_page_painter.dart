@@ -25,27 +25,49 @@ class PdfPagePainter {
 
   /// Sayfayı belgeye ekler ve çizer.
   PdfPage addPage(PdfDocument document, DrawList list) {
-    _document = document;
     final f = list.format;
+    return addSheet(document, f.width, f.height, [(list, 0, 0)]);
+  }
+
+  /// [widthMm] × [heightMm] boyutunda bir sayfa ekler ve her çizim listesini verilen
+  /// konuma (mm, sol üstten) kesim boyutunda kırparak çizer. Kitapçık yaprağının bir
+  /// yüzü: yatay A4'e yan yana iki A5 sayfa.
+  PdfPage addSheet(
+    PdfDocument document,
+    double widthMm,
+    double heightMm,
+    List<(DrawList, double, double)> pages,
+  ) {
+    _document = document;
     final page = PdfPage(
       document,
       pageFormat: PdfPageFormat(
-        f.width * PdfPageFormat.mm,
-        f.height * PdfPageFormat.mm,
+        widthMm * PdfPageFormat.mm,
+        heightMm * PdfPageFormat.mm,
       ),
     );
     final g = page.getGraphics();
     // Tuval birimi (mm), y aşağı doğru: ekranla aynı koordinatlar.
     g.setTransform(
       Matrix4.identity()
-        ..translateByDouble(0, f.height * PdfPageFormat.mm, 0, 1)
+        ..translateByDouble(0, heightMm * PdfPageFormat.mm, 0, 1)
         ..scaleByDouble(PdfPageFormat.mm, -PdfPageFormat.mm, 1, 1),
     );
-    _fill(g, list.background);
-    g
-      ..drawRect(0, 0, f.width, f.height)
-      ..fillPath();
-    _drawAll(g, list.ops);
+    for (final (list, x, y) in pages) {
+      final f = list.format;
+      g
+        ..saveContext()
+        ..setTransform(Matrix4.translationValues(x, y, 0))
+        // Sayfanın kesim alanı: taşma payına uzanan öğeler komşu sayfaya geçmez.
+        ..drawRect(0, 0, f.width, f.height)
+        ..clipPath();
+      _fill(g, list.background);
+      g
+        ..drawRect(0, 0, f.width, f.height)
+        ..fillPath();
+      _drawAll(g, list.ops);
+      g.restoreContext();
+    }
     return page;
   }
 

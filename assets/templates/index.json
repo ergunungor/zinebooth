@@ -45,7 +45,12 @@
     "year_firsts.json",
     "year_wishes.json",
     "year_letter.json",
-    "year_back.json"
+    "year_back.json",
+    "notes.json",
+    "airmail_notes.json",
+    "seasons_notes.json",
+    "art_notes.json",
+    "year_notes.json"
   ],
   "themes": [
     "theme_airmail.json",

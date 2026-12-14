@@ -15,6 +15,7 @@ import '../../l10n/app_localizations.dart';
 import '../shared/issue_page_view.dart';
 import 'issue_pdf_export.dart';
 import 'page_editor_screen.dart';
+import 'share_pdf_sheet.dart';
 
 /// Albüm: sayfalar basılı dergideki gibi karşılıklı (kapak sağda tek, arka kapak solda
 /// tek). Bir sayfaya dokununca büyük sayfa açılır.
@@ -204,16 +205,20 @@ class _SharePdfButtonState extends State<_SharePdfButton> {
         : box.localToGlobal(Offset.zero) & box.size;
     final issue = widget.issue;
     AppHaptics.light();
+    final kind = await SharePdfSheet.show(context, issue);
+    if (kind == null || !mounted) return;
     setState(() => _busy = true);
     try {
-      final file = await exportReadingPdf(
+      final number = issue.number.toString().padLeft(2, '0');
+      final file = await exportIssuePdf(
         library: library,
         issue: issue,
+        kind: kind,
         creator: l10n.appTitle,
-        fileName: l10n.albumPdfFileName(
-          issue.title,
-          issue.number.toString().padLeft(2, '0'),
-        ),
+        fileName: switch (kind) {
+          PdfKind.reading => l10n.albumPdfFileName(issue.title, number),
+          PdfKind.booklet => l10n.albumBookletFileName(issue.title, number),
+        },
       );
       if (!mounted) return;
       setState(() => _busy = false);

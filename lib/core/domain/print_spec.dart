@@ -8,6 +8,10 @@ abstract final class PrintSpec {
   static const double pageWidthMm = 148;
   static const double pageHeightMm = 210;
 
+  /// Kitapçık kâğıdı: yatay A4, bir yüzüne yan yana iki A5 sayfa.
+  static const double sheetWidthMm = 297;
+  static const double sheetHeightMm = 210;
+
   /// Her kenardan güvenli alan payı.
   static const double safeMarginMm = 10;
 

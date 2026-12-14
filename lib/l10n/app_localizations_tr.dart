@@ -305,4 +305,62 @@ class AppLocalizationsTr extends AppLocalizations {
   String pageCityStats(int photos, int days) {
     return '$photos fotoğraf · $days gün';
   }
+
+  @override
+  String get pdfReadingTitle => 'Okuma PDF\'i';
+
+  @override
+  String get pdfReadingBody => 'Sayfa sayfa; ekranda okumak ve göndermek için.';
+
+  @override
+  String get pdfBookletTitle => 'Baskı kitapçığı';
+
+  @override
+  String get pdfBookletBody =>
+      'A4\'e bas, ortadan katla, zımbala: A5 bir dergi olur.';
+
+  @override
+  String get printGuideTitle => 'Baskı rehberi';
+
+  @override
+  String printGuideSheets(int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets A4 yaprak, çift taraflı',
+      one: '1 A4 yaprak, çift taraflı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printGuideNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sayfa sayısı 4\'ün katı olsun diye arka kapaktan önce $count notlar sayfası eklenecek.',
+      one: 'Sayfa sayısı 4\'ün katı olsun diye arka kapaktan önce 1 notlar sayfası eklenecek.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printGuideTell => 'Fotokopiciye şunu söyle';
+
+  @override
+  String get printGuideSettings =>
+      'A4, çift taraflı, kısa kenardan çevir, %100 ölçek (sayfaya sığdır kapalı).';
+
+  @override
+  String get printGuideFold =>
+      'Sonra yaprakları sırasıyla üst üste koy, ortadan katla ve sırtından zımbala.';
+
+  @override
+  String get printGuideCreate => 'Kitapçık PDF\'ini hazırla';
+
+  @override
+  String albumBookletFileName(String title, String number) {
+    return '$title · Sayı $number · Kitapçık';
+  }
 }

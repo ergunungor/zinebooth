@@ -364,4 +364,62 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 · $_temp1';
   }
+
+  @override
+  String get pdfReadingTitle => 'Reading PDF';
+
+  @override
+  String get pdfReadingBody =>
+      'Page by page, for reading on screen and sending.';
+
+  @override
+  String get pdfBookletTitle => 'Print booklet';
+
+  @override
+  String get pdfBookletBody => 'Print on A4, fold in half, staple: an A5 zine.';
+
+  @override
+  String get printGuideTitle => 'Print guide';
+
+  @override
+  String printGuideSheets(int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets A4 sheets, double-sided',
+      one: '1 A4 sheet, double-sided',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printGuideNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'To make the page count a multiple of 4, $count notes pages will be added before the back cover.',
+      one: 'To make the page count a multiple of 4, 1 notes page will be added before the back cover.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printGuideTell => 'Tell the print shop';
+
+  @override
+  String get printGuideSettings =>
+      'A4, double-sided, flip on the short edge, 100% scale (fit to page off).';
+
+  @override
+  String get printGuideFold =>
+      'Then stack the sheets in order, fold them in half and staple along the spine.';
+
+  @override
+  String get printGuideCreate => 'Prepare booklet PDF';
+
+  @override
+  String albumBookletFileName(String title, String number) {
+    return '$title · Issue $number · Booklet';
+  }
 }

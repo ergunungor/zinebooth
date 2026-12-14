@@ -1,0 +1,56 @@
+{
+  "id": "art_notes",
+  "name": {
+    "tr": "Sanat · Notlar",
+    "en": "Art · Notes"
+  },
+  "kind": "inner",
+  "format": "a5",
+  "family": "art",
+  "background": "card",
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "style": "artItalic",
+      "maxLines": 1,
+      "defaultText": {
+        "tr": "Notlar",
+        "en": "Notes"
+      },
+      "box": {
+        "x": 14,
+        "y": 16,
+        "w": 120,
+        "h": 13
+      }
+    },
+    {
+      "id": "lines",
+      "type": "lines",
+      "spacingMm": 9,
+      "color": "line",
+      "weightPt": 0.4,
+      "box": {
+        "x": 14,
+        "y": 34,
+        "w": 120,
+        "h": 156
+      }
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "style": "artMetaInk",
+      "autoFill": "pageNumber",
+      "align": "right",
+      "maxLines": 1,
+      "box": {
+        "x": 74,
+        "y": 196,
+        "w": 62,
+        "h": 4
+      }
+    }
+  ]
+}
