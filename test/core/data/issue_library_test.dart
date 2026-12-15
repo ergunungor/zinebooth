@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zine/core/data/issue_library.dart';
 import 'package:zine/core/data/issue_store.dart';
 import 'package:zine/core/domain/issue/issue.dart';
+import 'package:zine/core/domain/template/template.dart';
 
 import '../../helpers/test_library.dart';
 
@@ -187,4 +188,72 @@ void main() {
     expect(issue.photos, isEmpty);
     expect(issue.pages.first, isA<IssuePage>());
   });
+
+  test('Varsayılan pul tipi kaydedilir ve yeniden açılışta okunur', () async {
+    final temp = await Directory.systemTemp.createTemp('prefs_test');
+    addTearDown(() => temp.delete(recursive: true));
+    IssueLibrary open() => IssueLibrary(
+      openStore: () async => IssueStore(Directory('${temp.path}/issues')),
+    );
+    final first = open();
+    await first.init();
+    expect(first.defaultStampStyle, StampStyle.classic);
+    await first.setDefaultStampStyle(StampStyle.night);
+
+    final second = open();
+    await second.init();
+    expect(second.defaultStampStyle, StampStyle.night);
+    // Ayar dosyası dergi sanılmaz.
+    expect(second.failures, isEmpty);
+  });
+
+  test('Yeni albümün bütün pulları varsayılan tipte açılır', () async {
+    final library = await openTestLibrary();
+    await library.setDefaultStampStyle(StampStyle.riso);
+    final issue = await library.create(
+      title: 'Lizbon',
+      languageCode: 'tr',
+      themeId: 'airmail',
+    );
+    final styles = [for (final p in issue.pages) ...p.stampStyles.values];
+    expect(styles, isNotEmpty);
+    expect(styles.toSet(), {'riso'});
+  });
+
+  test(
+    'Pul tabakası: boş pullar sırayla dolar, taşan yeni sayfaya geçer',
+    () async {
+      final library = await openTestLibrary();
+      await library.create(title: 'Lizbon', languageCode: 'tr');
+      final sheet = await library.createSheet(
+        title: 'Yaz',
+        languageCode: 'tr',
+        templateId: 'sheet_large',
+        style: StampStyle.night,
+      );
+      expect(library.albums.map((i) => i.title), ['Lizbon']);
+      expect(library.sheets.map((i) => i.id), [sheet.id]);
+      expect(library.nextIssueNumber, 2);
+
+      // Büyük tabakada 6 pul var: 8 fotoğraf iki sayfaya yayılır.
+      library.fillSheet(sheet.id, [
+        for (var i = 0; i < 8; i++) PhotoFill(photoId: 'p$i'),
+      ]);
+      var pages = library.byId(sheet.id)!.pages;
+      expect(pages.length, 2);
+      expect(pages[0].photos.length, 6);
+      expect(pages[1].photos.keys, ['s1', 's2']);
+      expect(pages[1].stampStyles.values.toSet(), {'night'});
+
+      // Silinen pulun yeri bir sonraki fotoğrafla dolar; boşalan sayfa kalkar.
+      library.removeSheetStamp(sheet.id, 0, 's3');
+      library.fillSheet(sheet.id, [const PhotoFill(photoId: 'x')]);
+      pages = library.byId(sheet.id)!.pages;
+      expect(pages[0].photos['s3']!.photoId, 'x');
+      library
+        ..removeSheetStamp(sheet.id, 1, 's1')
+        ..removeSheetStamp(sheet.id, 1, 's2');
+      expect(library.byId(sheet.id)!.pages.length, 1);
+    },
+  );
 }

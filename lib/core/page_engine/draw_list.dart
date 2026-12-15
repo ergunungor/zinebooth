@@ -149,16 +149,20 @@ class TextLineOp extends DrawOp {
 /// etrafında [rotation] derece (saat yönünde) döndürülür.
 class GroupOp extends DrawOp {
   const GroupOp({
-    required this.centerX,
-    required this.centerY,
-    required this.rotation,
+    this.centerX = 0,
+    this.centerY = 0,
+    this.rotation = 0,
     required this.children,
+    this.clip,
   });
 
   final double centerX;
   final double centerY;
   final double rotation;
   final List<DrawOp> children;
+
+  /// Verilirse çocuklar bu yolun içine kırpılır (dönüşten sonra, grup koordinatında).
+  final PathData? clip;
 }
 
 /// Metin çizim stili: font ailesi ve boyutu, sayfa stilinden çözülmüş.
@@ -265,6 +269,15 @@ class PathData {
       const ClosePath(),
     ]);
   }
+
+  /// [r] dikdörtgeni.
+  factory PathData.rect(Rect2 r) => PathData([
+    MoveTo(r.left, r.top),
+    LineTo(r.right, r.top),
+    LineTo(r.right, r.bottom),
+    LineTo(r.left, r.bottom),
+    const ClosePath(),
+  ]);
 
   final List<PathCommand> commands;
 

@@ -1,0 +1,145 @@
+{
+  "id": "sheet_medium",
+  "name": {
+    "tr": "Pul tabakası · orta",
+    "en": "Stamp sheet · medium"
+  },
+  "kind": "inner",
+  "format": "a4",
+  "family": "sheet",
+  "background": "white",
+  "elements": [
+    {
+      "id": "s1",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 19.55,
+        "y": 8.0,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s2",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 78.52,
+        "y": 8.0,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s3",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 137.48,
+        "y": 8.0,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s4",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 19.55,
+        "y": 79.75,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s5",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 78.52,
+        "y": 79.75,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s6",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 137.48,
+        "y": 79.75,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s7",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 19.55,
+        "y": 151.5,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s8",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 78.52,
+        "y": 151.5,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s9",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 137.48,
+        "y": 151.5,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s10",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 19.55,
+        "y": 223.25,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s11",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 78.52,
+        "y": 223.25,
+        "w": 52.97,
+        "h": 65.75
+      }
+    },
+    {
+      "id": "s12",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 137.48,
+        "y": 223.25,
+        "w": 52.97,
+        "h": 65.75
+      }
+    }
+  ]
+}

@@ -50,7 +50,10 @@
     "airmail_notes.json",
     "seasons_notes.json",
     "art_notes.json",
-    "year_notes.json"
+    "year_notes.json",
+    "sheet_small.json",
+    "sheet_medium.json",
+    "sheet_large.json"
   ],
   "themes": [
     "theme_airmail.json",

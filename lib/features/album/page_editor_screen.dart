@@ -12,6 +12,7 @@ import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
 import '../../core/design_system/components/feedback/app_sheet.dart';
 import '../../core/design_system/components/inputs/app_text_field.dart';
+import '../../core/design_system/components/selection/app_choice_chips.dart';
 import '../../core/design_system/components/selection/app_toggle.dart';
 import '../../core/design_system/foundations/app_haptics.dart';
 import '../../core/design_system/foundations/app_icons.dart';
@@ -23,8 +24,10 @@ import '../../core/domain/issue/issue.dart';
 import '../../core/domain/template/template.dart';
 import '../../core/page_engine/page_content.dart';
 import '../../core/page_engine/stamp_geometry.dart';
+import '../../core/photos/focus_finder.dart';
 import '../../l10n/app_localizations.dart';
 import '../shared/issue_page_view.dart';
+import 'photo_crop_screen.dart';
 
 /// Büyük sayfa: sayfalar arasında kaydırılır. Fotoğraf yuvasına dokununca fotoğraf
 /// seçilir, metne dokununca düzenlenir; sayfa ayarları anahtarları açıp kapatır.
@@ -96,6 +99,42 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
     _library.update(issue.copyWith(pages: pages));
   }
 
+  /// Dolu yuva: kadraj düzenleyici; boş yuva: fotoğraf seçici (karar 31).
+  Future<void> _openPhoto(int index, String slot, Rect2 rect, bool oval) async {
+    final issue = _issue;
+    if (issue == null || _importing) return;
+    final fill = issue.pages[index].photos[slot];
+    final asset = fill == null ? null : issue.photos[fill.photoId];
+    if (fill == null || asset == null) return _pickPhoto(index, slot);
+    final result = await PhotoCropScreen.show(
+      context,
+      issueId: issue.id,
+      photo: asset,
+      crop: fill.crop,
+      slot: rect,
+      oval: oval,
+      removable: issue.isSheet,
+    );
+    switch (result) {
+      case CropChanged(:final crop):
+        _updatePage(
+          index,
+          (p) => p.copyWith(
+            photos: {
+              ...p.photos,
+              slot: PhotoFill(photoId: fill.photoId, crop: crop),
+            },
+          ),
+        );
+      case ReplacePhoto():
+        await _pickPhoto(index, slot);
+      case RemovePhoto():
+        _library.removeSheetStamp(issue.id, index, slot);
+      case null:
+        break;
+    }
+  }
+
   Future<void> _pickPhoto(int index, String slot) async {
     if (_importing) return;
     final l10n = AppLocalizations.of(context);
@@ -104,14 +143,19 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
     if (file == null || !mounted) return;
     setState(() => _importing = true);
     try {
-      final asset = await _library.store.importPhoto(widget.issueId, file.path);
+      final store = _library.store;
+      final asset = await store.importPhoto(widget.issueId, file.path);
+      // İlk kırpma yüzlere göre (karar 31); kullanıcı çoğu zaman dokunmaz.
+      final crop = await FocusFinder.cropFor(
+        store.photoFile(widget.issueId, asset).path,
+      );
       final issue = _issue;
       if (issue == null) return;
       final pages = [...issue.pages];
       pages[index] = pages[index].copyWith(
         photos: {
           ...pages[index].photos,
-          slot: PhotoFill(photoId: asset.id),
+          slot: PhotoFill(photoId: asset.id, crop: crop),
         },
       );
       _library.update(
@@ -174,11 +218,12 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
           final issue = _issue;
           if (issue == null) return const SizedBox.shrink();
           final page = issue.pages[index];
-          final options = _PageOptions.of(
-            page,
-            _library.catalog[page.templateId],
-          );
-          if (options.isEmpty) {
+          final template = _library.catalog[page.templateId];
+          final options = _PageOptions.of(page, template);
+          final stamps =
+              template?.elements.whereType<StampElement>().toList() ??
+              const <StampElement>[];
+          if (options.isEmpty && stamps.isEmpty) {
             return Text(
               l10n.editorNoSettings,
               style: context.text.body.copyWith(
@@ -189,6 +234,18 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (stamps.isNotEmpty)
+                _StampStylePicker(
+                  page: page,
+                  stamps: stamps,
+                  onChanged: (same, styles) => _updatePage(
+                    index,
+                    (p) => p.copyWith(
+                      stampStyles: styles,
+                      toggles: {...p.toggles, _StampStylePicker.sameKey: same},
+                    ),
+                  ),
+                ),
               for (final o in options)
                 _ToggleRow(
                   label: o.label(l10n),
@@ -219,10 +276,10 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
     final total = issue.pages.length;
     final index = _current.clamp(0, total - 1);
     final page = issue.pages[index];
-    final hasOptions = _PageOptions.of(
-      page,
-      _library.catalog[page.templateId],
-    ).isNotEmpty;
+    final template = _library.catalog[page.templateId];
+    final hasOptions =
+        _PageOptions.of(page, template).isNotEmpty ||
+        (template?.elements.any((e) => e is StampElement) ?? false);
     return Scaffold(
       backgroundColor: context.colors.surfaceMuted,
       body: SafeArea(
@@ -278,7 +335,8 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
                       issue: issue,
                       index: i,
                       busy: _importing && i == index,
-                      onPhoto: (slot) => _pickPhoto(i, slot),
+                      onPhoto: (slot, rect, oval) =>
+                          _openPhoto(i, slot, rect, oval),
                       onText: (key, current, title, {colorable = false}) =>
                           _editText(
                             i,
@@ -313,7 +371,7 @@ class _EditablePage extends StatelessWidget {
   final Issue issue;
   final int index;
   final bool busy;
-  final ValueChanged<String> onPhoto;
+  final void Function(String slot, Rect2 rect, bool oval) onPhoto;
   final void Function(
     String key,
     String current,
@@ -365,14 +423,45 @@ class _EditablePage extends StatelessWidget {
                     scale: scale,
                     child: _hit(
                       label: page.photos.containsKey(e.id)
-                          ? l10n.editorReplacePhoto
+                          ? l10n.cropTitle
                           : l10n.editorChoosePhoto,
-                      onPressed: () => onPhoto(e.id),
+                      onPressed: () => onPhoto(
+                        e.id,
+                        e.box.rect,
+                        e.shape == PhotoShape.circle,
+                      ),
                     ),
                   ),
                 );
               case StampElement():
-                final layout = StampGeometry.layout(e.box.rect);
+                final style = e.styleIn(page.stampStyles);
+                final layout = StampGeometry.layoutFor(style, e.box.rect);
+                final band = layout.captionBand;
+                // Biniş kartında alt bant ikiye bölünür: solda "nereden", sağda şehir.
+                final bands = style == StampStyle.boarding
+                    ? [
+                        (
+                          Rect2(
+                            band.left,
+                            band.top,
+                            (band.left + band.right) / 2,
+                            band.bottom,
+                          ),
+                          e.fromKey,
+                          l10n.editorStampFrom,
+                        ),
+                        (
+                          Rect2(
+                            (band.left + band.right) / 2,
+                            band.top,
+                            band.right,
+                            band.bottom,
+                          ),
+                          e.cityKey,
+                          l10n.editorStampCity,
+                        ),
+                      ]
+                    : [(band, e.captionKey, l10n.editorStampCaption)];
                 photos.add(
                   _target(
                     box: e.box,
@@ -385,24 +474,23 @@ class _EditablePage extends StatelessWidget {
                           scale,
                           _hit(
                             label: page.photos.containsKey(e.id)
-                                ? l10n.editorReplacePhoto
+                                ? l10n.cropTitle
                                 : l10n.editorChoosePhoto,
-                            onPressed: () => onPhoto(e.id),
+                            onPressed: () =>
+                                onPhoto(e.id, layout.photo, layout.oval),
                           ),
                         ),
-                        _inner(
-                          e.box,
-                          layout.captionBand,
-                          scale,
-                          _hit(
-                            label: l10n.editorStampCaption,
-                            onPressed: () => onText(
-                              e.captionKey,
-                              content.texts[e.captionKey] ?? '',
-                              l10n.editorStampCaption,
+                        for (final (rect, key, title) in bands)
+                          _inner(
+                            e.box,
+                            rect,
+                            scale,
+                            _hit(
+                              label: title,
+                              onPressed: () =>
+                                  onText(key, content.texts[key] ?? '', title),
                             ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -529,7 +617,8 @@ class _PageOptions {
           },
         ),
       for (final (i, s) in stamps.indexed)
-        if (page.photos.containsKey(s.id))
+        if (page.photos.containsKey(s.id) &&
+            StampGeometry.hasPostmark(s.styleIn(page.stampStyles)))
           _PageOptions(
             key: s.postmarkKey,
             value: page.toggles[s.postmarkKey] ?? true,
@@ -537,6 +626,98 @@ class _PageOptions {
             help: (_) => null,
           ),
     ];
+  }
+}
+
+/// Pul tipi seçimi (karar 32): en üstte "hepsi aynı" anahtarı; açıkken tek seçim bütün
+/// pullara uygulanır, kapalıyken her pul ayrı seçilir.
+class _StampStylePicker extends StatelessWidget {
+  const _StampStylePicker({
+    required this.page,
+    required this.stamps,
+    required this.onChanged,
+  });
+
+  /// "Hepsi aynı" anahtarı sayfanın aç/kapa seçeneklerinde saklanır; varsayılan açık.
+  static const String sameKey = 'stamps.sameStyle';
+
+  final IssuePage page;
+  final List<StampElement> stamps;
+  final void Function(bool same, Map<String, String> styles) onChanged;
+
+  static String _name(AppLocalizations l, StampStyle s) => switch (s) {
+    StampStyle.classic => l.stampStyleClassic,
+    StampStyle.airmail => l.stampStyleAirmail,
+    StampStyle.round => l.stampStyleRound,
+    StampStyle.sticker => l.stampStyleSticker,
+    StampStyle.minimal => l.stampStyleMinimal,
+    StampStyle.boarding => l.stampStyleBoarding,
+    StampStyle.night => l.stampStyleNight,
+    StampStyle.riso => l.stampStyleRiso,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final same = page.toggles[sameKey] ?? true;
+    final labels = [for (final s in StampStyle.values) _name(l10n, s)];
+    final current = {for (final e in stamps) e.id: e.styleIn(page.stampStyles)};
+
+    Map<String, String> withStyle(Iterable<String> ids, StampStyle s) => {
+      for (final e in stamps) e.id: current[e.id]!.name,
+      for (final id in ids) id: s.name,
+    };
+
+    Widget heading(String text) => Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xs),
+      child: Text(
+        text,
+        style: context.text.bodySmall.copyWith(
+          color: context.colors.textSecondary,
+        ),
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.stampStyleTitle, style: context.text.title),
+        if (stamps.length > 1)
+          _ToggleRow(
+            label: l10n.stampStyleSame,
+            help: null,
+            value: same,
+            onChanged: (v) {
+              AppHaptics.selection();
+              // Açılınca bütün pullar ilk pulun tipine geçer.
+              onChanged(
+                v,
+                v
+                    ? withStyle(current.keys, current[stamps.first.id]!)
+                    : withStyle(const [], StampStyle.classic),
+              );
+            },
+          ),
+        if (same || stamps.length == 1)
+          AppChoiceChips(
+            labels: labels,
+            selected: current[stamps.first.id]!.index,
+            onChanged: (i) =>
+                onChanged(same, withStyle(current.keys, StampStyle.values[i])),
+          )
+        else
+          for (final (n, e) in stamps.indexed) ...[
+            heading(l10n.stampStyleOne(n + 1)),
+            AppChoiceChips(
+              labels: labels,
+              selected: current[e.id]!.index,
+              onChanged: (i) =>
+                  onChanged(same, withStyle([e.id], StampStyle.values[i])),
+            ),
+          ],
+        const SizedBox(height: AppSpacing.md),
+      ],
+    );
   }
 }
 

@@ -24,6 +24,14 @@ enum CanvasFormat {
     bleed: PrintSpec.bleedMm,
   ),
 
+  /// Pul tabakası: dikey A4 çıkartma kağıdı, taşma payı yok (karar 33).
+  a4(
+    width: PrintSpec.a4WidthMm,
+    height: PrintSpec.a4HeightMm,
+    safe: EdgeInsets2.all(PrintSpec.sheetMarginMm),
+    output: CanvasOutput.pdf,
+  ),
+
   /// Story, Reels, TikTok (9:16). **Varsayım:** güvenli alan, sosyal şablonlardan önce
   /// güncel kaynaklardan doğrulanacak (TEMPLATES_AND_PRINT.md, "Sosyal biçimler").
   story(

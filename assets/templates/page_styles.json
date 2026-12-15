@@ -537,6 +537,31 @@
       "tracking": 0.14,
       "case": "upper",
       "lineHeight": 1.2
+    },
+    "stampDisplay": {
+      "font": "archivoWide",
+      "sizePt": 11,
+      "weight": 900,
+      "color": "ink",
+      "lineHeight": 1.0,
+      "tracking": -0.01,
+      "case": "upper"
+    },
+    "stampBig": {
+      "font": "archivoWide",
+      "sizePt": 40,
+      "weight": 900,
+      "color": "ink",
+      "lineHeight": 0.85,
+      "tracking": -0.04
+    },
+    "stampLabel": {
+      "font": "sans",
+      "sizePt": 5.5,
+      "weight": 600,
+      "color": "inkMuted",
+      "tracking": 0.12,
+      "case": "upper"
     }
   }
 }

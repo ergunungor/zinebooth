@@ -103,9 +103,34 @@ void main() {
     }
   });
 
-  test('Dikey dilimdeki tüm şablonlar A5 baskı biçiminde', () {
+  test('Albüm şablonları A5, pul tabakaları A4 (karar 33)', () {
     for (final t in catalog.all) {
-      expect(t.format, CanvasFormat.a5, reason: t.id);
+      expect(
+        t.format,
+        t.family == 'sheet' ? CanvasFormat.a4 : CanvasFormat.a5,
+        reason: t.id,
+      );
+    }
+  });
+
+  test('Pul tabakasında pullar düz, kesim çizgili ve birbirine değmez', () {
+    for (final id in ['sheet_small', 'sheet_medium', 'sheet_large']) {
+      final stamps = catalog[id]!.elements.whereType<StampElement>().toList();
+      expect(stamps, isNotEmpty, reason: id);
+      for (final a in stamps) {
+        expect(a.cut, isTrue, reason: '$id ${a.id}');
+        expect(a.box.rotation, 0, reason: '$id ${a.id}');
+        for (final b in stamps) {
+          if (identical(a, b)) continue;
+          final ra = a.box.rect, rb = b.box.rect;
+          final apart =
+              ra.right + 4 <= rb.left ||
+              rb.right + 4 <= ra.left ||
+              ra.bottom + 4 <= rb.top ||
+              rb.bottom + 4 <= ra.top;
+          expect(apart, isTrue, reason: '$id ${a.id}-${b.id}');
+        }
+      }
     }
   });
 

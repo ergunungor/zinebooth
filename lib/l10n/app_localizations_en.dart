@@ -234,7 +234,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customizeStamps => 'Stamp styles';
 
   @override
-  String get customizeStampsBody => 'Edge, paper color, postmark';
+  String get customizeStampsBody => 'Stamp sheets and stamp types';
 
   @override
   String get customizePhotobooth => 'Photobooth styles';
@@ -422,4 +422,183 @@ class AppLocalizationsEn extends AppLocalizations {
   String albumBookletFileName(String title, String number) {
     return '$title · Issue $number · Booklet';
   }
+
+  @override
+  String get cropTitle => 'Adjust framing';
+
+  @override
+  String get cropDone => 'Done';
+
+  @override
+  String get cropHint => 'Drag, pinch to zoom';
+
+  @override
+  String get cropReset => 'Reset';
+
+  @override
+  String get cropReplace => 'Replace';
+
+  @override
+  String get cropLowRes => 'May print blurry at this zoom';
+
+  @override
+  String get pageStampParAvion => 'PAR AVION';
+
+  @override
+  String get pageStampFrom => 'From';
+
+  @override
+  String get pageStampTo => 'To';
+
+  @override
+  String get stampStyleTitle => 'Stamp type';
+
+  @override
+  String get stampStyleSame => 'All the same type';
+
+  @override
+  String stampStyleOne(int number) {
+    return 'Stamp $number';
+  }
+
+  @override
+  String get stampStyleClassic => 'Classic';
+
+  @override
+  String get stampStyleAirmail => 'Airmail';
+
+  @override
+  String get stampStyleRound => 'Round';
+
+  @override
+  String get stampStyleSticker => 'Sticker';
+
+  @override
+  String get stampStyleMinimal => 'Minimal';
+
+  @override
+  String get stampStyleBoarding => 'Boarding pass';
+
+  @override
+  String get stampStyleNight => 'Night';
+
+  @override
+  String get stampStyleRiso => 'Riso';
+
+  @override
+  String get editorStampFrom => 'From';
+
+  @override
+  String get editorStampCity => 'City';
+
+  @override
+  String get stampStylesBody =>
+      'Make stamp sheets from your photos to print on sticker paper. The default type sets the stamps in new albums and sheets.';
+
+  @override
+  String get stampStylesDefault => 'Default';
+
+  @override
+  String get stampPreviewCaption => 'Sunset';
+
+  @override
+  String get stampPreviewCity => 'Lisbon';
+
+  @override
+  String get cropRemove => 'Remove';
+
+  @override
+  String get sheetsTitle => 'My stamp sheets';
+
+  @override
+  String get sheetsEmpty =>
+      'Turn your photos into stamps, print them on sticker paper, cut and stick.';
+
+  @override
+  String get sheetNew => 'New sheet';
+
+  @override
+  String get sheetNameLabel => 'Sheet name';
+
+  @override
+  String get sheetNameHint => 'e.g. Summer stamps';
+
+  @override
+  String get sheetSize => 'Stamp size';
+
+  @override
+  String get sheetSizeSmall => 'Small · 20';
+
+  @override
+  String get sheetSizeMedium => 'Medium · 12';
+
+  @override
+  String get sheetSizeLarge => 'Large · 6';
+
+  @override
+  String get sheetChoosePhotos => 'Choose photos';
+
+  @override
+  String sheetMeta(int count, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stamps',
+      one: '1 stamp',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '1 page',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get sheetAddStamps => 'Add stamps';
+
+  @override
+  String sheetPdfFileName(String title) {
+    return '$title - stamp sheet';
+  }
+
+  @override
+  String get sheetDeleteTitle => 'Delete sheet';
+
+  @override
+  String sheetDeleteBody(String title) {
+    return '“$title” will be deleted. Photos in your library aren\'t affected. This can\'t be undone.';
+  }
+
+  @override
+  String get sheetPrintHint =>
+      'Print on sticker paper at 100% scale and cut along the dashed lines.';
+
+  @override
+  String sheetDefaultName(int number) {
+    return 'Stamp sheet $number';
+  }
+
+  @override
+  String get sheetDefaultStyle => 'Default stamp type';
+
+  @override
+  String get sheetEditHint => 'Tap or press and hold a stamp to edit it.';
+
+  @override
+  String get sheetRemoveStamp => 'Remove stamp';
+
+  @override
+  String sheetStampEdit(int number) {
+    return 'Stamp $number, edit';
+  }
+
+  @override
+  String sheetStampEmpty(int number) {
+    return 'Empty stamp $number, add a photo';
+  }
+
+  @override
+  String get sheetCrop => 'Framing';
 }

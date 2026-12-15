@@ -377,7 +377,7 @@ abstract class AppLocalizations {
   /// Pul stillerinde neler ayarlanır.
   ///
   /// In tr, this message translates to:
-  /// **'Kenar, kağıt rengi, posta damgası'**
+  /// **'Pul tabakaları ve pul tipleri'**
   String get customizeStampsBody;
 
   /// Özelleştir: photobooth stilleri bölümü.
@@ -661,6 +661,306 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{title} · Sayı {number} · Kitapçık'**
   String albumBookletFileName(String title, String number);
+
+  /// No description provided for @cropTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kadrajı ayarla'**
+  String get cropTitle;
+
+  /// No description provided for @cropDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get cropDone;
+
+  /// No description provided for @cropHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürükle, iki parmakla yakınlaştır'**
+  String get cropHint;
+
+  /// No description provided for @cropReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfırla'**
+  String get cropReset;
+
+  /// No description provided for @cropReplace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştir'**
+  String get cropReplace;
+
+  /// No description provided for @cropLowRes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kadar yakında baskıda bulanık çıkabilir'**
+  String get cropLowRes;
+
+  /// No description provided for @pageStampParAvion.
+  ///
+  /// In tr, this message translates to:
+  /// **'PAR AVION'**
+  String get pageStampParAvion;
+
+  /// No description provided for @pageStampFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nereden'**
+  String get pageStampFrom;
+
+  /// No description provided for @pageStampTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nereye'**
+  String get pageStampTo;
+
+  /// No description provided for @stampStyleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul tipi'**
+  String get stampStyleTitle;
+
+  /// No description provided for @stampStyleSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi aynı tip'**
+  String get stampStyleSame;
+
+  /// No description provided for @stampStyleOne.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul {number}'**
+  String stampStyleOne(int number);
+
+  /// No description provided for @stampStyleClassic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klasik'**
+  String get stampStyleClassic;
+
+  /// No description provided for @stampStyleAirmail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hava postası'**
+  String get stampStyleAirmail;
+
+  /// No description provided for @stampStyleRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yuvarlak'**
+  String get stampStyleRound;
+
+  /// No description provided for @stampStyleSticker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sticker'**
+  String get stampStyleSticker;
+
+  /// No description provided for @stampStyleMinimal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Minimal'**
+  String get stampStyleMinimal;
+
+  /// No description provided for @stampStyleBoarding.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biniş kartı'**
+  String get stampStyleBoarding;
+
+  /// No description provided for @stampStyleNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece'**
+  String get stampStyleNight;
+
+  /// No description provided for @stampStyleRiso.
+  ///
+  /// In tr, this message translates to:
+  /// **'Riso'**
+  String get stampStyleRiso;
+
+  /// No description provided for @editorStampFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nereden'**
+  String get editorStampFrom;
+
+  /// No description provided for @editorStampCity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şehir'**
+  String get editorStampCity;
+
+  /// No description provided for @stampStylesBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap. Varsayılan tip, yeni albüm ve tabakaların pullarını belirler.'**
+  String get stampStylesBody;
+
+  /// No description provided for @stampStylesDefault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan'**
+  String get stampStylesDefault;
+
+  /// No description provided for @stampPreviewCaption.
+  ///
+  /// In tr, this message translates to:
+  /// **'Moda'**
+  String get stampPreviewCaption;
+
+  /// No description provided for @stampPreviewCity.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstanbul'**
+  String get stampPreviewCity;
+
+  /// No description provided for @cropRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get cropRemove;
+
+  /// No description provided for @sheetsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul tabakalarım'**
+  String get sheetsTitle;
+
+  /// No description provided for @sheetsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarını pul yap, çıkartma kâğıdına bas, kesip yapıştır.'**
+  String get sheetsEmpty;
+
+  /// No description provided for @sheetNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni tabaka'**
+  String get sheetNew;
+
+  /// No description provided for @sheetNameLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tabaka adı'**
+  String get sheetNameLabel;
+
+  /// No description provided for @sheetNameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'ör. Yaz pulları'**
+  String get sheetNameHint;
+
+  /// No description provided for @sheetSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul boyutu'**
+  String get sheetSize;
+
+  /// No description provided for @sheetSizeSmall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük · 20'**
+  String get sheetSizeSmall;
+
+  /// No description provided for @sheetSizeMedium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta · 12'**
+  String get sheetSizeMedium;
+
+  /// No description provided for @sheetSizeLarge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Büyük · 6'**
+  String get sheetSizeLarge;
+
+  /// No description provided for @sheetChoosePhotos.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafları seç'**
+  String get sheetChoosePhotos;
+
+  /// No description provided for @sheetMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} pul · {pages} sayfa'**
+  String sheetMeta(int count, int pages);
+
+  /// No description provided for @sheetAddStamps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul ekle'**
+  String get sheetAddStamps;
+
+  /// No description provided for @sheetPdfFileName.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title} - pul tabakası'**
+  String sheetPdfFileName(String title);
+
+  /// No description provided for @sheetDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tabakayı sil'**
+  String get sheetDeleteTitle;
+
+  /// No description provided for @sheetDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” silinecek. Galerindeki fotoğraflar etkilenmez. Bu işlem geri alınamaz.'**
+  String sheetDeleteBody(String title);
+
+  /// No description provided for @sheetPrintHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkartma kâğıdına %100 ölçekle bas, kesik çizgilerden kes.'**
+  String get sheetPrintHint;
+
+  /// No description provided for @sheetDefaultName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul tabakası {number}'**
+  String sheetDefaultName(int number);
+
+  /// No description provided for @sheetDefaultStyle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan pul tipi'**
+  String get sheetDefaultStyle;
+
+  /// No description provided for @sheetEditHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pulu düzenlemek için üstüne dokun ya da basılı tut.'**
+  String get sheetEditHint;
+
+  /// No description provided for @sheetRemoveStamp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pulu kaldır'**
+  String get sheetRemoveStamp;
+
+  /// No description provided for @sheetStampEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul {number}, düzenle'**
+  String sheetStampEdit(int number);
+
+  /// No description provided for @sheetStampEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş pul {number}, fotoğraf ekle'**
+  String sheetStampEmpty(int number);
+
+  /// No description provided for @sheetCrop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kadraj'**
+  String get sheetCrop;
 }
 
 class _AppLocalizationsDelegate

@@ -46,7 +46,7 @@
   "albumsLoadFailures": "{count, plural, =1{1 album couldn't be opened.} other{{count} albums couldn't be opened.}}",
   "customizeBody": "Set how your stamps and photobooth pages look. Pages in your albums use these styles.",
   "customizeStamps": "Stamp styles",
-  "customizeStampsBody": "Edge, paper color, postmark",
+  "customizeStampsBody": "Stamp sheets and stamp types",
   "customizePhotobooth": "Photobooth styles",
   "customizePhotoboothBody": "Strip layout, frame, date",
   "commonBack": "Back",
@@ -93,5 +93,116 @@
   "printGuideSettings": "A4, double-sided, flip on the short edge, 100% scale (fit to page off).",
   "printGuideFold": "Then stack the sheets in order, fold them in half and staple along the spine.",
   "printGuideCreate": "Prepare booklet PDF",
-  "albumBookletFileName": "{title} · Issue {number} · Booklet"
+  "albumBookletFileName": "{title} · Issue {number} · Booklet",
+  "cropTitle": "Adjust framing",
+  "cropDone": "Done",
+  "cropHint": "Drag, pinch to zoom",
+  "cropReset": "Reset",
+  "cropReplace": "Replace",
+  "cropLowRes": "May print blurry at this zoom",
+  "pageStampParAvion": "PAR AVION",
+  "pageStampFrom": "From",
+  "pageStampTo": "To",
+  "@pageStampParAvion": {
+    "description": "Printed on airmail-style stamps; conventionally French on every stamp."
+  },
+  "@pageStampFrom": {
+    "description": "Boarding-pass stamp label for the departure place."
+  },
+  "@pageStampTo": {
+    "description": "Boarding-pass stamp label for the destination (photo's city)."
+  },
+  "stampStyleTitle": "Stamp type",
+  "stampStyleSame": "All the same type",
+  "stampStyleOne": "Stamp {number}",
+  "stampStyleClassic": "Classic",
+  "stampStyleAirmail": "Airmail",
+  "stampStyleRound": "Round",
+  "stampStyleSticker": "Sticker",
+  "stampStyleMinimal": "Minimal",
+  "stampStyleBoarding": "Boarding pass",
+  "stampStyleNight": "Night",
+  "stampStyleRiso": "Riso",
+  "editorStampFrom": "From",
+  "editorStampCity": "City",
+  "@stampStyleOne": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "stampStylesBody": "Make stamp sheets from your photos to print on sticker paper. The default type sets the stamps in new albums and sheets.",
+  "stampStylesDefault": "Default",
+  "stampPreviewCaption": "Sunset",
+  "stampPreviewCity": "Lisbon",
+  "cropRemove": "Remove",
+  "sheetsTitle": "My stamp sheets",
+  "sheetsEmpty": "Turn your photos into stamps, print them on sticker paper, cut and stick.",
+  "sheetNew": "New sheet",
+  "sheetNameLabel": "Sheet name",
+  "sheetNameHint": "e.g. Summer stamps",
+  "sheetSize": "Stamp size",
+  "sheetSizeSmall": "Small · 20",
+  "sheetSizeMedium": "Medium · 12",
+  "sheetSizeLarge": "Large · 6",
+  "sheetChoosePhotos": "Choose photos",
+  "sheetMeta": "{count, plural, =1{1 stamp} other{{count} stamps}} · {pages, plural, =1{1 page} other{{pages} pages}}",
+  "sheetAddStamps": "Add stamps",
+  "sheetPdfFileName": "{title} - stamp sheet",
+  "sheetDeleteTitle": "Delete sheet",
+  "sheetDeleteBody": "“{title}” will be deleted. Photos in your library aren't affected. This can't be undone.",
+  "sheetPrintHint": "Print on sticker paper at 100% scale and cut along the dashed lines.",
+  "sheetDefaultName": "Stamp sheet {number}",
+  "sheetDefaultStyle": "Default stamp type",
+  "@sheetMeta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "@sheetPdfFileName": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@sheetDeleteBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@sheetDefaultName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetEditHint": "Tap or press and hold a stamp to edit it.",
+  "sheetRemoveStamp": "Remove stamp",
+  "sheetStampEdit": "Stamp {number}, edit",
+  "sheetStampEmpty": "Empty stamp {number}, add a photo",
+  "@sheetStampEdit": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@sheetStampEmpty": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetCrop": "Framing"
 }

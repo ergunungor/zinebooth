@@ -15,6 +15,11 @@ abstract final class PrintSpec {
   /// Her kenardan güvenli alan payı.
   static const double safeMarginMm = 10;
 
+  /// Pul tabakası (karar 33): dikey A4 çıkartma kağıdı ve yazıcının basamadığı kenar.
+  static const double a4WidthMm = 210;
+  static const double a4HeightMm = 297;
+  static const double sheetMarginMm = 8;
+
   /// Taşma payı; yalnızca matbaa için okuma PDF'inde.
   static const double bleedMm = 3;
 

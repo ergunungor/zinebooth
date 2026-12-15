@@ -38,6 +38,11 @@ class PageStrings {
   /// "Zine ile yapıldı".
   String get appCredit => _l10n.pageAppCredit(_l10n.appTitle);
 
+  /// Pul tiplerinin sabit baskı yazıları (karar 32).
+  String get stampParAvion => _l10n.pageStampParAvion;
+  String get stampFrom => _l10n.pageStampFrom;
+  String get stampTo => _l10n.pageStampTo;
+
   /// "No. 024".
   String stampNumber(int number) =>
       _l10n.pageStampNumber(number.toString().padLeft(3, '0'));
@@ -166,6 +171,7 @@ class PageContent {
     this.texts = const {},
     this.placeholders = const {},
     this.photos = const {},
+    this.stampStyles = const {},
     this.postmarks = const {},
     this.toggles = const {},
     this.contents = const [],
@@ -189,6 +195,7 @@ class PageContent {
     final placeholders = <String, String>{};
     final photos = <String, ResolvedPhoto>{};
     final postmarks = <String, PostmarkText>{};
+    final stampStyles = <String, StampStyle>{};
     final contentsPlaceholders = <String, String>{};
     // Şablonun varsayılanları, üstüne kullanıcının seçimi (yalnızca şablonun anahtarları).
     final toggles = {
@@ -323,7 +330,22 @@ class PageContent {
             placeholders[e.id] = e.placeholder!.resolve(lang);
           }
         case StampElement():
+          stampStyles[e.id] =
+              StampStyle.values
+                  .where((v) => v.name == page.stampStyles[e.id])
+                  .firstOrNull ??
+              e.style;
+          texts[StampElement.parAvionKey] = strings.stampParAvion;
+          texts[StampElement.fromLabelKey] = strings.stampFrom;
+          texts[StampElement.toLabelKey] = strings.stampTo;
           texts[e.captionKey] = resolve(e.captionKey, null, null);
+          texts[e.fromKey] = resolve(e.fromKey, null, null);
+          // Minimal, biniş kartı ve gece pullarının otomatik bilgileri (karar 32).
+          final taken = photos[e.id]?.asset.takenAt;
+          texts[e.dayKey] = taken == null ? '' : taken.day.toString();
+          texts[e.monthKey] = taken == null ? '' : strings.month(taken);
+          texts[e.yearKey] = taken == null ? '' : taken.year.toString();
+          texts[e.cityKey] = resolve(e.cityKey, photos[e.id]?.asset.city, null);
           texts[e.numberKey] = resolve(
             e.numberKey,
             strings.stampNumber(stampNumber++),
@@ -363,6 +385,7 @@ class PageContent {
       placeholders: placeholders,
       photos: photos,
       postmarks: postmarks,
+      stampStyles: stampStyles,
       toggles: toggles,
       contents: hasContents && templateOf != null
           ? contentsOf(issue, templateOf)
@@ -391,6 +414,9 @@ class PageContent {
 
   /// Pul ya da damga öğesi kimliği → damga metni. Kapalı damga yoktur.
   final Map<String, PostmarkText> postmarks;
+
+  /// Pul kimliği → çizilecek tip (kullanıcının seçimi ya da şablonun varsayılanı).
+  final Map<String, StampStyle> stampStyles;
 
   /// Sayfa anahtarlarının geçerli değerleri (koşullu öğeler için).
   final Map<String, bool> toggles;

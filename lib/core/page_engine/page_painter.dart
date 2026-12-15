@@ -117,6 +117,7 @@ class PagePainter extends CustomPainter {
             ..translate(op.centerX, op.centerY)
             ..rotate(op.rotation * math.pi / 180)
             ..translate(-op.centerX, -op.centerY);
+          if (op.clip case final clip?) canvas.clipPath(_toPath(clip));
           _drawAll(canvas, op.children);
           canvas.restore();
       }

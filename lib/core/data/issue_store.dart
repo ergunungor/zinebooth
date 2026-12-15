@@ -50,6 +50,25 @@ class IssueStore {
   final Directory root;
 
   static const String _issueFile = 'issue.json';
+
+  /// Uygulama ayarları (ör. varsayılan pul tipi), dergilerin yanında tek dosya.
+  File get _prefsFile => File('${root.path}/prefs.json');
+
+  /// Ayarları okur; dosya yoksa ya da bozuksa boş.
+  Future<Map<String, Object?>> readPrefs() async {
+    try {
+      final json = jsonDecode(await _prefsFile.readAsString());
+      return json is Map<String, Object?> ? json : const {};
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  Future<void> writePrefs(Map<String, Object?> prefs) async {
+    await root.create(recursive: true);
+    await _prefsFile.writeAsString(jsonEncode(prefs));
+  }
+
   static const String _tempSuffix = '.tmp';
   static const String _photosDir = 'photos';
   static final RegExp _safeName = RegExp(r'^[A-Za-z0-9_-]+$');

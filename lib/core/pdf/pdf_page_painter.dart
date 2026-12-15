@@ -98,27 +98,33 @@ class PdfPagePainter {
                 ..rotateZ(op.rotation * math.pi / 180)
                 ..translateByDouble(-op.centerX, -op.centerY, 0, 1),
             );
+          if (op.clip case final clip?) {
+            _trace(g, clip);
+            g.clipPath();
+          }
           _drawAll(g, op.children);
           g.restoreContext();
       }
     }
   }
 
-  void _path(PdfGraphics g, PathOp op) {
-    void trace() {
-      for (final c in op.path.commands) {
-        switch (c) {
-          case MoveTo():
-            g.moveTo(c.x, c.y);
-          case LineTo():
-            g.lineTo(c.x, c.y);
-          case CubicTo():
-            g.curveTo(c.x1, c.y1, c.x2, c.y2, c.x, c.y);
-          case ClosePath():
-            g.closePath();
-        }
+  static void _trace(PdfGraphics g, PathData path) {
+    for (final c in path.commands) {
+      switch (c) {
+        case MoveTo():
+          g.moveTo(c.x, c.y);
+        case LineTo():
+          g.lineTo(c.x, c.y);
+        case CubicTo():
+          g.curveTo(c.x1, c.y1, c.x2, c.y2, c.x, c.y);
+        case ClosePath():
+          g.closePath();
       }
     }
+  }
+
+  void _path(PdfGraphics g, PathOp op) {
+    void trace() => _trace(g, op.path);
 
     if (op.fill case final fill?) {
       _fill(g, fill);

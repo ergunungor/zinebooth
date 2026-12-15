@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../core/design_system/foundations/app_icons.dart';
+import '../../core/design_system/foundations/app_pressable.dart';
 import '../../core/design_system/foundations/clamped_text_scale.dart';
 import '../../core/design_system/foundations/context_extensions.dart';
 import '../../core/design_system/tokens/app_radius.dart';
 import '../../core/design_system/tokens/app_spacing.dart';
 import '../../l10n/app_localizations.dart';
+import 'stamp_styles_screen.dart';
 
 /// Özelleştir sekmesi: pul ve photobooth stil şablonları (DECISIONS.md, karar 21).
 ///
@@ -47,6 +49,7 @@ class CustomizeScreen extends StatelessWidget {
               icon: AppIcons.customize,
               title: l10n.customizeStamps,
               body: l10n.customizeStampsBody,
+              onPressed: () => StampStylesScreen.open(context),
             ),
             const SizedBox(height: AppSpacing.md),
             _StyleSection(
@@ -67,17 +70,21 @@ class _StyleSection extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.body,
+    this.onPressed,
   });
 
   final IconData icon;
   final String title;
   final String body;
 
+  /// Verilirse bölüm açılır (sağda ok); yoksa "Yakında".
+  final VoidCallback? onPressed;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    return MergeSemantics(
+    final card = MergeSemantics(
       child: DecoratedBox(
         decoration: AppRadius.decoration(
           radius: AppRadius.lg,
@@ -114,14 +121,28 @@ class _StyleSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),
-              Text(
-                l10n.commonSoon,
-                style: context.text.caption.copyWith(color: c.textSecondary),
-              ),
+              if (onPressed == null)
+                Text(
+                  l10n.commonSoon,
+                  style: context.text.caption.copyWith(color: c.textSecondary),
+                )
+              else
+                Icon(
+                  AppIcons.chevronRight,
+                  size: AppIconSize.s20,
+                  color: c.textSecondary,
+                ),
             ],
           ),
         ),
       ),
+    );
+    final open = onPressed;
+    if (open == null) return card;
+    return AppPressable(
+      semanticLabel: title,
+      onPressed: open,
+      builder: (context, _) => ExcludeSemantics(child: card),
     );
   }
 }

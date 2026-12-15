@@ -127,6 +127,18 @@ enum TextAlign2 { left, center, right }
 /// Pulun kenar tipi. Dikey dilimde yalnızca [perforated] çizilir (karar 9).
 enum StampEdge { perforated, scalloped, ticket }
 
+/// Pulun görünümü (karar 32): kenar şekli ve iç yerleşim birlikte.
+enum StampStyle {
+  classic,
+  airmail,
+  round,
+  sticker,
+  minimal,
+  boarding,
+  night,
+  riso,
+}
+
 /// Fotoğraf yuvasının biçimi; `circle` kutuya oturan elipstir (kare kutuda daire).
 enum PhotoShape { rect, circle }
 
@@ -199,6 +211,8 @@ sealed class TemplateElement {
           edge: r.optEnum('edge', StampEdge.values, StampEdge.perforated),
           paper: r.optString('paper') ?? 'card',
           postmark: r.optBool('postmark', true),
+          style: r.optEnum('style', StampStyle.values, StampStyle.classic),
+          cut: r.optBool('cut', false),
         );
       case 'postmark':
         return PostmarkElement(id: id, box: box, when: when);
@@ -398,6 +412,9 @@ abstract final class EngineStyles {
   static const String stampCaption = 'stampCaption';
   static const String stampNumber = 'stampNumber';
   static const String postmark = 'postmark';
+  static const String stampDisplay = 'stampDisplay';
+  static const String stampBig = 'stampBig';
+  static const String stampLabel = 'stampLabel';
 }
 
 /// Pul: tırtıklı kağıt + fotoğraf + başlık + numara + isteğe bağlı posta damgası.
@@ -413,9 +430,17 @@ class StampElement extends TemplateElement {
     this.edge = StampEdge.perforated,
     this.paper = 'card',
     this.postmark = true,
+    this.style = StampStyle.classic,
+    this.cut = false,
   });
 
+  /// Çevresine kesik kesim çizgisi çizilir (pul tabakası, karar 33).
+  final bool cut;
+
   final StampEdge edge;
+
+  /// Şablondaki varsayılan tip; kullanıcı pul pul değiştirebilir.
+  final StampStyle style;
 
   /// Kağıt rengi (palet adı).
   final String paper;
@@ -426,6 +451,26 @@ class StampElement extends TemplateElement {
   String get captionKey => '$id.caption';
   String get numberKey => '$id.number';
   String get postmarkKey => '$id.postmark';
+
+  /// Sayfadaki bütün pulların ortak baskı yazıları.
+  static const String parAvionKey = 'stamp.parAvion';
+  static const String fromLabelKey = 'stamp.fromLabel';
+  static const String toLabelKey = 'stamp.toLabel';
+
+  /// Çizilecek tip: sayfadaki seçim (`IssuePage.stampStyles`), yoksa şablondaki.
+  StampStyle styleIn(Map<String, String> chosen) =>
+      StampStyle.values.where((v) => v.name == chosen[id]).firstOrNull ?? style;
+
+  /// Biniş kartı pulunda "nereden" metni.
+  String get fromKey => '$id.from';
+
+  /// Fotoğrafın şehri (biniş kartında "nereye", minimal pulda yer). Kullanıcı değiştirebilir.
+  String get cityKey => '$id.city';
+
+  /// Fotoğraf tarihinden otomatik: gün, ay adı, yıl.
+  String get dayKey => '$id.day';
+  String get monthKey => '$id.month';
+  String get yearKey => '$id.year';
 }
 
 /// Tek başına posta damgası (ör. arka kapakta dekoratif). Şehir ve tarih derginin

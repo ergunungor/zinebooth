@@ -1,0 +1,79 @@
+{
+  "id": "sheet_large",
+  "name": {
+    "tr": "Pul tabakası · büyük",
+    "en": "Stamp sheet · large"
+  },
+  "kind": "inner",
+  "format": "a4",
+  "family": "sheet",
+  "background": "white",
+  "elements": [
+    {
+      "id": "s1",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 29.77,
+        "y": 8.0,
+        "w": 72.23,
+        "h": 89.67
+      }
+    },
+    {
+      "id": "s2",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 108.0,
+        "y": 8.0,
+        "w": 72.23,
+        "h": 89.67
+      }
+    },
+    {
+      "id": "s3",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 29.77,
+        "y": 103.67,
+        "w": 72.23,
+        "h": 89.67
+      }
+    },
+    {
+      "id": "s4",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 108.0,
+        "y": 103.67,
+        "w": 72.23,
+        "h": 89.67
+      }
+    },
+    {
+      "id": "s5",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 29.77,
+        "y": 199.33,
+        "w": 72.23,
+        "h": 89.67
+      }
+    },
+    {
+      "id": "s6",
+      "type": "stamp",
+      "cut": true,
+      "box": {
+        "x": 108.0,
+        "y": 199.33,
+        "w": 72.23,
+        "h": 89.67
+      }
+    }
+  ]
+}

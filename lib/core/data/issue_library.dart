@@ -49,6 +49,18 @@ class IssueLibrary extends ChangeNotifier {
   /// Son düzenlenen önce.
   List<Issue> get issues => _issues;
 
+  /// Albümler (pul tabakaları hariç); listeler, ana sayfa ve sayı numarası bunu kullanır.
+  List<Issue> get albums => [
+    for (final i in _issues)
+      if (!i.isSheet) i,
+  ];
+
+  /// Pul tabakaları (karar 33), son düzenlenen önce.
+  List<Issue> get sheets => [
+    for (final i in _issues)
+      if (i.isSheet) i,
+  ];
+
   List<IssueLoadFailure> _failures = const [];
   List<IssueLoadFailure> get failures => _failures;
 
@@ -62,6 +74,112 @@ class IssueLibrary extends ChangeNotifier {
   final Map<String, Timer> _timers = {};
   final Map<String, Future<void>> _writes = {};
 
+  /// Yeni albümlerdeki pulların tipi (Özelleştir > Pul stilleri, karar 32).
+  StampStyle _defaultStampStyle = StampStyle.classic;
+  StampStyle get defaultStampStyle => _defaultStampStyle;
+
+  static const String _stampStylePref = 'defaultStampStyle';
+
+  Future<void> setDefaultStampStyle(StampStyle style) async {
+    if (style == _defaultStampStyle) return;
+    _defaultStampStyle = style;
+    notifyListeners();
+    final prefs = {...await _store.readPrefs(), _stampStylePref: style.name};
+    await _store.writePrefs(prefs);
+  }
+
+  /// [template]'teki pulların hepsi [style]; şablonun kendi tipiyle aynıysa yazılmaz.
+  static Map<String, String> _stampStyles(
+    Template? template,
+    StampStyle style,
+  ) => {
+    for (final e
+        in template?.elements.whereType<StampElement>() ??
+            const <StampElement>[])
+      if (e.style != style) e.id: style.name,
+  };
+
+  /// Pul tabakası şablonları, küçükten büyüğe (karar 33).
+  static const List<String> sheetTemplates = [
+    'sheet_small',
+    'sheet_medium',
+    'sheet_large',
+  ];
+
+  /// Yeni pul tabakası: tek boş sayfa, bütün pullar [style] tipinde. Hemen kaydedilir.
+  Future<Issue> createSheet({
+    required String title,
+    required String languageCode,
+    required String templateId,
+    required StampStyle style,
+  }) async {
+    final now = DateTime.now().toUtc();
+    final sheet = Issue(
+      id: LocalId.next(),
+      title: title.trim(),
+      number: sheets.length + 1,
+      languageCode: languageCode,
+      createdAt: now,
+      updatedAt: now,
+      kind: IssueKind.stampSheet,
+      pages: [_sheetPage(templateId, style)],
+    );
+    await _store.save(sheet);
+    _issues = [sheet, ..._issues];
+    notifyListeners();
+    return sheet;
+  }
+
+  IssuePage _sheetPage(String templateId, StampStyle style) => IssuePage(
+    id: LocalId.next(),
+    templateId: templateId,
+    stampStyles: _stampStyles(_catalog[templateId], style),
+  );
+
+  /// Fotoğrafları tabakanın boş pullarına sırayla yerleştirir; yer kalmazsa aynı
+  /// boyutta yeni sayfa açar. Yeni sayfanın pulları ilk pulun tipini alır.
+  void fillSheet(String issueId, List<PhotoFill> fills) {
+    final sheet = byId(issueId);
+    if (sheet == null || sheet.pages.isEmpty || fills.isEmpty) return;
+    final first = sheet.pages.first;
+    final template = _catalog[first.templateId];
+    final stamps =
+        template?.elements.whereType<StampElement>().toList() ??
+        const <StampElement>[];
+    if (stamps.isEmpty) return;
+    final style = stamps.first.styleIn(first.stampStyles);
+    final pages = [...sheet.pages];
+    final queue = [...fills];
+    var p = 0;
+    while (queue.isNotEmpty) {
+      if (p == pages.length) pages.add(_sheetPage(first.templateId, style));
+      final page = pages[p];
+      final photos = {...page.photos};
+      for (final e in stamps) {
+        if (queue.isEmpty) break;
+        if (!photos.containsKey(e.id)) photos[e.id] = queue.removeAt(0);
+      }
+      pages[p] = page.copyWith(photos: photos);
+      p++;
+    }
+    update(sheet.copyWith(pages: pages));
+  }
+
+  /// Tabakadan bir pulu çıkarır; boşalan sayfa (tek sayfa değilse) silinir.
+  void removeSheetStamp(String issueId, int pageIndex, String slot) {
+    final sheet = byId(issueId);
+    if (sheet == null || pageIndex >= sheet.pages.length) return;
+    final page = sheet.pages[pageIndex];
+    final photos = {...page.photos}..remove(slot);
+    final pages = [...sheet.pages];
+    if (photos.isEmpty && pages.length > 1) {
+      pages.removeAt(pageIndex);
+    } else {
+      pages[pageIndex] = page.copyWith(photos: photos);
+    }
+    update(sheet.copyWith(pages: pages));
+  }
+
   /// Depoyu açar ve dergileri okur. Açılamazsa tekrar çağrılabilir ("Tekrar dene").
   Future<void> init() async {
     if (_status != LibraryStatus.loading) {
@@ -74,6 +192,12 @@ class IssueLibrary extends ChangeNotifier {
       final listing = await _store.list();
       _issues = listing.issues;
       _failures = listing.failures;
+      final prefs = await _store.readPrefs();
+      _defaultStampStyle =
+          StampStyle.values
+              .where((v) => v.name == prefs[_stampStylePref])
+              .firstOrNull ??
+          StampStyle.classic;
       _status = LibraryStatus.ready;
     } catch (e, s) {
       debugPrint('Kütüphane açılamadı: $e\n$s');
@@ -87,7 +211,7 @@ class IssueLibrary extends ChangeNotifier {
   /// Bellekteki listeden hesaplanır, diske gitmez (formu bekletmemek için).
   int get nextIssueNumber {
     var max = 0;
-    for (final i in _issues) {
+    for (final i in albums) {
       if (i.number > max) max = i.number;
     }
     return max + 1;
@@ -125,7 +249,11 @@ class IssueLibrary extends ChangeNotifier {
       themeId: theme?.id ?? AlbumTheme.classicId,
       pages: [
         for (final templateId in templateIds)
-          IssuePage(id: LocalId.next(), templateId: templateId),
+          IssuePage(
+            id: LocalId.next(),
+            templateId: templateId,
+            stampStyles: _stampStyles(_catalog[templateId], _defaultStampStyle),
+          ),
       ],
     );
     try {

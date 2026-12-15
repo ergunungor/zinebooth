@@ -29,7 +29,7 @@ class AlbumsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final library = AppScope.of(context);
-    final issues = library.issues;
+    final issues = library.albums;
 
     return Scaffold(
       body: SafeArea(

@@ -26,7 +26,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final library = AppScope.of(context);
-    final issues = library.issues;
+    final issues = library.albums;
     final locale = Localizations.localeOf(context);
     final l10n = AppLocalizations.of(context);
     final c = context.colors;

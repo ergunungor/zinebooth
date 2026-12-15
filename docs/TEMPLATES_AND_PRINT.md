@@ -152,6 +152,8 @@ Metin alanlarının dergi özellikleri (karar 26): `columns` (1–3 sütun, meti
   - Altında kısa başlık ve küçük bir numara ("No. 024")
   - Üzerinde, isteğe bağlı **posta damgası:** daire içinde şehir ve tarih, yanında dalgalı çizgiler. Otomatik dolar.
 - Pullar hafif rastgele açılarla yerleştirilebilir (−3° ile +3° arası). **Varsayım:** açı şablonda sabit tanımlı, her açılışta değişmez.
+- **Pul tipleri (karar 32):** klasik, hava postası, yuvarlak, sticker, minimal, biniş kartı, gece, riso. Görsel: `docs/concept/stamps/`. Şablonda `"style"` ile varsayılan verilir; kullanıcı sayfa ayarlarından hepsini birden ya da pul pul değiştirir. Otomatik bilgiler fotoğraftan gelir: minimalde gün, ay ve şehir; biniş kartında "nereye" (şehir), "nereden" kullanıcının yazdığı; gecede yıl ve ay. Barkod pul numarasından sabit üretilir.
+- **Pul tabakası (karar 33):** dikey A4 çıkartma kâğıdı, 8 mm kenar, taşma payı yok. Küçük 20, orta 12, büyük 6 pul; pullar düz, aralarında 6 mm, her birinin 2 mm dışında kesik kesim çizgisi. %100 ölçekle basılır.
 
 ### Photobooth sayfası
 - **1 ya da 2 dikey şerit** (varyant)

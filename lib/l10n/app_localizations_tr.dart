@@ -186,7 +186,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get customizeStamps => 'Pul stilleri';
 
   @override
-  String get customizeStampsBody => 'Kenar, kağıt rengi, posta damgası';
+  String get customizeStampsBody => 'Pul tabakaları ve pul tipleri';
 
   @override
   String get customizePhotobooth => 'Photobooth stilleri';
@@ -363,4 +363,172 @@ class AppLocalizationsTr extends AppLocalizations {
   String albumBookletFileName(String title, String number) {
     return '$title · Sayı $number · Kitapçık';
   }
+
+  @override
+  String get cropTitle => 'Kadrajı ayarla';
+
+  @override
+  String get cropDone => 'Bitti';
+
+  @override
+  String get cropHint => 'Sürükle, iki parmakla yakınlaştır';
+
+  @override
+  String get cropReset => 'Sıfırla';
+
+  @override
+  String get cropReplace => 'Değiştir';
+
+  @override
+  String get cropLowRes => 'Bu kadar yakında baskıda bulanık çıkabilir';
+
+  @override
+  String get pageStampParAvion => 'PAR AVION';
+
+  @override
+  String get pageStampFrom => 'Nereden';
+
+  @override
+  String get pageStampTo => 'Nereye';
+
+  @override
+  String get stampStyleTitle => 'Pul tipi';
+
+  @override
+  String get stampStyleSame => 'Hepsi aynı tip';
+
+  @override
+  String stampStyleOne(int number) {
+    return 'Pul $number';
+  }
+
+  @override
+  String get stampStyleClassic => 'Klasik';
+
+  @override
+  String get stampStyleAirmail => 'Hava postası';
+
+  @override
+  String get stampStyleRound => 'Yuvarlak';
+
+  @override
+  String get stampStyleSticker => 'Sticker';
+
+  @override
+  String get stampStyleMinimal => 'Minimal';
+
+  @override
+  String get stampStyleBoarding => 'Biniş kartı';
+
+  @override
+  String get stampStyleNight => 'Gece';
+
+  @override
+  String get stampStyleRiso => 'Riso';
+
+  @override
+  String get editorStampFrom => 'Nereden';
+
+  @override
+  String get editorStampCity => 'Şehir';
+
+  @override
+  String get stampStylesBody =>
+      'Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap. Varsayılan tip, yeni albüm ve tabakaların pullarını belirler.';
+
+  @override
+  String get stampStylesDefault => 'Varsayılan';
+
+  @override
+  String get stampPreviewCaption => 'Moda';
+
+  @override
+  String get stampPreviewCity => 'İstanbul';
+
+  @override
+  String get cropRemove => 'Kaldır';
+
+  @override
+  String get sheetsTitle => 'Pul tabakalarım';
+
+  @override
+  String get sheetsEmpty =>
+      'Fotoğraflarını pul yap, çıkartma kâğıdına bas, kesip yapıştır.';
+
+  @override
+  String get sheetNew => 'Yeni tabaka';
+
+  @override
+  String get sheetNameLabel => 'Tabaka adı';
+
+  @override
+  String get sheetNameHint => 'ör. Yaz pulları';
+
+  @override
+  String get sheetSize => 'Pul boyutu';
+
+  @override
+  String get sheetSizeSmall => 'Küçük · 20';
+
+  @override
+  String get sheetSizeMedium => 'Orta · 12';
+
+  @override
+  String get sheetSizeLarge => 'Büyük · 6';
+
+  @override
+  String get sheetChoosePhotos => 'Fotoğrafları seç';
+
+  @override
+  String sheetMeta(int count, int pages) {
+    return '$count pul · $pages sayfa';
+  }
+
+  @override
+  String get sheetAddStamps => 'Pul ekle';
+
+  @override
+  String sheetPdfFileName(String title) {
+    return '$title - pul tabakası';
+  }
+
+  @override
+  String get sheetDeleteTitle => 'Tabakayı sil';
+
+  @override
+  String sheetDeleteBody(String title) {
+    return '“$title” silinecek. Galerindeki fotoğraflar etkilenmez. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String get sheetPrintHint =>
+      'Çıkartma kâğıdına %100 ölçekle bas, kesik çizgilerden kes.';
+
+  @override
+  String sheetDefaultName(int number) {
+    return 'Pul tabakası $number';
+  }
+
+  @override
+  String get sheetDefaultStyle => 'Varsayılan pul tipi';
+
+  @override
+  String get sheetEditHint =>
+      'Pulu düzenlemek için üstüne dokun ya da basılı tut.';
+
+  @override
+  String get sheetRemoveStamp => 'Pulu kaldır';
+
+  @override
+  String sheetStampEdit(int number) {
+    return 'Pul $number, düzenle';
+  }
+
+  @override
+  String sheetStampEmpty(int number) {
+    return 'Boş pul $number, fotoğraf ekle';
+  }
+
+  @override
+  String get sheetCrop => 'Kadraj';
 }

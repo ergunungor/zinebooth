@@ -11,6 +11,8 @@ import 'postmark_layout.dart';
 import 'stamp_geometry.dart';
 import 'text_layout.dart';
 
+part 'stamp_styles.dart';
+
 /// Şablon + içerik → çizim listesi. Ekranın ve PDF'in ortak çekirdeği (karar 2).
 class PageLayoutEngine {
   const PageLayoutEngine({
@@ -165,6 +167,54 @@ class PageLayoutEngine {
   }
 
   List<DrawOp> _stamp(StampElement e, PageContent content) {
+    // Tabakada fotoğrafsız pul basılmaz; editörde yalnızca yeri görünür.
+    if (e.cut && content.photos[e.id] == null) {
+      return [
+        RectOp(rect: e.box.rect, color: _color('line'), printable: false),
+      ];
+    }
+    final ops = _stampBody(e, content);
+    if (!e.cut) return ops;
+    return [..._cutLine(e.box.rect), ...ops];
+  }
+
+  /// Makasla kesmek için pulun [StampGeometry.cutGap] dışında kesik çizgi.
+  List<DrawOp> _cutLine(Rect2 r) {
+    const gap = StampGeometry.cutGap, dash = StampGeometry.cutDash;
+    final o = Rect2(r.left - gap, r.top - gap, r.right + gap, r.bottom + gap);
+    final b = PathBuilder();
+    void edge(double ax, double ay, double bx, double by) {
+      final length = math.sqrt(math.pow(bx - ax, 2) + math.pow(by - ay, 2));
+      final n = (length / (2 * dash)).floor();
+      final dx = (bx - ax) / length, dy = (by - ay) / length;
+      // Kesikler kenarın ortasına göre dizilir; köşeler boş kalmasın diye uçtan başlar.
+      final step = n > 0 ? length / n : length;
+      for (var i = 0; i <= n; i++) {
+        final t = i * step;
+        final a = math.max(0.0, t - dash / 2),
+            z = math.min(length, t + dash / 2);
+        b
+          ..moveTo(ax + dx * a, ay + dy * a)
+          ..lineTo(ax + dx * z, ay + dy * z);
+      }
+    }
+
+    edge(o.left, o.top, o.right, o.top);
+    edge(o.right, o.top, o.right, o.bottom);
+    edge(o.right, o.bottom, o.left, o.bottom);
+    edge(o.left, o.bottom, o.left, o.top);
+    return [
+      PathOp(
+        path: b.build(),
+        stroke: _color('inkMuted'),
+        strokeWidth: StampGeometry.outlineWidth,
+      ),
+    ];
+  }
+
+  List<DrawOp> _stampBody(StampElement e, PageContent content) {
+    final style = content.stampStyles[e.id] ?? e.style;
+    if (style != StampStyle.classic) return _styledStamp(e, style, content);
     final rect = e.box.rect;
     final inner = StampGeometry.layout(rect);
     final lang = content.languageCode;

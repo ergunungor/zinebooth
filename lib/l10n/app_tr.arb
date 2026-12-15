@@ -269,7 +269,7 @@
   "@customizeStamps": {
     "description": "Özelleştir: pul stilleri bölümü."
   },
-  "customizeStampsBody": "Kenar, kağıt rengi, posta damgası",
+  "customizeStampsBody": "Pul tabakaları ve pul tipleri",
   "@customizeStampsBody": {
     "description": "Pul stillerinde neler ayarlanır."
   },
@@ -519,5 +519,107 @@
         "type": "String"
       }
     }
-  }
+  },
+  "cropTitle": "Kadrajı ayarla",
+  "cropDone": "Bitti",
+  "cropHint": "Sürükle, iki parmakla yakınlaştır",
+  "cropReset": "Sıfırla",
+  "cropReplace": "Değiştir",
+  "cropLowRes": "Bu kadar yakında baskıda bulanık çıkabilir",
+  "pageStampParAvion": "PAR AVION",
+  "pageStampFrom": "Nereden",
+  "pageStampTo": "Nereye",
+  "stampStyleTitle": "Pul tipi",
+  "stampStyleSame": "Hepsi aynı tip",
+  "stampStyleOne": "Pul {number}",
+  "stampStyleClassic": "Klasik",
+  "stampStyleAirmail": "Hava postası",
+  "stampStyleRound": "Yuvarlak",
+  "stampStyleSticker": "Sticker",
+  "stampStyleMinimal": "Minimal",
+  "stampStyleBoarding": "Biniş kartı",
+  "stampStyleNight": "Gece",
+  "stampStyleRiso": "Riso",
+  "editorStampFrom": "Nereden",
+  "editorStampCity": "Şehir",
+  "@stampStyleOne": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "stampStylesBody": "Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap. Varsayılan tip, yeni albüm ve tabakaların pullarını belirler.",
+  "stampStylesDefault": "Varsayılan",
+  "stampPreviewCaption": "Moda",
+  "stampPreviewCity": "İstanbul",
+  "cropRemove": "Kaldır",
+  "sheetsTitle": "Pul tabakalarım",
+  "sheetsEmpty": "Fotoğraflarını pul yap, çıkartma kâğıdına bas, kesip yapıştır.",
+  "sheetNew": "Yeni tabaka",
+  "sheetNameLabel": "Tabaka adı",
+  "sheetNameHint": "ör. Yaz pulları",
+  "sheetSize": "Pul boyutu",
+  "sheetSizeSmall": "Küçük · 20",
+  "sheetSizeMedium": "Orta · 12",
+  "sheetSizeLarge": "Büyük · 6",
+  "sheetChoosePhotos": "Fotoğrafları seç",
+  "sheetMeta": "{count} pul · {pages} sayfa",
+  "sheetAddStamps": "Pul ekle",
+  "sheetPdfFileName": "{title} - pul tabakası",
+  "sheetDeleteTitle": "Tabakayı sil",
+  "sheetDeleteBody": "“{title}” silinecek. Galerindeki fotoğraflar etkilenmez. Bu işlem geri alınamaz.",
+  "sheetPrintHint": "Çıkartma kâğıdına %100 ölçekle bas, kesik çizgilerden kes.",
+  "sheetDefaultName": "Pul tabakası {number}",
+  "sheetDefaultStyle": "Varsayılan pul tipi",
+  "@sheetMeta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "@sheetPdfFileName": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@sheetDeleteBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@sheetDefaultName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetEditHint": "Pulu düzenlemek için üstüne dokun ya da basılı tut.",
+  "sheetRemoveStamp": "Pulu kaldır",
+  "sheetStampEdit": "Pul {number}, düzenle",
+  "sheetStampEmpty": "Boş pul {number}, fotoğraf ekle",
+  "@sheetStampEdit": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@sheetStampEmpty": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetCrop": "Kadraj"
 }

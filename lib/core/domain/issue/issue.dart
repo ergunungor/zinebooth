@@ -100,6 +100,7 @@ class IssuePage {
     this.texts = const {},
     this.toggles = const {},
     this.textColors = const {},
+    this.stampStyles = const {},
   });
 
   factory IssuePage.fromJson(Object? json, String path) {
@@ -120,6 +121,10 @@ class IssuePage {
         if (v is String) return v;
         throw JsonFormatException(p, 'renk adı bekleniyordu');
       }),
+      stampStyles: r.map('stampStyles', (v, p) {
+        if (v is String) return v;
+        throw JsonFormatException(p, 'pul tipi adı bekleniyordu');
+      }),
     );
   }
 
@@ -139,12 +144,17 @@ class IssuePage {
   /// Metin alanı kimliği → kullanıcının seçtiği palet rengi. Yoksa stilin rengi.
   final Map<String, String> textColors;
 
+  /// Pul kimliği → kullanıcının seçtiği pul tipi (`StampStyle` adı, karar 32). Yoksa
+  /// şablondaki tip. Bilinmeyen ad çizimde şablondaki tipe düşer.
+  final Map<String, String> stampStyles;
+
   IssuePage copyWith({
     String? templateId,
     Map<String, PhotoFill>? photos,
     Map<String, String>? texts,
     Map<String, bool>? toggles,
     Map<String, String>? textColors,
+    Map<String, String>? stampStyles,
   }) {
     return IssuePage(
       id: id,
@@ -153,6 +163,7 @@ class IssuePage {
       texts: texts ?? this.texts,
       toggles: toggles ?? this.toggles,
       textColors: textColors ?? this.textColors,
+      stampStyles: stampStyles ?? this.stampStyles,
     );
   }
 
@@ -164,6 +175,7 @@ class IssuePage {
     if (texts.isNotEmpty) 'texts': texts,
     if (toggles.isNotEmpty) 'toggles': toggles,
     if (textColors.isNotEmpty) 'colors': textColors,
+    if (stampStyles.isNotEmpty) 'stampStyles': stampStyles,
   };
 
   @override
@@ -174,7 +186,8 @@ class IssuePage {
       mapEquals(other.photos, photos) &&
       mapEquals(other.texts, texts) &&
       mapEquals(other.toggles, toggles) &&
-      mapEquals(other.textColors, textColors);
+      mapEquals(other.textColors, textColors) &&
+      mapEquals(other.stampStyles, stampStyles);
 
   @override
   int get hashCode => Object.hash(id, templateId, photos.length, texts.length);
@@ -281,6 +294,9 @@ class PhotoAsset {
   int get hashCode => Object.hash(id, fileName, widthPx, heightPx, takenAt);
 }
 
+/// Kaydın türü: albüm ya da çıkartma kağıdına basılan pul tabakası (karar 33).
+enum IssueKind { album, stampSheet }
+
 /// Bir dergi (PRODUCT.md §3).
 @immutable
 class Issue {
@@ -294,6 +310,7 @@ class Issue {
     this.themeId = AlbumTheme.classicId,
     this.pages = const [],
     this.photos = const {},
+    this.kind = IssueKind.album,
   });
 
   /// Okunan veri daha yeni bir uygulama sürümünden geliyorsa (bilinmeyen şema) hata.
@@ -318,6 +335,8 @@ class Issue {
       themeId: r.optString('theme') ?? AlbumTheme.classicId,
       pages: r.list('pages', IssuePage.fromJson),
       photos: {for (final p in photos) p.id: p},
+      // Karar 33'ten önceki kayıtlarda alan yok: albüm.
+      kind: r.optEnum('kind', IssueKind.values, IssueKind.album),
     );
   }
 
@@ -349,6 +368,9 @@ class Issue {
   final String themeId;
   final List<IssuePage> pages;
   final Map<String, PhotoAsset> photos;
+  final IssueKind kind;
+
+  bool get isSheet => kind == IssueKind.stampSheet;
 
   Issue copyWith({
     String? title,
@@ -366,6 +388,7 @@ class Issue {
       themeId: themeId,
       pages: pages ?? this.pages,
       photos: photos ?? this.photos,
+      kind: kind,
     );
   }
 
@@ -380,6 +403,7 @@ class Issue {
     'theme': themeId,
     'pages': [for (final p in pages) p.toJson()],
     'photos': [for (final p in photos.values) p.toJson()],
+    if (kind != IssueKind.album) 'kind': kind.name,
   };
 
   @override
@@ -393,7 +417,8 @@ class Issue {
       other.updatedAt == updatedAt &&
       other.themeId == themeId &&
       listEquals(other.pages, pages) &&
-      mapEquals(other.photos, photos);
+      mapEquals(other.photos, photos) &&
+      other.kind == kind;
 
   @override
   int get hashCode => Object.hash(id, title, number, pages.length);

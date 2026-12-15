@@ -55,6 +55,13 @@ abstract final class AppPalette {
   /// Işımanın açık mavi merkezi.
   static const Color mist = Color(0xFFC9D3FF);
 
+  /// Pul tabakasının zemini: çıktıda kağıt rengi, mürekkep harcanmaz.
+  static const Color white = Color(0xFFFFFFFF);
+
+  /// Riso pul: sarı kağıt ve mavi baskı.
+  static const Color risoYellow = Color(0xFFFFD23F);
+  static const Color risoBlue = Color(0xFF2D5BFF);
+
   /// Kullanıcının metin için seçebileceği renkler (baskıda güvenli tonlar), sırayla.
   static const List<String> textChoices = [
     'ink',
@@ -83,5 +90,8 @@ abstract final class AppPalette {
     'glow': glow,
     'deepBlue': deepBlue,
     'mist': mist,
+    'white': white,
+    'risoYellow': risoYellow,
+    'risoBlue': risoBlue,
   };
 }
