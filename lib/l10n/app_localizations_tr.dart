@@ -192,7 +192,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get customizePhotobooth => 'Photobooth stilleri';
 
   @override
-  String get customizePhotoboothBody => 'Şerit düzeni, çerçeve, tarih';
+  String get customizePhotoboothBody => 'Şerit tabakaları ve stiller';
 
   @override
   String get commonBack => 'Geri';
@@ -531,4 +531,116 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sheetCrop => 'Kadraj';
+
+  @override
+  String get pageBoothTicket => 'Kabin · 4 poz';
+
+  @override
+  String get pageBoothMasthead => 'Kabin Postası';
+
+  @override
+  String get boothStylesBody =>
+      'Fotoğraflarından dört karelik photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır. Varsayılan stil, yeni tabakaların şeritlerini belirler.';
+
+  @override
+  String get boothSheetsTitle => 'Şerit tabakalarım';
+
+  @override
+  String get boothSheetsEmpty =>
+      'Fotoğraflarını seç; her dördü bir photobooth şeridi olsun.';
+
+  @override
+  String get boothDefaultStyle => 'Varsayılan stil';
+
+  @override
+  String get boothStyleTitle => 'Şerit stili';
+
+  @override
+  String get boothStyleClassic => 'Klasik';
+
+  @override
+  String get boothStyleBooth => 'Kabin';
+
+  @override
+  String get boothStyleFilm => 'Film';
+
+  @override
+  String get boothStyleTicket => 'Bilet';
+
+  @override
+  String get boothStylePop => 'Pop';
+
+  @override
+  String get boothStyleNight => 'Gece';
+
+  @override
+  String get boothStyleInstant => 'Anlık';
+
+  @override
+  String get boothStyleRiso => 'Riso';
+
+  @override
+  String get boothStyleNewspaper => 'Gazete';
+
+  @override
+  String get boothStyleAirmail => 'Hava postası';
+
+  @override
+  String get boothStyleSparkle => 'Parıltı';
+
+  @override
+  String boothSheetDefaultName(int number) {
+    return 'Şerit tabakası $number';
+  }
+
+  @override
+  String boothSheetMeta(int count, int pages) {
+    return '$count şerit · $pages sayfa';
+  }
+
+  @override
+  String get boothAddStrips => 'Şerit ekle';
+
+  @override
+  String get boothEditHint =>
+      'Şeridi düzenlemek için üstüne dokun ya da basılı tut. Her dört fotoğraf bir şerit olur.';
+
+  @override
+  String boothPdfFileName(String title) {
+    return '$title - photobooth şeritleri';
+  }
+
+  @override
+  String boothStripOne(int number) {
+    return 'Şerit $number';
+  }
+
+  @override
+  String boothStripEdit(int number) {
+    return 'Şerit $number, düzenle';
+  }
+
+  @override
+  String boothStripEmpty(int number) {
+    return 'Boş şerit $number, fotoğraf ekle';
+  }
+
+  @override
+  String get boothCaption => 'Şerit başlığı';
+
+  @override
+  String get boothFrames => 'Kareler';
+
+  @override
+  String boothFrame(int number) {
+    return 'Kare $number, kadrajı düzenle';
+  }
+
+  @override
+  String boothFrameEmpty(int number) {
+    return 'Boş kare $number, fotoğraf ekle';
+  }
+
+  @override
+  String get boothRemoveStrip => 'Şeridi kaldır';
 }

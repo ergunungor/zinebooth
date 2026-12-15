@@ -58,7 +58,13 @@ class IssueLibrary extends ChangeNotifier {
   /// Pul tabakaları (karar 33), son düzenlenen önce.
   List<Issue> get sheets => [
     for (final i in _issues)
-      if (i.isSheet) i,
+      if (i.kind == IssueKind.stampSheet) i,
+  ];
+
+  /// Photobooth şerit tabakaları (karar 34).
+  List<Issue> get boothSheets => [
+    for (final i in _issues)
+      if (i.kind == IssueKind.boothSheet) i,
   ];
 
   List<IssueLoadFailure> _failures = const [];
@@ -85,6 +91,20 @@ class IssueLibrary extends ChangeNotifier {
     _defaultStampStyle = style;
     notifyListeners();
     final prefs = {...await _store.readPrefs(), _stampStylePref: style.name};
+    await _store.writePrefs(prefs);
+  }
+
+  /// Yeni şerit tabakalarının stili (Özelleştir > Photobooth stilleri, karar 34).
+  BoothStyle _defaultBoothStyle = BoothStyle.classic;
+  BoothStyle get defaultBoothStyle => _defaultBoothStyle;
+
+  static const String _boothStylePref = 'defaultBoothStyle';
+
+  Future<void> setDefaultBoothStyle(BoothStyle style) async {
+    if (style == _defaultBoothStyle) return;
+    _defaultBoothStyle = style;
+    notifyListeners();
+    final prefs = {...await _store.readPrefs(), _boothStylePref: style.name};
     await _store.writePrefs(prefs);
   }
 
@@ -180,6 +200,99 @@ class IssueLibrary extends ChangeNotifier {
     update(sheet.copyWith(pages: pages));
   }
 
+  /// Photobooth şerit tabakası şablonu (karar 34).
+  static const String boothSheetTemplate = 'booth_sheet';
+
+  /// Yeni şerit tabakası: tek boş sayfa, bütün şeritler [style]. Hemen kaydedilir.
+  Future<Issue> createBoothSheet({
+    required String title,
+    required String languageCode,
+    required BoothStyle style,
+  }) async {
+    final now = DateTime.now().toUtc();
+    final sheet = Issue(
+      id: LocalId.next(),
+      title: title.trim(),
+      number: boothSheets.length + 1,
+      languageCode: languageCode,
+      createdAt: now,
+      updatedAt: now,
+      kind: IssueKind.boothSheet,
+      pages: [_boothPage(style)],
+    );
+    await _store.save(sheet);
+    _issues = [sheet, ..._issues];
+    notifyListeners();
+    return sheet;
+  }
+
+  List<BoothElement> get _boothStrips =>
+      _catalog[boothSheetTemplate]?.elements
+          .whereType<BoothElement>()
+          .toList() ??
+      const [];
+
+  IssuePage _boothPage(BoothStyle style) => IssuePage(
+    id: LocalId.next(),
+    templateId: boothSheetTemplate,
+    boothStyles: {
+      for (final e in _boothStrips)
+        if (e.style != style) e.id: style.name,
+    },
+  );
+
+  /// Fotoğrafları dörder dörder boş şeritlere yerleştirir; son şeritte artan kareler boş
+  /// kalır. Yer kalmazsa yeni sayfa açılır; yeni şeritler ilk şeridin stilini alır.
+  void fillBoothSheet(String issueId, List<PhotoFill> fills) {
+    final sheet = byId(issueId);
+    final strips = _boothStrips;
+    if (sheet == null || sheet.pages.isEmpty || fills.isEmpty) return;
+    if (strips.isEmpty) return;
+    final style = strips.first.styleIn(sheet.pages.first.boothStyles);
+    final pages = [...sheet.pages];
+    final queue = [...fills];
+    var p = 0;
+    while (queue.isNotEmpty) {
+      if (p == pages.length) pages.add(_boothPage(style));
+      final page = pages[p];
+      final photos = {...page.photos};
+      for (final e in strips) {
+        if (queue.isEmpty) break;
+        if (e.frameKeys.any(photos.containsKey)) continue;
+        for (final key in e.frameKeys) {
+          if (queue.isEmpty) break;
+          photos[key] = queue.removeAt(0);
+        }
+      }
+      pages[p] = page.copyWith(photos: photos);
+      p++;
+    }
+    update(sheet.copyWith(pages: pages));
+  }
+
+  /// Tabakadan bir şeridi (kareleri, başlığı, yeri) çıkarır; boşalan sayfa (tek sayfa
+  /// değilse) silinir.
+  void removeBoothStrip(String issueId, int pageIndex, String stripId) {
+    final sheet = byId(issueId);
+    final strip = _boothStrips.where((e) => e.id == stripId).firstOrNull;
+    if (sheet == null || strip == null || pageIndex >= sheet.pages.length) {
+      return;
+    }
+    final page = sheet.pages[pageIndex];
+    final photos = {...page.photos}
+      ..removeWhere((k, _) => strip.frameKeys.contains(k));
+    final texts = {...page.texts}
+      ..remove(strip.captionKey)
+      ..remove(strip.cityKey);
+    final pages = [...sheet.pages];
+    if (photos.isEmpty && pages.length > 1) {
+      pages.removeAt(pageIndex);
+    } else {
+      pages[pageIndex] = page.copyWith(photos: photos, texts: texts);
+    }
+    update(sheet.copyWith(pages: pages));
+  }
+
   /// Depoyu açar ve dergileri okur. Açılamazsa tekrar çağrılabilir ("Tekrar dene").
   Future<void> init() async {
     if (_status != LibraryStatus.loading) {
@@ -198,6 +311,11 @@ class IssueLibrary extends ChangeNotifier {
               .where((v) => v.name == prefs[_stampStylePref])
               .firstOrNull ??
           StampStyle.classic;
+      _defaultBoothStyle =
+          BoothStyle.values
+              .where((v) => v.name == prefs[_boothStylePref])
+              .firstOrNull ??
+          BoothStyle.classic;
       _status = LibraryStatus.ready;
     } catch (e, s) {
       debugPrint('Kütüphane açılamadı: $e\n$s');

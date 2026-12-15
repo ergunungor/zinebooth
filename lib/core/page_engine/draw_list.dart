@@ -103,15 +103,27 @@ class GradientOp extends DrawOp {
 ///
 /// PDF, orijinal JPEG'i yeniden kodlamadan gömer ve aynı kırpma alanıyla maskeler; ekran
 /// önizlemeyi aynı [dest] alanına çizer. Kaynak çözünürlüğü önemli değildir.
+/// Fotoğrafa uygulanan baskı işlemi (karar 34): siyah-beyaz, gazete noktası, riso.
+enum PhotoTreatment { none, mono, halftone, riso }
+
 class ImageOp extends DrawOp {
   const ImageOp({
     required this.photoId,
     required this.clip,
     required this.dest,
     this.oval = false,
+    this.treatment = PhotoTreatment.none,
   });
 
   final String photoId;
+  final PhotoTreatment treatment;
+
+  /// Görsel haritasındaki anahtar: işlenmemiş fotoğraf için kimliği, işlenmiş için
+  /// `kimlik@işlem`. Ekran ve PDF aynı anahtarla arar.
+  String get imageKey => imageKeyFor(photoId, treatment);
+
+  static String imageKeyFor(String photoId, PhotoTreatment t) =>
+      t == PhotoTreatment.none ? photoId : '$photoId@${t.name}';
   final Rect2 clip;
   final Rect2 dest;
 

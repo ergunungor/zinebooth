@@ -45,6 +45,23 @@ class PhotoImageCache {
         });
   }
 
+  /// Başka bir görselden türetilen görsel (ör. işlenmiş fotoğraf); aynı anahtar için
+  /// süren üretimi paylaşır.
+  Future<ui.Image> derive(String key, Future<ui.Image> Function() make) {
+    final cached = peek(key);
+    if (cached != null) return Future.value(cached);
+    return _pending[key] ??= make()
+        .then((image) {
+          _images[key] = image;
+          _bytes += _size(image);
+          _trim();
+          return image;
+        })
+        .whenComplete(() {
+          _pending.remove(key);
+        });
+  }
+
   /// Fotoğraf silinince ya da değişince.
   void evict(String key) {
     final image = _images.remove(key);

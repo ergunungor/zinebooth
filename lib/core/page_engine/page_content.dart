@@ -43,6 +43,14 @@ class PageStrings {
   String get stampFrom => _l10n.pageStampFrom;
   String get stampTo => _l10n.pageStampTo;
 
+  /// Photobooth şeritlerinin sabit baskı yazıları (karar 34).
+  String get boothTicket => _l10n.pageBoothTicket;
+  String get boothMasthead => _l10n.pageBoothMasthead;
+
+  /// "Şub" (noktasız kısa ay adı).
+  String monthShort(DateTime d) =>
+      DateFormat.MMM(languageCode).format(d).replaceAll('.', '');
+
   /// "No. 024".
   String stampNumber(int number) =>
       _l10n.pageStampNumber(number.toString().padLeft(3, '0'));
@@ -172,6 +180,7 @@ class PageContent {
     this.placeholders = const {},
     this.photos = const {},
     this.stampStyles = const {},
+    this.boothStyles = const {},
     this.postmarks = const {},
     this.toggles = const {},
     this.contents = const [],
@@ -196,6 +205,8 @@ class PageContent {
     final photos = <String, ResolvedPhoto>{};
     final postmarks = <String, PostmarkText>{};
     final stampStyles = <String, StampStyle>{};
+    final boothStyles = <String, BoothStyle>{};
+    var boothNumber = 1;
     final contentsPlaceholders = <String, String>{};
     // Şablonun varsayılanları, üstüne kullanıcının seçimi (yalnızca şablonun anahtarları).
     final toggles = {
@@ -204,10 +215,12 @@ class PageContent {
     };
 
     for (final e in template.elements) {
-      final fill = page.photos[e.id];
-      final asset = fill == null ? null : issue.photos[fill.photoId];
-      if (fill != null && asset != null) {
-        photos[e.id] = ResolvedPhoto(fill, asset);
+      for (final key in e is BoothElement ? e.frameKeys : [e.id]) {
+        final fill = page.photos[key];
+        final asset = fill == null ? null : issue.photos[fill.photoId];
+        if (fill != null && asset != null) {
+          photos[key] = ResolvedPhoto(fill, asset);
+        }
       }
     }
 
@@ -362,6 +375,27 @@ class PageContent {
               },
             );
           }
+        case BoothElement():
+          boothStyles[e.id] = e.styleIn(page.boothStyles);
+          texts[BoothElement.ticketLabelKey] = strings.boothTicket;
+          texts[BoothElement.mastheadKey] = strings.boothMasthead;
+          texts[StampElement.parAvionKey] = strings.stampParAvion;
+          texts[e.captionKey] = resolve(e.captionKey, null, null);
+          // Tarih ve yer şeridin ilk dolu karesinden (karar 34).
+          final first = [
+            for (final k in e.frameKeys)
+              if (photos[k] != null) photos[k]!.asset,
+          ].firstOrNull;
+          final taken = first?.takenAt;
+          texts[e.dayKey] = taken == null ? '' : taken.day.toString();
+          texts[e.monthNumberKey] = taken == null ? '' : taken.month.toString();
+          texts[e.monthKey] = taken == null ? '' : strings.month(taken);
+          texts[e.monthShortKey] = taken == null
+              ? ''
+              : strings.monthShort(taken);
+          texts[e.yearKey] = taken == null ? '' : taken.year.toString();
+          texts[e.cityKey] = resolve(e.cityKey, first?.city, null);
+          texts[e.numberKey] = strings.stampNumber(boothNumber++);
         case PostmarkElement():
           postmarks[e.id] = _issuePostmark(issue, strings);
         case ContentsElement():
@@ -386,6 +420,7 @@ class PageContent {
       photos: photos,
       postmarks: postmarks,
       stampStyles: stampStyles,
+      boothStyles: boothStyles,
       toggles: toggles,
       contents: hasContents && templateOf != null
           ? contentsOf(issue, templateOf)
@@ -417,6 +452,9 @@ class PageContent {
 
   /// Pul kimliği → çizilecek tip (kullanıcının seçimi ya da şablonun varsayılanı).
   final Map<String, StampStyle> stampStyles;
+
+  /// Şerit kimliği → çizilecek photobooth stili.
+  final Map<String, BoothStyle> boothStyles;
 
   /// Sayfa anahtarlarının geçerli değerleri (koşullu öğeler için).
   final Map<String, bool> toggles;

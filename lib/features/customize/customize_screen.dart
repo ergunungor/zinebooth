@@ -7,6 +7,7 @@ import '../../core/design_system/foundations/context_extensions.dart';
 import '../../core/design_system/tokens/app_radius.dart';
 import '../../core/design_system/tokens/app_spacing.dart';
 import '../../l10n/app_localizations.dart';
+import 'booth_styles_screen.dart';
 import 'stamp_styles_screen.dart';
 
 /// Özelleştir sekmesi: pul ve photobooth stil şablonları (DECISIONS.md, karar 21).
@@ -56,6 +57,7 @@ class CustomizeScreen extends StatelessWidget {
               icon: AppIcons.images,
               title: l10n.customizePhotobooth,
               body: l10n.customizePhotoboothBody,
+              onPressed: () => BoothStylesScreen.open(context),
             ),
           ],
         ),

@@ -256,4 +256,58 @@ void main() {
       expect(library.byId(sheet.id)!.pages.length, 1);
     },
   );
+
+  test(
+    'Şerit tabakası: dörder dolar, artan kareler boş kalır, şerit silinir',
+    () async {
+      final library = await openTestLibrary();
+      await library.create(title: 'Lizbon', languageCode: 'tr');
+      await library.createSheet(
+        title: 'Pullar',
+        languageCode: 'tr',
+        templateId: 'sheet_small',
+        style: StampStyle.classic,
+      );
+      final sheet = await library.createBoothSheet(
+        title: 'Kabin',
+        languageCode: 'tr',
+        style: BoothStyle.film,
+      );
+      expect(library.albums.map((i) => i.title), ['Lizbon']);
+      expect(library.sheets.map((i) => i.title), ['Pullar']);
+      expect(library.boothSheets.map((i) => i.id), [sheet.id]);
+      expect(library.nextIssueNumber, 2);
+      expect(sheet.pages.first.boothStyles.values.toSet(), {'film'});
+
+      // Sayfada 4 şerit var: 18 fotoğraf 5 şerit, son şeritte 2 kare.
+      library.fillBoothSheet(sheet.id, [
+        for (var i = 0; i < 18; i++) PhotoFill(photoId: 'p$i'),
+      ]);
+      var pages = library.byId(sheet.id)!.pages;
+      expect(pages.length, 2);
+      expect(pages[0].photos.length, 16);
+      expect(pages[1].photos.keys, ['b1.1', 'b1.2']);
+      expect(pages[1].boothStyles['b1'], 'film');
+
+      // Yarım şerit doldurulmaz: yeni fotoğraflar boş şeride gider.
+      library.fillBoothSheet(sheet.id, [const PhotoFill(photoId: 'x')]);
+      pages = library.byId(sheet.id)!.pages;
+      expect(pages[1].photos['b2.1']!.photoId, 'x');
+
+      library
+        ..removeBoothStrip(sheet.id, 1, 'b1')
+        ..removeBoothStrip(sheet.id, 1, 'b2');
+      expect(library.byId(sheet.id)!.pages.length, 1);
+      library.removeBoothStrip(sheet.id, 0, 'b3');
+      expect(
+        library
+            .byId(sheet.id)!
+            .pages[0]
+            .photos
+            .keys
+            .where((k) => k.startsWith('b3.')),
+        isEmpty,
+      );
+    },
+  );
 }

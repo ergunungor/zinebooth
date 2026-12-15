@@ -277,7 +277,7 @@
   "@customizePhotobooth": {
     "description": "Özelleştir: photobooth stilleri bölümü."
   },
-  "customizePhotoboothBody": "Şerit düzeni, çerçeve, tarih",
+  "customizePhotoboothBody": "Şerit tabakaları ve stiller",
   "@customizePhotoboothBody": {
     "description": "Photobooth stillerinde neler ayarlanır."
   },
@@ -621,5 +621,101 @@
       }
     }
   },
-  "sheetCrop": "Kadraj"
+  "sheetCrop": "Kadraj",
+  "pageBoothTicket": "Kabin · 4 poz",
+  "pageBoothMasthead": "Kabin Postası",
+  "@pageBoothTicket": {
+    "description": "Baskı: bilet stili photobooth şeridinin koçan etiketi."
+  },
+  "@pageBoothMasthead": {
+    "description": "Baskı: gazete stili photobooth şeridinin manşeti."
+  },
+  "boothStylesBody": "Fotoğraflarından dört karelik photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır. Varsayılan stil, yeni tabakaların şeritlerini belirler.",
+  "boothSheetsTitle": "Şerit tabakalarım",
+  "boothSheetsEmpty": "Fotoğraflarını seç; her dördü bir photobooth şeridi olsun.",
+  "boothDefaultStyle": "Varsayılan stil",
+  "boothStyleTitle": "Şerit stili",
+  "boothStyleClassic": "Klasik",
+  "boothStyleBooth": "Kabin",
+  "boothStyleFilm": "Film",
+  "boothStyleTicket": "Bilet",
+  "boothStylePop": "Pop",
+  "boothStyleNight": "Gece",
+  "boothStyleInstant": "Anlık",
+  "boothStyleRiso": "Riso",
+  "boothStyleNewspaper": "Gazete",
+  "boothStyleAirmail": "Hava postası",
+  "boothStyleSparkle": "Parıltı",
+  "boothSheetDefaultName": "Şerit tabakası {number}",
+  "boothSheetMeta": "{count} şerit · {pages} sayfa",
+  "boothAddStrips": "Şerit ekle",
+  "boothEditHint": "Şeridi düzenlemek için üstüne dokun ya da basılı tut. Her dört fotoğraf bir şerit olur.",
+  "boothPdfFileName": "{title} - photobooth şeritleri",
+  "boothStripOne": "Şerit {number}",
+  "boothStripEdit": "Şerit {number}, düzenle",
+  "boothStripEmpty": "Boş şerit {number}, fotoğraf ekle",
+  "boothCaption": "Şerit başlığı",
+  "boothFrames": "Kareler",
+  "boothFrame": "Kare {number}, kadrajı düzenle",
+  "boothFrameEmpty": "Boş kare {number}, fotoğraf ekle",
+  "boothRemoveStrip": "Şeridi kaldır",
+  "@boothSheetDefaultName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@boothSheetMeta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "@boothStripOne": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@boothStripEdit": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@boothStripEmpty": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@boothFrame": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@boothFrameEmpty": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@boothPdfFileName": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

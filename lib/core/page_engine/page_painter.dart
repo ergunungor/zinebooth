@@ -125,7 +125,7 @@ class PagePainter extends CustomPainter {
   }
 
   void _image(Canvas canvas, ImageOp op) {
-    final image = images[op.photoId];
+    final image = images[op.imageKey];
     final clip = _rect(op.clip);
     if (image == null) {
       final paint = Paint()..color = AppPalette.line;

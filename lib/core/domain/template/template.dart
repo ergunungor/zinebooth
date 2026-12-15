@@ -139,6 +139,21 @@ enum StampStyle {
   riso,
 }
 
+/// Photobooth şeridinin görünümü (karar 34).
+enum BoothStyle {
+  classic,
+  booth,
+  film,
+  ticket,
+  pop,
+  night,
+  instant,
+  riso,
+  newspaper,
+  airmail,
+  sparkle,
+}
+
 /// Fotoğraf yuvasının biçimi; `circle` kutuya oturan elipstir (kare kutuda daire).
 enum PhotoShape { rect, circle }
 
@@ -212,6 +227,14 @@ sealed class TemplateElement {
           paper: r.optString('paper') ?? 'card',
           postmark: r.optBool('postmark', true),
           style: r.optEnum('style', StampStyle.values, StampStyle.classic),
+          cut: r.optBool('cut', false),
+        );
+      case 'booth':
+        return BoothElement(
+          id: id,
+          box: box,
+          when: when,
+          style: r.optEnum('style', BoothStyle.values, BoothStyle.classic),
           cut: r.optBool('cut', false),
         );
       case 'postmark':
@@ -295,7 +318,7 @@ sealed class TemplateElement {
       default:
         throw JsonFormatException(
           '$path.type',
-          '"$type" geçersiz; photo, text, stamp, postmark, rule, stripes, box, '
+          '"$type" geçersiz; photo, text, stamp, booth, postmark, rule, stripes, box, '
               'lines ya da contents olmalı',
         );
     }
@@ -415,6 +438,8 @@ abstract final class EngineStyles {
   static const String stampDisplay = 'stampDisplay';
   static const String stampBig = 'stampBig';
   static const String stampLabel = 'stampLabel';
+  static const String handNote = 'handNote';
+  static const String masthead = 'boothMasthead';
 }
 
 /// Pul: tırtıklı kağıt + fotoğraf + başlık + numara + isteğe bağlı posta damgası.
@@ -471,6 +496,55 @@ class StampElement extends TemplateElement {
   String get dayKey => '$id.day';
   String get monthKey => '$id.month';
   String get yearKey => '$id.year';
+}
+
+/// Photobooth şeridi (karar 34): alt alta 4 kare, altta başlık ve tarih. Kareler
+/// `id.1` … `id.4` anahtarlarıyla fotoğraf alır; tarih ve yer ilk kareden gelir.
+class BoothElement extends TemplateElement {
+  const BoothElement({
+    required super.id,
+    required super.box,
+    super.when,
+    this.style = BoothStyle.classic,
+    this.cut = false,
+  });
+
+  static const int frameCount = 4;
+
+  /// Şablondaki varsayılan stil; kullanıcı şerit şerit değiştirebilir.
+  final BoothStyle style;
+
+  /// Çevresine kesik kesim çizgisi çizilir (şerit tabakası).
+  final bool cut;
+
+  /// [i]. karenin fotoğraf anahtarı (1'den başlar).
+  String frameKey(int i) => '$id.$i';
+  List<String> get frameKeys => [
+    for (var i = 1; i <= frameCount; i++) frameKey(i),
+  ];
+
+  String get captionKey => '$id.caption';
+  String get numberKey => '$id.number';
+  String get cityKey => '$id.city';
+
+  /// Klasik yerleşimde bir karenin kenarı (mm): şerit genişliği eksi iki kenar payı.
+  /// Kadraj ekranının baskı çözünürlüğü uyarısı için.
+  double get frameSideMm => box.w * 28 / 33;
+
+  /// İlk karenin tarihinden otomatik: gün, ay numarası, ay adı, kısa ay adı, yıl.
+  String get dayKey => '$id.day';
+  String get monthNumberKey => '$id.monthNumber';
+  String get monthKey => '$id.month';
+  String get monthShortKey => '$id.monthShort';
+  String get yearKey => '$id.year';
+
+  /// Sayfadaki bütün şeritlerin ortak baskı yazıları.
+  static const String ticketLabelKey = 'booth.ticketLabel';
+  static const String mastheadKey = 'booth.masthead';
+
+  /// Çizilecek stil: sayfadaki seçim (`IssuePage.boothStyles`), yoksa şablondaki.
+  BoothStyle styleIn(Map<String, String> chosen) =>
+      BoothStyle.values.where((v) => v.name == chosen[id]).firstOrNull ?? style;
 }
 
 /// Tek başına posta damgası (ör. arka kapakta dekoratif). Şehir ve tarih derginin
@@ -713,6 +787,7 @@ class Template {
     for (final e in elements)
       ...switch (e) {
         StampElement() => [e.id, e.captionKey, e.numberKey, e.postmarkKey],
+        BoothElement() => [...e.frameKeys, e.captionKey, e.cityKey],
         _ => [e.id],
       },
   ];

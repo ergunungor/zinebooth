@@ -6,6 +6,7 @@ import 'package:pdf/pdf.dart';
 
 import '../domain/issue/issue.dart';
 import '../page_engine/draw_list.dart';
+import '../photos/photo_treatment.dart';
 
 /// Fotoğrafın kısa kenarını [shortSide] piksele indirip JPEG döndürür; EXIF yönü
 /// uygulanmış olmalı. null: küçültülemedi (orijinal gömülür).
@@ -40,7 +41,8 @@ abstract final class PdfPhotos {
       );
       final short = math.min(a.widthPx, a.heightPx);
       final need = math.min(short, (scale * short).ceil());
-      out[op.photoId] = math.max(out[op.photoId] ?? 0, need);
+      // İşlenmiş fotoğraf ayrı görsel olarak gömülür (karar 34).
+      out[op.imageKey] = math.max(out[op.imageKey] ?? 0, need);
     }
     return out;
   }
@@ -58,7 +60,8 @@ abstract final class PdfPhotos {
     JpegShrinker shrink = shrinkJpeg,
   }) async {
     final out = <String, PdfImage>{};
-    for (final MapEntry(key: id, value: side) in shortSides.entries) {
+    for (final MapEntry(key: key, value: side) in shortSides.entries) {
+      final (id, treatment) = _parse(key);
       final asset = photos[id];
       if (asset == null) continue;
       final path = pathOf(asset);
@@ -67,11 +70,39 @@ abstract final class PdfPhotos {
           (side < original ? await shrink(path, side) : null) ??
           await read(path);
       if (bytes == null) continue;
+      if (treatment != PhotoTreatment.none) {
+        final (rgba, w, h) = await PhotoTreatments.encoded(bytes, treatment);
+        // İşlenmiş görsel her zaman opak; saydamlık maskesi gömülmez, RGB gider.
+        final rgb = Uint8List(w * h * 3);
+        for (var i = 0, j = 0; j < rgb.length; i += 4, j += 3) {
+          rgb[j] = rgba[i];
+          rgb[j + 1] = rgba[i + 1];
+          rgb[j + 2] = rgba[i + 2];
+        }
+        out[key] = PdfImage(
+          document,
+          image: rgb,
+          width: w,
+          height: h,
+          alpha: false,
+        );
+        continue;
+      }
       // Orijinalde EXIF yönü pdf paketi tarafından uygulanır; küçültülmüş görselde yön
       // zaten piksellere işlenmiş ve EXIF yok.
-      out[id] = PdfImage.jpeg(document, image: bytes);
+      out[key] = PdfImage.jpeg(document, image: bytes);
     }
     return out;
+  }
+
+  /// `kimlik@işlem` anahtarını ayırır ([ImageOp.imageKey]).
+  static (String, PhotoTreatment) _parse(String key) {
+    final at = key.lastIndexOf('@');
+    if (at < 0) return (key, PhotoTreatment.none);
+    final t = PhotoTreatment.values
+        .where((v) => v.name == key.substring(at + 1))
+        .firstOrNull;
+    return t == null ? (key, PhotoTreatment.none) : (key.substring(0, at), t);
   }
 
   /// Telefonun JPEG kodlayıcısıyla küçültür. Kare sınır verilince iki platform da kısa

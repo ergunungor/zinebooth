@@ -53,7 +53,8 @@
     "year_notes.json",
     "sheet_small.json",
     "sheet_medium.json",
-    "sheet_large.json"
+    "sheet_large.json",
+    "booth_sheet.json"
   ],
   "themes": [
     "theme_airmail.json",

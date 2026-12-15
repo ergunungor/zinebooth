@@ -152,6 +152,16 @@ abstract final class TemplateValidator {
           ]) {
             if (sheet[name] == null) add('$where: "$name" stili tanımlı değil');
           }
+        case BoothElement():
+          for (final name in const [
+            EngineStyles.stampCaption,
+            EngineStyles.stampDisplay,
+            EngineStyles.stampLabel,
+            EngineStyles.handNote,
+            EngineStyles.masthead,
+          ]) {
+            if (sheet[name] == null) add('$where: "$name" stili tanımlı değil');
+          }
         case RuleElement():
           if (!AppPalette.byName.containsKey(e.color)) {
             add('$where: bilinmeyen renk "${e.color}"');

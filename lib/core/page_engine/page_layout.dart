@@ -11,6 +11,7 @@ import 'postmark_layout.dart';
 import 'stamp_geometry.dart';
 import 'text_layout.dart';
 
+part 'booth_styles.dart';
 part 'stamp_styles.dart';
 
 /// Şablon + içerik → çizim listesi. Ekranın ve PDF'in ortak çekirdeği (karar 2).
@@ -45,6 +46,7 @@ class PageLayoutEngine {
         ),
         TextFieldElement() => _textField(e, content),
         StampElement() => _stamp(e, content),
+        BoothElement() => _booth(e, content),
         PostmarkElement() => switch (content.postmarks[e.id]) {
           final pm? => _postmark(e.box.rect, pm, content.languageCode),
           null => const <DrawOp>[],

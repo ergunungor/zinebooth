@@ -389,7 +389,7 @@ abstract class AppLocalizations {
   /// Photobooth stillerinde neler ayarlanır.
   ///
   /// In tr, this message translates to:
-  /// **'Şerit düzeni, çerçeve, tarih'**
+  /// **'Şerit tabakaları ve stiller'**
   String get customizePhotoboothBody;
 
   /// Geri butonu.
@@ -961,6 +961,192 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kadraj'**
   String get sheetCrop;
+
+  /// Baskı: bilet stili photobooth şeridinin koçan etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabin · 4 poz'**
+  String get pageBoothTicket;
+
+  /// Baskı: gazete stili photobooth şeridinin manşeti.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabin Postası'**
+  String get pageBoothMasthead;
+
+  /// No description provided for @boothStylesBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarından dört karelik photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır. Varsayılan stil, yeni tabakaların şeritlerini belirler.'**
+  String get boothStylesBody;
+
+  /// No description provided for @boothSheetsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şerit tabakalarım'**
+  String get boothSheetsTitle;
+
+  /// No description provided for @boothSheetsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflarını seç; her dördü bir photobooth şeridi olsun.'**
+  String get boothSheetsEmpty;
+
+  /// No description provided for @boothDefaultStyle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan stil'**
+  String get boothDefaultStyle;
+
+  /// No description provided for @boothStyleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şerit stili'**
+  String get boothStyleTitle;
+
+  /// No description provided for @boothStyleClassic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klasik'**
+  String get boothStyleClassic;
+
+  /// No description provided for @boothStyleBooth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabin'**
+  String get boothStyleBooth;
+
+  /// No description provided for @boothStyleFilm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Film'**
+  String get boothStyleFilm;
+
+  /// No description provided for @boothStyleTicket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilet'**
+  String get boothStyleTicket;
+
+  /// No description provided for @boothStylePop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pop'**
+  String get boothStylePop;
+
+  /// No description provided for @boothStyleNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece'**
+  String get boothStyleNight;
+
+  /// No description provided for @boothStyleInstant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlık'**
+  String get boothStyleInstant;
+
+  /// No description provided for @boothStyleRiso.
+  ///
+  /// In tr, this message translates to:
+  /// **'Riso'**
+  String get boothStyleRiso;
+
+  /// No description provided for @boothStyleNewspaper.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gazete'**
+  String get boothStyleNewspaper;
+
+  /// No description provided for @boothStyleAirmail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hava postası'**
+  String get boothStyleAirmail;
+
+  /// No description provided for @boothStyleSparkle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parıltı'**
+  String get boothStyleSparkle;
+
+  /// No description provided for @boothSheetDefaultName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şerit tabakası {number}'**
+  String boothSheetDefaultName(int number);
+
+  /// No description provided for @boothSheetMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} şerit · {pages} sayfa'**
+  String boothSheetMeta(int count, int pages);
+
+  /// No description provided for @boothAddStrips.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şerit ekle'**
+  String get boothAddStrips;
+
+  /// No description provided for @boothEditHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şeridi düzenlemek için üstüne dokun ya da basılı tut. Her dört fotoğraf bir şerit olur.'**
+  String get boothEditHint;
+
+  /// No description provided for @boothPdfFileName.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title} - photobooth şeritleri'**
+  String boothPdfFileName(String title);
+
+  /// No description provided for @boothStripOne.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şerit {number}'**
+  String boothStripOne(int number);
+
+  /// No description provided for @boothStripEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şerit {number}, düzenle'**
+  String boothStripEdit(int number);
+
+  /// No description provided for @boothStripEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş şerit {number}, fotoğraf ekle'**
+  String boothStripEmpty(int number);
+
+  /// No description provided for @boothCaption.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şerit başlığı'**
+  String get boothCaption;
+
+  /// No description provided for @boothFrames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kareler'**
+  String get boothFrames;
+
+  /// No description provided for @boothFrame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kare {number}, kadrajı düzenle'**
+  String boothFrame(int number);
+
+  /// No description provided for @boothFrameEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş kare {number}, fotoğraf ekle'**
+  String boothFrameEmpty(int number);
+
+  /// No description provided for @boothRemoveStrip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şeridi kaldır'**
+  String get boothRemoveStrip;
 }
 
 class _AppLocalizationsDelegate

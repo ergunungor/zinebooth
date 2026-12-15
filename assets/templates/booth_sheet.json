@@ -1,0 +1,57 @@
+{
+  "id": "booth_sheet",
+  "name": {
+    "tr": "Photobooth şerit tabakası",
+    "en": "Photobooth strip sheet"
+  },
+  "kind": "inner",
+  "format": "a4",
+  "family": "sheet",
+  "background": "white",
+  "elements": [
+    {
+      "id": "b1",
+      "type": "booth",
+      "cut": true,
+      "box": {
+        "x": 8.0,
+        "y": 8.0,
+        "w": 44.0,
+        "h": 172.0
+      }
+    },
+    {
+      "id": "b2",
+      "type": "booth",
+      "cut": true,
+      "box": {
+        "x": 58.0,
+        "y": 8.0,
+        "w": 44.0,
+        "h": 172.0
+      }
+    },
+    {
+      "id": "b3",
+      "type": "booth",
+      "cut": true,
+      "box": {
+        "x": 108.0,
+        "y": 8.0,
+        "w": 44.0,
+        "h": 172.0
+      }
+    },
+    {
+      "id": "b4",
+      "type": "booth",
+      "cut": true,
+      "box": {
+        "x": 158.0,
+        "y": 8.0,
+        "w": 44.0,
+        "h": 172.0
+      }
+    }
+  ]
+}

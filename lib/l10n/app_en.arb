@@ -48,7 +48,7 @@
   "customizeStamps": "Stamp styles",
   "customizeStampsBody": "Stamp sheets and stamp types",
   "customizePhotobooth": "Photobooth styles",
-  "customizePhotoboothBody": "Strip layout, frame, date",
+  "customizePhotoboothBody": "Strip sheets and styles",
   "commonBack": "Back",
   "commonSave": "Save",
   "newAlbumTheme": "Theme",
@@ -204,5 +204,42 @@
       }
     }
   },
-  "sheetCrop": "Framing"
+  "sheetCrop": "Framing",
+  "pageBoothTicket": "Booth · 4 shots",
+  "pageBoothMasthead": "Booth Gazette",
+  "@pageBoothTicket": {
+    "description": "Baskı: bilet stili photobooth şeridinin koçan etiketi."
+  },
+  "@pageBoothMasthead": {
+    "description": "Baskı: gazete stili photobooth şeridinin manşeti."
+  },
+  "boothStylesBody": "Turn your photos into four-frame photobooth strips to print on sticker paper, cut and stick. The default style sets the strips in new sheets.",
+  "boothSheetsTitle": "My strip sheets",
+  "boothSheetsEmpty": "Pick your photos; every four become a photobooth strip.",
+  "boothDefaultStyle": "Default style",
+  "boothStyleTitle": "Strip style",
+  "boothStyleClassic": "Classic",
+  "boothStyleBooth": "Booth",
+  "boothStyleFilm": "Film",
+  "boothStyleTicket": "Ticket",
+  "boothStylePop": "Pop",
+  "boothStyleNight": "Night",
+  "boothStyleInstant": "Instant",
+  "boothStyleRiso": "Riso",
+  "boothStyleNewspaper": "Newspaper",
+  "boothStyleAirmail": "Airmail",
+  "boothStyleSparkle": "Sparkle",
+  "boothSheetDefaultName": "Strip sheet {number}",
+  "boothSheetMeta": "{count, plural, =1{1 strip} other{{count} strips}} · {pages, plural, =1{1 page} other{{pages} pages}}",
+  "boothAddStrips": "Add strips",
+  "boothEditHint": "Tap or press and hold a strip to edit it. Every four photos make one strip.",
+  "boothPdfFileName": "{title} - photobooth strips",
+  "boothStripOne": "Strip {number}",
+  "boothStripEdit": "Strip {number}, edit",
+  "boothStripEmpty": "Empty strip {number}, add photos",
+  "boothCaption": "Strip caption",
+  "boothFrames": "Frames",
+  "boothFrame": "Frame {number}, adjust framing",
+  "boothFrameEmpty": "Empty frame {number}, add a photo",
+  "boothRemoveStrip": "Remove strip"
 }

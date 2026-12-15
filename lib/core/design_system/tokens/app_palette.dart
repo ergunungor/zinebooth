@@ -58,6 +58,21 @@ abstract final class AppPalette {
   /// Pul tabakasının zemini: çıktıda kağıt rengi, mürekkep harcanmaz.
   static const Color white = Color(0xFFFFFFFF);
 
+  /// Photobooth şeritleri (karar 34).
+  static const Color boothBlack = Color(0xFF141414);
+  static const Color filmBase = Color(0xFF221C18);
+  static const Color filmOrange = Color(0xFFF28C28);
+  static const Color popRed = Color(0xFFE8432B);
+  static const Color risoPink = Color(0xFFFF5FA2);
+  static const Color newsprint = Color(0xFFECE8DF);
+  static const Color newsInk = Color(0xFF151515);
+  static const Color instantGray = Color(0xFFE9E4DA);
+  static const Color ticketCream = Color(0xFFF6EFE0);
+  static const Color sparkleLilac = Color(0xFFC9B6FF);
+  static const Color sparklePink = Color(0xFFFFC4E1);
+  static const Color sparkleSky = Color(0xFFB8F0FF);
+  static const Color sparkleInk = Color(0xFF5B3FD6);
+
   /// Riso pul: sarı kağıt ve mavi baskı.
   static const Color risoYellow = Color(0xFFFFD23F);
   static const Color risoBlue = Color(0xFF2D5BFF);
@@ -91,6 +106,19 @@ abstract final class AppPalette {
     'deepBlue': deepBlue,
     'mist': mist,
     'white': white,
+    'boothBlack': boothBlack,
+    'filmBase': filmBase,
+    'filmOrange': filmOrange,
+    'popRed': popRed,
+    'risoPink': risoPink,
+    'newsprint': newsprint,
+    'newsInk': newsInk,
+    'instantGray': instantGray,
+    'ticketCream': ticketCream,
+    'sparkleLilac': sparkleLilac,
+    'sparklePink': sparklePink,
+    'sparkleSky': sparkleSky,
+    'sparkleInk': sparkleInk,
     'risoYellow': risoYellow,
     'risoBlue': risoBlue,
   };

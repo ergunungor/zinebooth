@@ -6,6 +6,7 @@ import '../../app/app_scope.dart';
 import '../../core/data/issue_library.dart';
 import '../../core/domain/issue/issue.dart';
 import '../../core/page_engine/draw_list.dart';
+import '../../core/photos/photo_treatment.dart';
 import '../../core/page_engine/issue_layout.dart';
 import '../../core/page_engine/page_painter.dart';
 
@@ -72,35 +73,15 @@ class _IssuePageViewState extends State<IssuePageView> {
 
   void _loadImages(IssueLibrary library) {
     final issue = widget.issue;
-    final images = <String, ui.Image>{};
-    final missing = <PhotoAsset>[];
-    for (final op in _list!.flattened.whereType<ImageOp>()) {
-      final photo = issue.photos[op.photoId];
-      if (photo == null) continue;
-      final key = IssueLibrary.photoKey(issue.id, photo.id);
-      final image = library.photos.peek(key);
-      if (image != null) {
-        images[photo.id] = image;
-      } else {
-        missing.add(photo);
-      }
-    }
-    _images = images;
-    for (final photo in missing) {
-      library.photos
-          .load(
-            IssueLibrary.photoKey(issue.id, photo.id),
-            library.store.photoFile(issue.id, photo),
-          )
-          .then((image) {
-            if (!mounted || !identical(_builtFor, issue)) return;
-            setState(() => _images = {..._images, photo.id: image});
-          })
-          .catchError((Object e) {
-            // Dosya okunamazsa yuva düz alan olarak kalır.
-            debugPrint('Önizleme çözülemedi (${photo.id}): $e');
-          });
-    }
+    _images = loadPageImages(
+      library,
+      issue,
+      _list!.flattened.whereType<ImageOp>(),
+      (key, image) {
+        if (!mounted || !identical(_builtFor, issue)) return;
+        setState(() => _images = {..._images, key: image});
+      },
+    );
   }
 
   @override
@@ -114,4 +95,47 @@ class _IssuePageViewState extends State<IssuePageView> {
       showEditorHints: widget.showEditorHints,
     );
   }
+}
+
+/// [ops]'un görsellerini önbellekten verir; eksikleri arka planda yükler ve her biri
+/// hazır olunca [onImage]'ı çağırır. İşlenmiş fotoğraf (karar 34) orijinalden türetilir
+/// ve ayrıca saklanır. Anahtarlar [ImageOp.imageKey].
+Map<String, ui.Image> loadPageImages(
+  IssueLibrary library,
+  Issue issue,
+  Iterable<ImageOp> ops,
+  void Function(String key, ui.Image image) onImage,
+) {
+  String cacheKey(ImageOp op) => ImageOp.imageKeyFor(
+    IssueLibrary.photoKey(issue.id, op.photoId),
+    op.treatment,
+  );
+  final images = <String, ui.Image>{};
+  final missing = <String, ImageOp>{};
+  for (final op in ops) {
+    if (issue.photos[op.photoId] == null) continue;
+    final image = library.photos.peek(cacheKey(op));
+    if (image != null) {
+      images[op.imageKey] = image;
+    } else {
+      missing[op.imageKey] = op;
+    }
+  }
+  for (final op in missing.values) {
+    final photo = issue.photos[op.photoId]!;
+    final base = IssueLibrary.photoKey(issue.id, photo.id);
+    Future<ui.Image> original() =>
+        library.photos.load(base, library.store.photoFile(issue.id, photo));
+    final future = op.treatment == PhotoTreatment.none
+        ? original()
+        : library.photos.derive(
+            cacheKey(op),
+            () async => PhotoTreatments.image(await original(), op.treatment),
+          );
+    future.then((image) => onImage(op.imageKey, image)).catchError((Object e) {
+      // Dosya okunamazsa yuva düz alan olarak kalır.
+      debugPrint('Önizleme çözülemedi (${op.photoId}): $e');
+    });
+  }
+  return images;
 }

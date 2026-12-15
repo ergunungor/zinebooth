@@ -240,7 +240,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customizePhotobooth => 'Photobooth styles';
 
   @override
-  String get customizePhotoboothBody => 'Strip layout, frame, date';
+  String get customizePhotoboothBody => 'Strip sheets and styles';
 
   @override
   String get commonBack => 'Back';
@@ -601,4 +601,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sheetCrop => 'Framing';
+
+  @override
+  String get pageBoothTicket => 'Booth · 4 shots';
+
+  @override
+  String get pageBoothMasthead => 'Booth Gazette';
+
+  @override
+  String get boothStylesBody =>
+      'Turn your photos into four-frame photobooth strips to print on sticker paper, cut and stick. The default style sets the strips in new sheets.';
+
+  @override
+  String get boothSheetsTitle => 'My strip sheets';
+
+  @override
+  String get boothSheetsEmpty =>
+      'Pick your photos; every four become a photobooth strip.';
+
+  @override
+  String get boothDefaultStyle => 'Default style';
+
+  @override
+  String get boothStyleTitle => 'Strip style';
+
+  @override
+  String get boothStyleClassic => 'Classic';
+
+  @override
+  String get boothStyleBooth => 'Booth';
+
+  @override
+  String get boothStyleFilm => 'Film';
+
+  @override
+  String get boothStyleTicket => 'Ticket';
+
+  @override
+  String get boothStylePop => 'Pop';
+
+  @override
+  String get boothStyleNight => 'Night';
+
+  @override
+  String get boothStyleInstant => 'Instant';
+
+  @override
+  String get boothStyleRiso => 'Riso';
+
+  @override
+  String get boothStyleNewspaper => 'Newspaper';
+
+  @override
+  String get boothStyleAirmail => 'Airmail';
+
+  @override
+  String get boothStyleSparkle => 'Sparkle';
+
+  @override
+  String boothSheetDefaultName(int number) {
+    return 'Strip sheet $number';
+  }
+
+  @override
+  String boothSheetMeta(int count, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count strips',
+      one: '1 strip',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '1 page',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get boothAddStrips => 'Add strips';
+
+  @override
+  String get boothEditHint =>
+      'Tap or press and hold a strip to edit it. Every four photos make one strip.';
+
+  @override
+  String boothPdfFileName(String title) {
+    return '$title - photobooth strips';
+  }
+
+  @override
+  String boothStripOne(int number) {
+    return 'Strip $number';
+  }
+
+  @override
+  String boothStripEdit(int number) {
+    return 'Strip $number, edit';
+  }
+
+  @override
+  String boothStripEmpty(int number) {
+    return 'Empty strip $number, add photos';
+  }
+
+  @override
+  String get boothCaption => 'Strip caption';
+
+  @override
+  String get boothFrames => 'Frames';
+
+  @override
+  String boothFrame(int number) {
+    return 'Frame $number, adjust framing';
+  }
+
+  @override
+  String boothFrameEmpty(int number) {
+    return 'Empty frame $number, add a photo';
+  }
+
+  @override
+  String get boothRemoveStrip => 'Remove strip';
 }

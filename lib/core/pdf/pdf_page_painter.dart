@@ -147,7 +147,7 @@ class PdfPagePainter {
 
   void _image(PdfGraphics g, ImageOp op) {
     final c = op.clip;
-    final image = images[op.photoId];
+    final image = images[op.imageKey];
     void outline() => op.oval
         ? g.drawEllipse(
             (c.left + c.right) / 2,
