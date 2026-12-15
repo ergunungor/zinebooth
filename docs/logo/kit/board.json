@@ -1,0 +1,31 @@
+{
+  "brand": "ZineBooth",
+  "tagline": "Galerinden Albüme",
+  "brief": "Telefondaki fotoğraflardan, basılıp katlanabilen zine hissinde albümler yapan bir uygulama. Sıcak, el yapımı, kişisel; fotoğraf kabini ve hava postası ruhunda.",
+  "adjectives": ["sıcak", "el yapımı", "kişisel", "basılabilir"],
+  "criteria": "Ana ekranda tek bakışta tanınsın, tek renkte çalışsın, Z ve kabin şeridi birlikte okunsun.",
+  "industry": "consumer-app",
+  "mockups": ["app-icon", "sticker", "tshirt", "social", "favicon-tab", "business-card"],
+  "nav": ["Şablonlar", "Baskı", "İndir"],
+  "brand_color": "#C8102E",
+  "greyscale": false,
+  "designer": "ZineBooth",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Kabin Z",
+      "symbol": "symbol.svg",
+      "lockup": "lockup-horizontal.svg",
+      "symbol_on_tile": "app-icon-rounded.svg",
+      "tile_color": "#C8102E",
+      "idea": "Z harfinin çaprazı, içinde üç fotoğraf karesi olan bir kabin şeridi.",
+      "rationale": [
+        "Zine ve Booth tek işarette",
+        "Kırmızı zeminde krem: ana ekranda öne çıkar",
+        "Tek açı (30°), tek kalınlık; küçük boy için ayrı çizim"
+      ]
+    }
+  ],
+  "recommendation": "Kabin Z: ürünün adını ve ruhunu tek şekilde taşıyor.",
+  "next_steps": ["iOS ve Android ikonlarını uygulamaya yerleştirmek", "Marka tescil ve görsel benzerlik araması"]
+}
