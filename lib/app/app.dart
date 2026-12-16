@@ -5,6 +5,7 @@ import '../core/data/issue_store.dart';
 import '../core/design_system/foundations/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import 'app_scope.dart';
+import 'app_splash.dart';
 import 'root_shell.dart';
 
 /// Uygulamanın kökü.
@@ -58,6 +59,8 @@ class _ZineAppState extends State<ZineApp> {
           supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.light,
           debugShowCheckedModeBanner: false,
+          builder: (context, child) =>
+              AppSplash(library: _library, child: child!),
           home: const RootShell(),
         ),
       ),

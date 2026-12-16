@@ -58,6 +58,13 @@ abstract final class AppPalette {
   /// Pul tabakasının zemini: çıktıda kağıt rengi, mürekkep harcanmaz.
   static const Color white = Color(0xFFFFFFFF);
 
+  /// Logo kremi (docs/logo/kit/GUIDE.md); kırmızı zeminde sembol ve yazı. Logo kırmızısı
+  /// [ember] ile aynıdır.
+  static const Color brandCream = Color(0xFFF4EEE3);
+
+  /// Açılış ekranında suyun arka dalgası: logo kırmızısının koyusu.
+  static const Color brandRedDeep = Color(0xFF9E0C24);
+
   /// Photobooth şeritleri (karar 34).
   static const Color boothBlack = Color(0xFF141414);
   static const Color filmBase = Color(0xFF221C18);

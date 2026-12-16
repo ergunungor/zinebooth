@@ -731,5 +731,31 @@
   },
   "@settingsLanguageEnglish": {
     "description": "Dil adı her dilde kendi yazımıyla gösterilir."
-  }
+  },
+  "stickerAdd": "Pul ya da şerit ekle",
+  "stickerAddTitle": "Sayfaya ekle",
+  "stickerStamp": "Pul",
+  "stickerBooth": "Photobooth şeridi",
+  "stickerEdit": "Düzenle",
+  "stickerDone": "Bitti",
+  "stickerRemove": "Kaldır",
+  "stickerSize": "Boyut",
+  "stickerSizeSmall": "Küçük",
+  "stickerSizeMedium": "Orta",
+  "stickerSizeLarge": "Büyük",
+  "stickerDragHint": "Sürükle, iki parmakla döndür",
+  "stickerSelect": "Eklenen öğe, seçmek için dokun",
+  "stickerSelected": "Seçili öğe, taşımak için sürükle",
+  "stickerFrame": "Kare {number}",
+  "@stickerFrame": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "stickerStraighten": "Düzelt",
+  "stickerRemoved": "Öğe silindi",
+  "stickerUndo": "Geri al",
+  "stickerTrash": "Silmek için buraya bırak"
 }

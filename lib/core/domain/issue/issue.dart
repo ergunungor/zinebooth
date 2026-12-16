@@ -102,6 +102,7 @@ class IssuePage {
     this.textColors = const {},
     this.stampStyles = const {},
     this.boothStyles = const {},
+    this.stickers = const [],
   });
 
   factory IssuePage.fromJson(Object? json, String path) {
@@ -130,6 +131,10 @@ class IssuePage {
         if (v is String) return v;
         throw JsonFormatException(p, 'photobooth stili adı bekleniyordu');
       }),
+      // Eski albümlerde alan yok (karar 38).
+      stickers: r.has('stickers')
+          ? r.list('stickers', PageSticker.fromJson)
+          : const [],
     );
   }
 
@@ -156,6 +161,12 @@ class IssuePage {
   /// Şerit kimliği → kullanıcının seçtiği photobooth stili (karar 34).
   final Map<String, String> boothStyles;
 
+  /// Kullanıcının sayfaya serbestçe eklediği pul ve şeritler (karar 38). Şablonun
+  /// üstüne, eklenme sırasıyla çizilir. Fotoğrafları, başlıkları ve stilleri şablon
+  /// öğeleriyle aynı yerde ([photos], [texts], [stampStyles], [boothStyles]) öğe
+  /// kimliğiyle saklanır.
+  final List<PageSticker> stickers;
+
   IssuePage copyWith({
     String? templateId,
     Map<String, PhotoFill>? photos,
@@ -164,6 +175,7 @@ class IssuePage {
     Map<String, String>? textColors,
     Map<String, String>? stampStyles,
     Map<String, String>? boothStyles,
+    List<PageSticker>? stickers,
   }) {
     return IssuePage(
       id: id,
@@ -174,6 +186,7 @@ class IssuePage {
       textColors: textColors ?? this.textColors,
       stampStyles: stampStyles ?? this.stampStyles,
       boothStyles: boothStyles ?? this.boothStyles,
+      stickers: stickers ?? this.stickers,
     );
   }
 
@@ -187,6 +200,7 @@ class IssuePage {
     if (textColors.isNotEmpty) 'colors': textColors,
     if (stampStyles.isNotEmpty) 'stampStyles': stampStyles,
     if (boothStyles.isNotEmpty) 'boothStyles': boothStyles,
+    if (stickers.isNotEmpty) 'stickers': [for (final s in stickers) s.toJson()],
   };
 
   @override
@@ -199,10 +213,102 @@ class IssuePage {
       mapEquals(other.toggles, toggles) &&
       mapEquals(other.textColors, textColors) &&
       mapEquals(other.stampStyles, stampStyles) &&
-      mapEquals(other.boothStyles, boothStyles);
+      mapEquals(other.boothStyles, boothStyles) &&
+      listEquals(other.stickers, stickers);
 
   @override
   int get hashCode => Object.hash(id, templateId, photos.length, texts.length);
+}
+
+/// Sayfaya eklenen öğenin türü (karar 38).
+enum StickerKind { stamp, booth }
+
+/// Eklenen öğenin hazır boyutu; ölçüler motordadır (`StickerGeometry`).
+enum StickerSize { small, medium, large }
+
+/// Sayfaya serbestçe eklenen bir pul ya da photobooth şeridi (karar 38). Konum,
+/// öğenin merkezidir (mm, sayfanın sol üstünden); motor sayfanın içine sıkıştırır.
+@immutable
+class PageSticker {
+  const PageSticker({
+    required this.id,
+    required this.kind,
+    required this.x,
+    required this.y,
+    this.size = StickerSize.medium,
+    this.rotation = 0,
+  });
+
+  /// İlk sürümün hazır eğimleri (sola/düz/sağa), derece olarak.
+  static const Map<String, double> _legacyTilt = {'left': -3, 'right': 3};
+
+  factory PageSticker.fromJson(Object? json, String path) {
+    final r = JsonReader(json, path);
+    T pick<T extends Enum>(List<T> values, String key, T fallback) {
+      final name = r.optString(key);
+      return values.where((v) => v.name == name).firstOrNull ?? fallback;
+    }
+
+    return PageSticker(
+      id: r.string('id'),
+      kind: pick(StickerKind.values, 'kind', StickerKind.stamp),
+      x: r.number('x'),
+      y: r.number('y'),
+      size: pick(StickerSize.values, 'size', StickerSize.medium),
+      rotation: r.has('rotation')
+          ? r.number('rotation')
+          : _legacyTilt[r.optString('tilt')] ?? 0,
+    );
+  }
+
+  /// Sayfa içinde benzersiz; şablon öğe kimlikleriyle çakışmaz (`st` öneki).
+  final String id;
+  final StickerKind kind;
+  final double x;
+  final double y;
+  final StickerSize size;
+
+  /// Saat yönünde derece; kullanıcı iki parmakla serbestçe döndürür.
+  final double rotation;
+
+  /// Yeni öğe kimliklerinin öneki.
+  static const String idPrefix = 'st';
+
+  PageSticker copyWith({
+    double? x,
+    double? y,
+    StickerSize? size,
+    double? rotation,
+  }) => PageSticker(
+    id: id,
+    kind: kind,
+    x: x ?? this.x,
+    y: y ?? this.y,
+    size: size ?? this.size,
+    rotation: rotation ?? this.rotation,
+  );
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'kind': kind.name,
+    'x': x,
+    'y': y,
+    'size': size.name,
+    'rotation': rotation,
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is PageSticker &&
+      other.id == id &&
+      other.kind == kind &&
+      other.x == x &&
+      other.y == y &&
+      other.size == size &&
+      other.rotation == rotation;
+
+  @override
+  int get hashCode => Object.hash(id, kind, x, y, size, rotation);
 }
 
 /// Dergiye kopyalanmış bir fotoğraf (karar 4). Dosyalar derginin `photos/` klasöründe.

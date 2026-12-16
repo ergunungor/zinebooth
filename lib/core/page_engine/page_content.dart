@@ -590,6 +590,8 @@ int firstStampNumber(
   for (final page in issue.pages.take(pageIndex)) {
     final t = templateOf(page.templateId);
     if (t != null) count += t.elements.whereType<StampElement>().length;
+    // Sayfaya eklenen pullar şablondakilerin ardından numaralanır (karar 38).
+    count += page.stickers.where((s) => s.kind == StickerKind.stamp).length;
   }
   return count + 1;
 }

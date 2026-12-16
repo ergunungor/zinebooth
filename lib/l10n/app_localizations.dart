@@ -1195,6 +1195,120 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'English'**
   String get settingsLanguageEnglish;
+
+  /// No description provided for @stickerAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul ya da şerit ekle'**
+  String get stickerAdd;
+
+  /// No description provided for @stickerAddTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfaya ekle'**
+  String get stickerAddTitle;
+
+  /// No description provided for @stickerStamp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pul'**
+  String get stickerStamp;
+
+  /// No description provided for @stickerBooth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Photobooth şeridi'**
+  String get stickerBooth;
+
+  /// No description provided for @stickerEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get stickerEdit;
+
+  /// No description provided for @stickerDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get stickerDone;
+
+  /// No description provided for @stickerRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get stickerRemove;
+
+  /// No description provided for @stickerSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boyut'**
+  String get stickerSize;
+
+  /// No description provided for @stickerSizeSmall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük'**
+  String get stickerSizeSmall;
+
+  /// No description provided for @stickerSizeMedium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get stickerSizeMedium;
+
+  /// No description provided for @stickerSizeLarge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Büyük'**
+  String get stickerSizeLarge;
+
+  /// No description provided for @stickerDragHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürükle, iki parmakla döndür'**
+  String get stickerDragHint;
+
+  /// No description provided for @stickerSelect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eklenen öğe, seçmek için dokun'**
+  String get stickerSelect;
+
+  /// No description provided for @stickerSelected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçili öğe, taşımak için sürükle'**
+  String get stickerSelected;
+
+  /// No description provided for @stickerFrame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kare {number}'**
+  String stickerFrame(int number);
+
+  /// No description provided for @stickerStraighten.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzelt'**
+  String get stickerStraighten;
+
+  /// No description provided for @stickerRemoved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğe silindi'**
+  String get stickerRemoved;
+
+  /// No description provided for @stickerUndo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get stickerUndo;
+
+  /// No description provided for @stickerTrash.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silmek için buraya bırak'**
+  String get stickerTrash;
 }
 
 class _AppLocalizationsDelegate

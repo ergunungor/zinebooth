@@ -751,4 +751,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get stickerAdd => 'Add stamp or strip';
+
+  @override
+  String get stickerAddTitle => 'Add to page';
+
+  @override
+  String get stickerStamp => 'Stamp';
+
+  @override
+  String get stickerBooth => 'Photobooth strip';
+
+  @override
+  String get stickerEdit => 'Edit';
+
+  @override
+  String get stickerDone => 'Done';
+
+  @override
+  String get stickerRemove => 'Remove';
+
+  @override
+  String get stickerSize => 'Size';
+
+  @override
+  String get stickerSizeSmall => 'Small';
+
+  @override
+  String get stickerSizeMedium => 'Medium';
+
+  @override
+  String get stickerSizeLarge => 'Large';
+
+  @override
+  String get stickerDragHint => 'Drag, twist with two fingers';
+
+  @override
+  String get stickerSelect => 'Added item, tap to select';
+
+  @override
+  String get stickerSelected => 'Selected item, drag to move';
+
+  @override
+  String stickerFrame(int number) {
+    return 'Frame $number';
+  }
+
+  @override
+  String get stickerStraighten => 'Straighten';
+
+  @override
+  String get stickerRemoved => 'Item removed';
+
+  @override
+  String get stickerUndo => 'Undo';
+
+  @override
+  String get stickerTrash => 'Drop here to delete';
 }

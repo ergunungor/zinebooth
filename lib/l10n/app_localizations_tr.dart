@@ -669,4 +669,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get stickerAdd => 'Pul ya da şerit ekle';
+
+  @override
+  String get stickerAddTitle => 'Sayfaya ekle';
+
+  @override
+  String get stickerStamp => 'Pul';
+
+  @override
+  String get stickerBooth => 'Photobooth şeridi';
+
+  @override
+  String get stickerEdit => 'Düzenle';
+
+  @override
+  String get stickerDone => 'Bitti';
+
+  @override
+  String get stickerRemove => 'Kaldır';
+
+  @override
+  String get stickerSize => 'Boyut';
+
+  @override
+  String get stickerSizeSmall => 'Küçük';
+
+  @override
+  String get stickerSizeMedium => 'Orta';
+
+  @override
+  String get stickerSizeLarge => 'Büyük';
+
+  @override
+  String get stickerDragHint => 'Sürükle, iki parmakla döndür';
+
+  @override
+  String get stickerSelect => 'Eklenen öğe, seçmek için dokun';
+
+  @override
+  String get stickerSelected => 'Seçili öğe, taşımak için sürükle';
+
+  @override
+  String stickerFrame(int number) {
+    return 'Kare $number';
+  }
+
+  @override
+  String get stickerStraighten => 'Düzelt';
+
+  @override
+  String get stickerRemoved => 'Öğe silindi';
+
+  @override
+  String get stickerUndo => 'Geri al';
+
+  @override
+  String get stickerTrash => 'Silmek için buraya bırak';
 }
