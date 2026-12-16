@@ -757,5 +757,78 @@
   "stickerStraighten": "Düzelt",
   "stickerRemoved": "Öğe silindi",
   "stickerUndo": "Geri al",
-  "stickerTrash": "Silmek için buraya bırak"
+  "stickerTrash": "Silmek için buraya bırak",
+  "albumAddPage": "Sayfa ekle",
+  "@albumAddPage": {
+    "description": "Albümde arka kapaktan önceki boş kutu ve şablon seçicinin başlığı."
+  },
+  "albumAddPageHint": "Yeni sayfa boş eklenir",
+  "@albumAddPageHint": {
+    "description": "Şablon seçicide başlığın altındaki açıklama."
+  },
+  "albumPageDuplicate": "Kopyala",
+  "@albumPageDuplicate": {
+    "description": "Sayfa menüsü: sayfayı içeriğiyle kopyalar."
+  },
+  "albumPageDelete": "Sil",
+  "@albumPageDelete": {
+    "description": "Sayfa menüsü: sayfayı siler."
+  },
+  "albumPageDeleted": "Sayfa silindi",
+  "@albumPageDeleted": {
+    "description": "Sayfa silinince çıkan bildirim."
+  },
+  "albumUndo": "Geri al",
+  "@albumUndo": {
+    "description": "Silinen sayfayı geri getiren düğme."
+  },
+  "albumMoveEarlier": "Öne taşı",
+  "@albumMoveEarlier": {
+    "description": "Ekran okuyucu eylemi: sayfayı bir öne taşır."
+  },
+  "albumMoveLater": "Arkaya taşı",
+  "@albumMoveLater": {
+    "description": "Ekran okuyucu eylemi: sayfayı bir arkaya taşır."
+  },
+  "albumPageHint": "Taşımak için basılı tutup sürükle",
+  "@albumPageHint": {
+    "description": "Taşınabilir sayfanın ekran okuyucu ipucu."
+  },
+  "albumBackup": "Yedekle",
+  "@albumBackup": {
+    "description": "Albümü .zinebooth dosyası olarak yedekler."
+  },
+  "albumBackupHint": "Fotoğraflar ve sayfalar tek dosyada. Dosyalar'a ya da iCloud Drive'a kaydet.",
+  "@albumBackupHint": {
+    "description": "Yedekle seçeneğinin açıklaması."
+  },
+  "albumBackupPreparing": "Yedek hazırlanıyor…",
+  "@albumBackupPreparing": {
+    "description": "Yedek dosyası hazırlanırken çıkan bildirim."
+  },
+  "albumBackupFailed": "Yedek hazırlanamadı. Tekrar dene.",
+  "@albumBackupFailed": {
+    "description": "Yedek dosyası yazılamadı."
+  },
+  "albumRestore": "Yedekten aç",
+  "@albumRestore": {
+    "description": "Bir .zinebooth dosyasından albüm geri yükler."
+  },
+  "albumRestoring": "Yedek açılıyor…",
+  "@albumRestoring": {
+    "description": "Yedek açılırken çıkan bildirim."
+  },
+  "albumRestored": "{title} yedekten açıldı",
+  "@albumRestored": {
+    "description": "Geri yükleme tamamlandı.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "albumRestoreFailed": "Bu dosya açılamadı. ZineBooth yedeği olduğundan emin ol.",
+  "@albumRestoreFailed": {
+    "description": "Yedek dosyası okunamadı."
+  }
 }

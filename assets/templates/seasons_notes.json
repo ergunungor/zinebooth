@@ -18,6 +18,10 @@
         "tr": "Notlar",
         "en": "Notes"
       },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
       "box": {
         "x": 14,
         "y": 18,

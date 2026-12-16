@@ -98,6 +98,10 @@
         "tr": "Ay ay",
         "en": "Month by month"
       },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
       "box": {
         "x": 12,
         "y": 24,

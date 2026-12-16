@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../domain/issue/issue.dart';
 import '../domain/template/album_theme.dart';
 import '../domain/template/template.dart';
+import '../backup/album_backup.dart';
 import 'issue_store.dart';
 import 'photo_image_cache.dart';
 import 'template_catalog.dart';
@@ -421,6 +423,83 @@ class IssueLibrary extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Kapak ve arka kapak sabittir: taşınmaz, kopyalanmaz, silinmez (karar 39).
+  bool isFixedPage(Issue issue, int index) {
+    final kind = _catalog[issue.pages[index].templateId]?.kind;
+    return kind == TemplateKind.cover || kind == TemplateKind.back;
+  }
+
+  /// Sayfaların taşınabildiği aralık (dahil); taşınabilir sayfa yoksa null.
+  (int, int)? movableRange(Issue issue) {
+    int? first;
+    int? last;
+    for (var i = 0; i < issue.pages.length; i++) {
+      if (isFixedPage(issue, i)) continue;
+      first ??= i;
+      last = i;
+    }
+    return first == null ? null : (first, last!);
+  }
+
+  /// Yeni sayfanın yeri: arka kapaktan hemen önce (arka kapak yoksa en sonda).
+  int insertIndex(Issue issue) {
+    final back = issue.pages.lastIndexWhere(
+      (p) => _catalog[p.templateId]?.kind == TemplateKind.back,
+    );
+    return back < 0 ? issue.pages.length : back;
+  }
+
+  /// Albüme boş bir sayfa ekler (arka kapaktan önce); eklenen sayfanın sırasını döndürür.
+  int addPage(String issueId, String templateId) {
+    final issue = byId(issueId)!;
+    final index = insertIndex(issue);
+    final page = IssuePage(
+      id: LocalId.next(),
+      templateId: templateId,
+      stampStyles: _stampStyles(_catalog[templateId], _defaultStampStyle),
+    );
+    update(issue.copyWith(pages: [...issue.pages]..insert(index, page)));
+    return index;
+  }
+
+  /// Sayfayı içeriğiyle hemen arkasına kopyalar (fotoğraf dosyaları paylaşılır).
+  void duplicatePage(String issueId, int index) {
+    final issue = byId(issueId)!;
+    if (isFixedPage(issue, index)) return;
+    final copy = issue.pages[index].copyWith(id: LocalId.next());
+    update(issue.copyWith(pages: [...issue.pages]..insert(index + 1, copy)));
+  }
+
+  /// Sayfayı siler ve geri almak için döndürür. Fotoğraf dosyaları hemen silinmez:
+  /// kullanılmayanları [IssueStore.removeUnusedPhotos] sonra temizler.
+  IssuePage? removePage(String issueId, int index) {
+    final issue = byId(issueId)!;
+    if (isFixedPage(issue, index)) return null;
+    final page = issue.pages[index];
+    update(issue.copyWith(pages: [...issue.pages]..removeAt(index)));
+    return page;
+  }
+
+  /// Silinen sayfayı eski yerine geri koyar.
+  void restorePage(String issueId, int index, IssuePage page) {
+    final issue = byId(issueId);
+    if (issue == null) return;
+    final at = index.clamp(0, issue.pages.length);
+    update(issue.copyWith(pages: [...issue.pages]..insert(at, page)));
+  }
+
+  /// Sayfayı [to] sırasına taşır; hedef taşınabilir aralığa sıkıştırılır.
+  void movePage(String issueId, int from, int to) {
+    final issue = byId(issueId)!;
+    final range = movableRange(issue);
+    if (range == null || isFixedPage(issue, from)) return;
+    final target = to.clamp(range.$1, range.$2);
+    if (target == from) return;
+    final pages = [...issue.pages];
+    pages.insert(target, pages.removeAt(from));
+    update(issue.copyWith(pages: pages));
+  }
+
   /// Bekleyen bütün kayıtları hemen yapar.
   Future<void> flush() async {
     final ids = _timers.keys.toList();
@@ -468,6 +547,26 @@ class IssueLibrary extends ChangeNotifier {
     return next.whenComplete(() {
       if (identical(_writes[id], next)) _writes.remove(id);
     });
+  }
+
+  /// Albümü [target] dosyasına yedekler (karar 40). Bekleyen kayıt önce yazılır.
+  Future<File> exportBackup(String issueId, File target) async {
+    await flush();
+    return AlbumBackup.export(
+      store: _store,
+      issue: byId(issueId)!,
+      target: target,
+    );
+  }
+
+  /// Yedeği yeni bir albüm olarak ekler ve döndürür (her zaman kopya, karar 40).
+  /// Okunamazsa [BackupFormatException]; listede değişiklik olmaz.
+  Future<Issue> importBackup(File source) async {
+    final issue = await AlbumBackup.import(store: _store, source: source);
+    _issues = [issue, ..._issues]
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    notifyListeners();
+    return issue;
   }
 
   /// Dergiyi ve fotoğraflarını siler (onayı arayüz alır).

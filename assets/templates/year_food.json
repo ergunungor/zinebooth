@@ -105,6 +105,10 @@
         "tr": "yılın en güzel sofraları",
         "en": "the best tables of the year"
       },
+      "placeholder": {
+        "tr": "Alt başlık",
+        "en": "Subtitle"
+      },
       "box": {
         "x": 12,
         "y": 35,

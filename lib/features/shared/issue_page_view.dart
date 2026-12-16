@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../app/app_scope.dart';
 import '../../core/data/issue_library.dart';
+import '../../core/design_system/foundations/context_extensions.dart';
 import '../../core/design_system/tokens/app_motion.dart';
 import '../../core/domain/issue/issue.dart';
 import '../../core/page_engine/draw_list.dart';
@@ -23,12 +24,18 @@ class IssuePageView extends StatefulWidget {
     required this.pageIndex,
     required this.semanticLabel,
     this.showEditorHints = false,
+    this.deferUntilSettled = false,
   });
 
   final Issue issue;
   final int pageIndex;
   final String semanticLabel;
   final bool showEditorHints;
+
+  /// Sayfa, içinde bulunduğu sheet ya da ekran açılışını bitirince çizilir; o zamana kadar
+  /// yerinde boş bir kâğıt durur. Açılış animasyonunun ilk karesi ağır çizimle takılmasın
+  /// diye sheet önizlemelerinde kullanılır.
+  final bool deferUntilSettled;
 
   @override
   State<IssuePageView> createState() => _IssuePageViewState();
@@ -65,7 +72,29 @@ class _IssuePageViewState extends State<IssuePageView>
     }
   }
 
+  /// Açılış bitene kadar beklenen rota animasyonu.
+  Animation<double>? _waitingFor;
+
+  bool _routeSettling() {
+    if (!widget.deferUntilSettled) return false;
+    final animation = ModalRoute.of(context)?.animation;
+    if (animation == null || animation.isCompleted) return false;
+    if (!identical(_waitingFor, animation)) {
+      _waitingFor?.removeStatusListener(_onRouteStatus);
+      _waitingFor = animation..addStatusListener(_onRouteStatus);
+    }
+    return true;
+  }
+
+  void _onRouteStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed || !mounted) return;
+    _waitingFor?.removeStatusListener(_onRouteStatus);
+    _waitingFor = null;
+    setState(_rebuild);
+  }
+
   void _rebuild() {
+    if (_routeSettling()) return;
     final issue = widget.issue;
     if (identical(_builtFor, issue) && _builtIndex == widget.pageIndex) return;
     final library = AppScope.read(context);
@@ -119,6 +148,7 @@ class _IssuePageViewState extends State<IssuePageView>
 
   @override
   void dispose() {
+    _waitingFor?.removeStatusListener(_onRouteStatus);
     _ticker.dispose();
     _opacity.dispose();
     super.dispose();
@@ -127,7 +157,18 @@ class _IssuePageViewState extends State<IssuePageView>
   @override
   Widget build(BuildContext context) {
     final list = _list;
-    if (list == null) return const SizedBox.shrink();
+    if (list == null) {
+      if (_waitingFor == null) return const SizedBox.shrink();
+      // Açılış bitene kadar sayfanın yerinde boş kâğıt.
+      final format = AppScope.read(context)
+          .catalog[widget.issue.pages[widget.pageIndex].templateId]
+          ?.format;
+      if (format == null) return const SizedBox.shrink();
+      return AspectRatio(
+        aspectRatio: format.width / format.height,
+        child: ColoredBox(color: context.colors.surfaceMuted),
+      );
+    }
     return PageCanvas(
       drawList: list,
       images: _images,

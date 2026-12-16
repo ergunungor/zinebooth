@@ -7,6 +7,7 @@ import 'package:zine/app/app.dart';
 import 'package:zine/core/data/issue_library.dart';
 import 'package:zine/core/data/issue_store.dart';
 import 'package:zine/core/design_system/foundations/app_icons.dart';
+import 'package:zine/features/shared/issue_page_view.dart';
 
 import 'helpers/test_library.dart';
 
@@ -175,6 +176,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(AppIcons.more));
     await tester.pumpAndSettle();
+    // Seçenekler: yedekle ya da sil; silme ayrıca onay ister.
+    expect(find.text('Yedekle'), findsOneWidget);
+    await tester.tap(find.text('Albümü sil'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Bu işlem geri alınamaz'), findsOneWidget);
 
     await tester.tap(find.text('Albümü sil').last);
@@ -287,4 +292,59 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('3 / 8'), findsOneWidget);
   });
+
+  testWidgets(
+    'Albüme sayfa eklenir; basılı tutup bırakınca silinir, geri alınır',
+    (tester) async {
+      final library = await pumpApp(tester, 'tr');
+      await tester.runAsync(
+        () => library.create(
+          title: 'Lizbon',
+          languageCode: 'tr',
+          themeId: 'airmail',
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('DEVAM ET'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sayı 01 · 8 sayfa'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.bySemanticsLabel('Sayfa ekle'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.bySemanticsLabel('Sayfa ekle'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yeni sayfa boş eklenir'), findsOneWidget);
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(BottomSheet),
+              matching: find.byType(IssuePageView),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      expect(library.issues.first.pages.length, 9);
+
+      final page2 = library.issues.first.pages[1].id;
+      await tester.fling(
+        find.byType(Scrollable).first,
+        const Offset(0, 2000),
+        3000,
+      );
+      await tester.pumpAndSettle();
+      await tester.longPress(find.text('Sayfa 2'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sil'));
+      await tester.pumpAndSettle();
+      expect(library.issues.first.pages.length, 8);
+      expect(library.issues.first.pages.any((p) => p.id == page2), isFalse);
+
+      await tester.tap(find.text('Geri al'));
+      await tester.pumpAndSettle();
+      expect(library.issues.first.pages[1].id, page2);
+    },
+  );
 }

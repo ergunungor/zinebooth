@@ -6,6 +6,7 @@ import 'package:liquid_glass_renderer/liquid_glass_renderer.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/backup/backup_files.dart';
 import '../core/data/issue_library.dart';
 import '../core/design_system/components/buttons/app_button.dart';
 import '../core/design_system/components/feedback/app_banner.dart';
@@ -16,6 +17,7 @@ import '../core/design_system/foundations/app_pressable.dart';
 import '../core/design_system/foundations/clamped_text_scale.dart';
 import '../core/design_system/foundations/context_extensions.dart';
 import '../core/design_system/tokens/app_spacing.dart';
+import '../features/albums/album_backup_actions.dart';
 import '../features/album/album_screen.dart';
 import '../features/albums/albums_screen.dart';
 import '../features/albums/new_album_sheet.dart';
@@ -65,12 +67,53 @@ class _RootShellState extends State<RootShell> {
 
   bool _creating = false;
 
+  /// "Bununla aç" ile gelen yedek dosyaları (karar 40); kütüphane hazır olunca açılır.
+  final List<String> _incoming = [];
+  StreamSubscription<String>? _opened;
+  bool _restoring = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _opened = BackupFiles.opened.listen((path) {
+      _incoming.add(path);
+      _restoreIncoming();
+    });
+    unawaited(BackupFiles.listen());
+  }
+
   @override
   void dispose() {
+    _opened?.cancel();
     for (final h in _heroes.values) {
       h.dispose();
     }
     super.dispose();
+  }
+
+  /// Gelen yedekleri sırayla yeni albüm olarak açar ve Albümler sekmesinde gösterir.
+  Future<void> _restoreIncoming() async {
+    if (_restoring || !mounted) return;
+    if (AppScope.read(context).status != LibraryStatus.ready) return;
+    _restoring = true;
+    try {
+      while (_incoming.isNotEmpty && mounted) {
+        final issue = await restoreBackup(context, _incoming.removeAt(0));
+        if (issue == null || !mounted) continue;
+        setState(() => _tab = AppTab.albums);
+        final navigator = _navigators[AppTab.albums]!.currentState;
+        navigator?.popUntil((r) => r.isFirst);
+        unawaited(
+          navigator?.push(
+            MaterialPageRoute<void>(
+              builder: (_) => AlbumScreen(issueId: issue.id),
+            ),
+          ),
+        );
+      }
+    } finally {
+      _restoring = false;
+    }
   }
 
   void _select(int index) {
@@ -121,6 +164,10 @@ class _RootShellState extends State<RootShell> {
   @override
   Widget build(BuildContext context) {
     final library = AppScope.of(context);
+    // Kütüphane yüklenmeden gelen yedek, hazır olunca açılır.
+    if (_incoming.isNotEmpty && library.status == LibraryStatus.ready) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _restoreIncoming());
+    }
     final c = context.colors;
     return Scaffold(
       backgroundColor: c.canvas,

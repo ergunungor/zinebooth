@@ -110,6 +110,34 @@ class AppMotion {
   /// Ekranda yer değiştiren şeyler.
   static const Cubic move = Cubic(0.65, 0, 0.35, 1);
 
+  /// Alt sheet'in açılış ve kapanış eğrisi (iOS sheet'ine yakın): hızlı başlar, yumuşak
+  /// durur; kapanışta da yavaş başlamadığı için ağır görünmez.
+  static const Cubic sheet = Cubic(0.32, 0.72, 0, 1);
+
+  /// Sheet açılışı: hareketi süreye yayar (ease-out quad). [enter] gibi ilk anda
+  /// bitip fırlıyor gibi görünmez.
+  static const Cubic sheetIn = Cubic(0.25, 0.46, 0.45, 0.94);
+
+  static const Duration _sheetEnter = Duration(milliseconds: 360);
+  static const Duration _sheetExit = Duration(milliseconds: 380);
+
+  /// Sheet içeriğinin sheet'ten sonra belirmesi: gecikme ve süre.
+  static const Duration _sheetContentDelay = Duration.zero;
+  static const Duration _sheetContent = Duration(milliseconds: 300);
+
+  /// İçerik belirmesinin gecikmesi; Reduce Motion'da 0.
+  Duration get sheetContentDelay =>
+      reduceMotion ? Duration.zero : _sheetContentDelay;
+
+  /// İçerik belirmesinin süresi; Reduce Motion'da 0.
+  Duration get sheetContent => reduceMotion ? Duration.zero : _sheetContent;
+
+  /// Sheet açılışı; Reduce Motion'da 0.
+  Duration get sheetEnter => reduceMotion ? Duration.zero : _sheetEnter;
+
+  /// Sheet kapanışı; Reduce Motion'da 0.
+  Duration get sheetExit => reduceMotion ? Duration.zero : _sheetExit;
+
   static SpringDescription _spring({
     required double stiffness,
     required double ratio,

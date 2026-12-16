@@ -90,6 +90,10 @@
         "tr": "Yılın kareleri",
         "en": "Shots of the year"
       },
+      "placeholder": {
+        "tr": "Alt başlık",
+        "en": "Subtitle"
+      },
       "box": {
         "x": 36,
         "y": 96.5,

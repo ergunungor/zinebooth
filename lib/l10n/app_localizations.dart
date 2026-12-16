@@ -1309,6 +1309,108 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Silmek için buraya bırak'**
   String get stickerTrash;
+
+  /// Albümde arka kapaktan önceki boş kutu ve şablon seçicinin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa ekle'**
+  String get albumAddPage;
+
+  /// Şablon seçicide başlığın altındaki açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sayfa boş eklenir'**
+  String get albumAddPageHint;
+
+  /// Sayfa menüsü: sayfayı içeriğiyle kopyalar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get albumPageDuplicate;
+
+  /// Sayfa menüsü: sayfayı siler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get albumPageDelete;
+
+  /// Sayfa silinince çıkan bildirim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa silindi'**
+  String get albumPageDeleted;
+
+  /// Silinen sayfayı geri getiren düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get albumUndo;
+
+  /// Ekran okuyucu eylemi: sayfayı bir öne taşır.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öne taşı'**
+  String get albumMoveEarlier;
+
+  /// Ekran okuyucu eylemi: sayfayı bir arkaya taşır.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkaya taşı'**
+  String get albumMoveLater;
+
+  /// Taşınabilir sayfanın ekran okuyucu ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taşımak için basılı tutup sürükle'**
+  String get albumPageHint;
+
+  /// Albümü .zinebooth dosyası olarak yedekler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedekle'**
+  String get albumBackup;
+
+  /// Yedekle seçeneğinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar ve sayfalar tek dosyada. Dosyalar\'a ya da iCloud Drive\'a kaydet.'**
+  String get albumBackupHint;
+
+  /// Yedek dosyası hazırlanırken çıkan bildirim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedek hazırlanıyor…'**
+  String get albumBackupPreparing;
+
+  /// Yedek dosyası yazılamadı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedek hazırlanamadı. Tekrar dene.'**
+  String get albumBackupFailed;
+
+  /// Bir .zinebooth dosyasından albüm geri yükler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedekten aç'**
+  String get albumRestore;
+
+  /// Yedek açılırken çıkan bildirim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yedek açılıyor…'**
+  String get albumRestoring;
+
+  /// Geri yükleme tamamlandı.
+  ///
+  /// In tr, this message translates to:
+  /// **'{title} yedekten açıldı'**
+  String albumRestored(String title);
+
+  /// Yedek dosyası okunamadı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dosya açılamadı. ZineBooth yedeği olduğundan emin ol.'**
+  String get albumRestoreFailed;
 }
 
 class _AppLocalizationsDelegate

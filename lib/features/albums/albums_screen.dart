@@ -17,6 +17,7 @@ import '../../core/design_system/tokens/app_spacing.dart';
 import '../../core/domain/issue/issue.dart';
 import '../../l10n/app_localizations.dart';
 import '../album/album_screen.dart';
+import 'album_backup_actions.dart';
 import '../dev/photo_probe_screen.dart';
 import '../dev/template_preview_screen.dart';
 import '../shared/album_cover.dart';
@@ -96,6 +97,12 @@ class _EmptyState extends StatelessWidget {
               fullWidth: false,
               onPressed: ShellScope.of(context).newAlbum,
             ),
+            const SizedBox(height: AppSpacing.sm),
+            AppButton.tertiary(
+              label: l10n.albumRestore,
+              fullWidth: false,
+              onPressed: () => _restore(context),
+            ),
           ],
         ),
       ),
@@ -137,7 +144,16 @@ class _AlbumList extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.xl),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AppButton.tertiary(
+              label: l10n.albumRestore,
+              fullWidth: false,
+              size: AppButtonSize.small,
+              onPressed: () => _restore(context),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
           // İki sütun; satır yüksekliği metin ölçeğine göre büyür.
           for (final (i, row) in rows.indexed) ...[
             AppStaggerIn(
@@ -170,12 +186,58 @@ class _AlbumList extends StatelessWidget {
   }
 }
 
+enum _AlbumAction { backup, delete }
+
 class _AlbumCard extends StatelessWidget {
   const _AlbumCard({required this.issue});
 
   final Issue issue;
 
   Future<void> _options(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = box == null
+        ? null
+        : box.localToGlobal(Offset.zero) & box.size;
+    final action = await AppSheet.show<_AlbumAction>(
+      context,
+      title: issue.title,
+      builder: (sheetContext) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppButton.secondary(
+            label: l10n.albumBackup,
+            icon: AppIcons.share,
+            onPressed: () =>
+                Navigator.of(sheetContext).pop(_AlbumAction.backup),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            l10n.albumBackupHint,
+            style: sheetContext.text.caption.copyWith(
+              color: sheetContext.colors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          AppButton.destructive(
+            label: l10n.deleteIssueTitle,
+            icon: AppIcons.trash,
+            onPressed: () =>
+                Navigator.of(sheetContext).pop(_AlbumAction.delete),
+          ),
+        ],
+      ),
+    );
+    if (!context.mounted || action == null) return;
+    switch (action) {
+      case _AlbumAction.backup:
+        await backupAlbum(context, issue, origin: origin);
+      case _AlbumAction.delete:
+        await _delete(context);
+    }
+  }
+
+  Future<void> _delete(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final library = AppScope.read(context);
     final confirmed = await AppSheet.show<bool>(
@@ -323,4 +385,10 @@ class _DevButtons extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Yedekten açar; açılan albümü gösterir.
+Future<void> _restore(BuildContext context) async {
+  final issue = await pickAndRestore(context);
+  if (issue != null && context.mounted) AlbumScreen.open(context, issue.id);
 }

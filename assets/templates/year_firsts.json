@@ -168,6 +168,10 @@
         "tr": "ilk kez birlikte yaptıklarımız",
         "en": "things we did together for the first time"
       },
+      "placeholder": {
+        "tr": "Alt başlık",
+        "en": "Subtitle"
+      },
       "box": {
         "x": 12,
         "y": 35,

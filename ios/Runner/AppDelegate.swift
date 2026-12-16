@@ -1,12 +1,14 @@
 import Flutter
 import ImageIO
 import UIKit
+import UniformTypeIdentifiers
 import Vision
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var haptics: AppHapticsChannel?
   private var focus: FocusChannel?
+  private var backup: BackupChannel?
 
   override func application(
     _ application: UIApplication,
@@ -19,6 +21,8 @@ import Vision
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     haptics = AppHapticsChannel(messenger: engineBridge.applicationRegistrar.messenger())
     focus = FocusChannel(messenger: engineBridge.applicationRegistrar.messenger())
+    backup = BackupChannel(messenger: engineBridge.applicationRegistrar.messenger())
+    BackupChannel.shared = backup
   }
 }
 
@@ -118,5 +122,100 @@ final class FocusChannel {
     for face in faces.dropFirst() { union = union.union(face.boundingBox) }
     // Vision'ın orijini sol alttadır.
     return [Double(union.midX), Double(1 - union.midY)]
+  }
+}
+
+/// Albüm yedeği (karar 40): `.zinebooth` dosyasını seçtirir ve "Bununla aç" ile gelen
+/// dosyayı Dart'a iletir. Dosya her zaman uygulamanın geçici klasörüne kopyalanır; Dart
+/// yolu alır, albümü içe aktarır. Gelen dosya bekletilir: Dart hazır olunca `pending`
+/// ile alır (soğuk açılışta kaybolmaz).
+final class BackupChannel: NSObject, UIDocumentPickerDelegate {
+  static let channelName = "zine/backup"
+  static let typeIdentifier = "com.ergunungor.zinebooth"
+  static weak var shared: BackupChannel?
+
+  /// Kanal kurulmadan gelen dosya (soğuk açılış).
+  static var early: URL?
+
+  private let channel: FlutterMethodChannel
+  private var pending: String?
+  private var pickResult: FlutterResult?
+
+  init(messenger: FlutterBinaryMessenger) {
+    channel = FlutterMethodChannel(name: Self.channelName, binaryMessenger: messenger)
+    super.init()
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard let self else {
+        result(nil)
+        return
+      }
+      switch call.method {
+      case "pick": self.pick(result)
+      case "pending":
+        if let url = Self.early {
+          Self.early = nil
+          self.pending = Self.localCopy(of: url)
+        }
+        result(self.pending)
+        self.pending = nil
+      default: result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+
+  /// Uygulama bir yedek dosyasıyla açıldı.
+  static func receive(_ url: URL) {
+    guard let channel = shared else {
+      early = url
+      return
+    }
+    channel.pending = localCopy(of: url)
+    channel.channel.invokeMethod("open", arguments: nil)
+  }
+
+  private func pick(_ result: @escaping FlutterResult) {
+    guard pickResult == nil, let root = Self.topController() else {
+      result(nil)
+      return
+    }
+    var types: [UTType] = [.data]
+    if let type = UTType(Self.typeIdentifier) { types = [type] }
+    let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
+    picker.delegate = self
+    pickResult = result
+    root.present(picker, animated: true)
+  }
+
+  func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+    let path = urls.first.flatMap { Self.localCopy(of: $0) }
+    pickResult?(path)
+    pickResult = nil
+  }
+
+  func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+    pickResult?(nil)
+    pickResult = nil
+  }
+
+  private static func localCopy(of url: URL) -> String? {
+    let scoped = url.startAccessingSecurityScopedResource()
+    defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+    let target = FileManager.default.temporaryDirectory
+      .appendingPathComponent("import-\(UUID().uuidString).zinebooth")
+    do {
+      try FileManager.default.copyItem(at: url, to: target)
+      return target.path
+    } catch {
+      return nil
+    }
+  }
+
+  private static func topController() -> UIViewController? {
+    let scene = UIApplication.shared.connectedScenes
+      .compactMap { $0 as? UIWindowScene }
+      .first { $0.activationState == .foregroundActive }
+    var top = scene?.windows.first { $0.isKeyWindow }?.rootViewController
+    while let presented = top?.presentedViewController { top = presented }
+    return top
   }
 }

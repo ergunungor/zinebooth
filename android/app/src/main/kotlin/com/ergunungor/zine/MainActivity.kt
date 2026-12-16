@@ -1,21 +1,82 @@
 package com.ergunungor.zine
 
+import android.app.Activity
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.graphics.PointF
 import android.media.ExifInterface
 import android.media.FaceDetector
+import android.net.Uri
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
+import java.util.UUID
 import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
+
+    // Albüm yedeği (karar 40): seçilen ya da "Birlikte aç" ile gelen dosya önce uygulamanın
+    // önbelleğine kopyalanır; Dart yolu `pending` ile alır (soğuk açılışta kaybolmaz).
+    private var backup: MethodChannel? = null
+    private var pendingBackup: String? = null
+    private var pickResult: MethodChannel.Result? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) receiveBackup(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        receiveBackup(intent)
+    }
+
+    private fun receiveBackup(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_VIEW) return
+        val uri = intent.data ?: return
+        worker.execute {
+            val path = copyToCache(uri)
+            main.post {
+                pendingBackup = path
+                backup?.invokeMethod("open", null)
+            }
+        }
+    }
+
+    @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != PICK_BACKUP) return
+        val result = pickResult ?: return
+        pickResult = null
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            result.success(null)
+            return
+        }
+        worker.execute {
+            val path = copyToCache(uri)
+            main.post { result.success(path) }
+        }
+    }
+
+    private fun copyToCache(uri: Uri): String? = try {
+        val target = File(cacheDir, "import-${UUID.randomUUID()}.zinebooth")
+        contentResolver.openInputStream(uri)?.use { input ->
+            target.outputStream().use { input.copyTo(it) }
+        } ?: throw IllegalStateException("okunamadı")
+        target.path
+    } catch (e: Exception) {
+        null
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -31,6 +92,34 @@ class MainActivity : FlutterActivity() {
                     main.post { result.success(point) }
                 }
             }
+        backup = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zine/backup").apply {
+            setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "pick" -> {
+                        if (pickResult != null) {
+                            result.success(null)
+                            return@setMethodCallHandler
+                        }
+                        pickResult = result
+                        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "*/*"
+                        }
+                        @Suppress("DEPRECATION")
+                        startActivityForResult(intent, PICK_BACKUP)
+                    }
+                    "pending" -> {
+                        result.success(pendingBackup)
+                        pendingBackup = null
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
+    }
+
+    private companion object {
+        const val PICK_BACKUP = 4021
     }
 
     /**

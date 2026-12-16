@@ -101,6 +101,10 @@
         "tr": "Yılın fotoğrafı",
         "en": "Photo of the year"
       },
+      "placeholder": {
+        "tr": "Alt başlık",
+        "en": "Subtitle"
+      },
       "box": {
         "x": 12,
         "y": 158,

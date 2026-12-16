@@ -83,10 +83,14 @@ abstract final class AppSheet {
       // Dokunarak ve aşağı kaydırarak kapanır; çoklu detent'te sürükleme yüksekliği değiştirir.
       enableDrag: detents.length == 1,
       sheetAnimationStyle: AnimationStyle(
-        duration: motion.springStandardDuration,
-        reverseDuration: motion.exitOf(motion.springStandardDuration),
-        curve: motion.springStandardCurve,
-        reverseCurve: AppMotion.exit,
+        // Spring eğrisi ilk 0,3 sn'de neredeyse biter (fırlıyor gibi), çıkış eğrisi yavaş
+        // başlar (ağır): ikisi yerine tek, iOS'a yakın bir eğri.
+        duration: motion.sheetEnter,
+        reverseDuration: motion.sheetExit,
+        // Açılış hareketi süreye yayılır (görünür kayma); kapanış yavaş başlamaz.
+        curve: AppMotion.sheetIn,
+        // Kapanış açılışın aynası: aynı yumuşak eğri, bir anda kaybolmaz.
+        reverseCurve: AppMotion.sheetIn.flipped,
       ),
       builder: (sheetContext) => _SheetBody(
         title: title,
@@ -213,7 +217,7 @@ class _Panel extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final l10n = AppLocalizations.of(context);
-    final safeBottom = MediaQuery.of(context).padding.bottom;
+    final safeBottom = MediaQuery.paddingOf(context).bottom;
 
     // Sürüklenebilir (çoklu detent) sheet'te grabber ve başlık kaydırılabilir alanın içindedir:
     // kullanıcı sheet'i tam da grabber'dan tutup sürükler.
@@ -264,7 +268,7 @@ class _Panel extends StatelessWidget {
 
     final body = Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-      child: child,
+      child: _ContentIn(child: child),
     );
 
     final scrolling = SingleChildScrollView(
@@ -342,6 +346,65 @@ class _Panel extends StatelessWidget {
         else
           SizedBox(height: safeBottom + AppSpacing.xs),
       ],
+    );
+  }
+}
+
+/// Sheet içeriği, sheet yukarı çıkarken kısa bir gecikmeyle hafifçe yükselip belirir.
+class _ContentIn extends StatefulWidget {
+  const _ContentIn({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ContentIn> createState() => _ContentInState();
+}
+
+class _ContentInState extends State<_ContentIn>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this);
+  bool _started = false;
+
+  /// İçeriğin yükseldiği mesafe.
+  static const double _rise = AppSpacing.md;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    final motion = AppMotion.of(context);
+    if (motion.reduceMotion) {
+      _c.value = 1;
+      return;
+    }
+    _c.duration = motion.sheetContent;
+    Future<void>.delayed(motion.sheetContentDelay, () {
+      if (mounted) _c.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, child) {
+        final t = AppMotion.enter.transform(_c.value);
+        return Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, (1 - t) * _rise),
+            child: child,
+          ),
+        );
+      },
+      child: widget.child,
     );
   }
 }

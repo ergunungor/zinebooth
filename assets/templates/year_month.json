@@ -98,6 +98,10 @@
         "tr": "Yılın ayı",
         "en": "Month of the year"
       },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
       "toc": "title",
       "box": {
         "x": 12,

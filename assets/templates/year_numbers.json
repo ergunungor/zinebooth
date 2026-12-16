@@ -108,6 +108,10 @@
         "tr": "Rakamlarla yılımız",
         "en": "Our year in numbers"
       },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
       "toc": "title",
       "box": {
         "x": 12,
@@ -273,6 +277,10 @@
       "defaultText": {
         "tr": "En çok fotoğraf çektiğimiz gün",
         "en": "The day we took the most photos"
+      },
+      "placeholder": {
+        "tr": "Alt başlık",
+        "en": "Subtitle"
       },
       "box": {
         "x": 12,

@@ -168,6 +168,7 @@ class IssuePage {
   final List<PageSticker> stickers;
 
   IssuePage copyWith({
+    String? id,
     String? templateId,
     Map<String, PhotoFill>? photos,
     Map<String, String>? texts,
@@ -178,7 +179,7 @@ class IssuePage {
     List<PageSticker>? stickers,
   }) {
     return IssuePage(
-      id: id,
+      id: id ?? this.id,
       templateId: templateId ?? this.templateId,
       photos: photos ?? this.photos,
       texts: texts ?? this.texts,

@@ -123,6 +123,10 @@
         "tr": "için dileklerimiz",
         "en": "our wishes for next year"
       },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
       "box": {
         "x": 12,
         "y": 50,

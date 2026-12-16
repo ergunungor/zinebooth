@@ -188,6 +188,10 @@
         "tr": "Bizim yılımız",
         "en": "Our year"
       },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
       "box": {
         "x": 12,
         "y": 160,

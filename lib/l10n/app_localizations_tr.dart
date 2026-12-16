@@ -728,4 +728,59 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stickerTrash => 'Silmek için buraya bırak';
+
+  @override
+  String get albumAddPage => 'Sayfa ekle';
+
+  @override
+  String get albumAddPageHint => 'Yeni sayfa boş eklenir';
+
+  @override
+  String get albumPageDuplicate => 'Kopyala';
+
+  @override
+  String get albumPageDelete => 'Sil';
+
+  @override
+  String get albumPageDeleted => 'Sayfa silindi';
+
+  @override
+  String get albumUndo => 'Geri al';
+
+  @override
+  String get albumMoveEarlier => 'Öne taşı';
+
+  @override
+  String get albumMoveLater => 'Arkaya taşı';
+
+  @override
+  String get albumPageHint => 'Taşımak için basılı tutup sürükle';
+
+  @override
+  String get albumBackup => 'Yedekle';
+
+  @override
+  String get albumBackupHint =>
+      'Fotoğraflar ve sayfalar tek dosyada. Dosyalar\'a ya da iCloud Drive\'a kaydet.';
+
+  @override
+  String get albumBackupPreparing => 'Yedek hazırlanıyor…';
+
+  @override
+  String get albumBackupFailed => 'Yedek hazırlanamadı. Tekrar dene.';
+
+  @override
+  String get albumRestore => 'Yedekten aç';
+
+  @override
+  String get albumRestoring => 'Yedek açılıyor…';
+
+  @override
+  String albumRestored(String title) {
+    return '$title yedekten açıldı';
+  }
+
+  @override
+  String get albumRestoreFailed =>
+      'Bu dosya açılamadı. ZineBooth yedeği olduğundan emin ol.';
 }

@@ -268,5 +268,22 @@
   "stickerStraighten": "Straighten",
   "stickerRemoved": "Item removed",
   "stickerUndo": "Undo",
-  "stickerTrash": "Drop here to delete"
+  "stickerTrash": "Drop here to delete",
+  "albumAddPage": "Add page",
+  "albumAddPageHint": "New pages are added empty",
+  "albumPageDuplicate": "Duplicate",
+  "albumPageDelete": "Delete",
+  "albumPageDeleted": "Page deleted",
+  "albumUndo": "Undo",
+  "albumMoveEarlier": "Move earlier",
+  "albumMoveLater": "Move later",
+  "albumPageHint": "Press and hold, then drag to move",
+  "albumBackup": "Back up",
+  "albumBackupHint": "Photos and pages in one file. Save it to Files or iCloud Drive.",
+  "albumBackupPreparing": "Preparing backup…",
+  "albumBackupFailed": "Couldn't prepare the backup. Try again.",
+  "albumRestore": "Restore from backup",
+  "albumRestoring": "Restoring backup…",
+  "albumRestored": "{title} restored",
+  "albumRestoreFailed": "Couldn't open this file. Make sure it's a ZineBooth backup."
 }

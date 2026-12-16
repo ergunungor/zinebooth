@@ -72,7 +72,12 @@ class _NewAlbumForm extends StatefulWidget {
 
 class _NewAlbumFormState extends State<_NewAlbumForm> {
   final TextEditingController _name = TextEditingController();
+  final FocusNode _focus = FocusNode();
   String? _themeId;
+
+  /// Klavye, sheet açılışını bitirince açılır: ikisi aynı anda hareket edince sheet her
+  /// karede yeniden yerleşiyor ve akıcılık bozuluyordu.
+  Animation<double>? _route;
 
   bool get _valid => _name.text.trim().isNotEmpty;
 
@@ -84,6 +89,18 @@ class _NewAlbumFormState extends State<_NewAlbumForm> {
         .where((t) => t.available)
         .firstOrNull
         ?.id;
+    if (_route == null) {
+      final route = ModalRoute.of(context)?.animation;
+      if (route == null || route.isCompleted) {
+        _focus.requestFocus();
+      } else {
+        _route = route..addStatusListener(_onRoute);
+      }
+    }
+  }
+
+  void _onRoute(AnimationStatus status) {
+    if (status == AnimationStatus.completed && mounted) _focus.requestFocus();
   }
 
   void _submit() {
@@ -96,6 +113,8 @@ class _NewAlbumFormState extends State<_NewAlbumForm> {
 
   @override
   void dispose() {
+    _route?.removeStatusListener(_onRoute);
+    _focus.dispose();
     _name.dispose();
     super.dispose();
   }
@@ -103,10 +122,9 @@ class _NewAlbumFormState extends State<_NewAlbumForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // Klavye açıkken buton görünür kalsın.
-    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
-    return Padding(
-      padding: EdgeInsets.only(bottom: keyboard),
+    // Klavye açıkken buton görünür kalsın. Klavye boşluğunu yalnızca [_KeyboardInset]
+    // okur: klavye hareket ederken form ve kapak önizlemeleri yeniden kurulmaz.
+    return _KeyboardInset(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -117,7 +135,7 @@ class _NewAlbumFormState extends State<_NewAlbumForm> {
               widget.number.toString().padLeft(2, '0'),
             ),
             controller: _name,
-            autofocus: true,
+            focusNode: _focus,
             textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.done,
             onChanged: (_) => setState(() {}),
@@ -193,7 +211,20 @@ class _ThemePicker extends StatelessWidget {
   }
 }
 
-class _ThemeCard extends StatelessWidget {
+/// Klavye boşluğu kadar alt boşluk; yalnızca bu widget klavyeyle yeniden çizilir.
+class _KeyboardInset extends StatelessWidget {
+  const _KeyboardInset({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: child,
+  );
+}
+
+class _ThemeCard extends StatefulWidget {
   const _ThemeCard({
     required this.theme,
     required this.title,
@@ -209,17 +240,29 @@ class _ThemeCard extends StatelessWidget {
   final ValueChanged<String> onSelected;
 
   @override
+  State<_ThemeCard> createState() => _ThemeCardState();
+}
+
+class _ThemeCardState extends State<_ThemeCard> {
+  Issue? _cached;
+  Object? _cachedKey;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
     final language = Localizations.localeOf(context).languageCode;
-    final name = theme.name.resolve(language);
-    final cover = theme.available ? theme.startPages.first : null;
+    final name = widget.theme.name.resolve(language);
+    final cover = widget.theme.available ? widget.theme.startPages.first : null;
     return AppPressable(
-      onPressed: theme.available ? () => onSelected(theme.id) : null,
-      semanticLabel: theme.available ? name : '$name, ${l10n.commonSoon}',
-      semanticHint: theme.description.resolve(language),
-      semanticSelected: selected,
+      onPressed: widget.theme.available
+          ? () => widget.onSelected(widget.theme.id)
+          : null,
+      semanticLabel: widget.theme.available
+          ? name
+          : '$name, ${l10n.commonSoon}',
+      semanticHint: widget.theme.description.resolve(language),
+      semanticSelected: widget.selected,
       minWidth: 0,
       focusShape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(AppRadius.sm)),
@@ -231,8 +274,8 @@ class _ThemeCard extends StatelessWidget {
             position: DecorationPosition.foreground,
             decoration: BoxDecoration(
               border: Border.all(
-                color: selected ? c.textPrimary : c.border,
-                width: selected ? AppSpacing.xxs / 2 : 1,
+                color: widget.selected ? c.textPrimary : c.border,
+                width: widget.selected ? AppSpacing.xxs / 2 : 1,
               ),
             ),
             child: ExcludeSemantics(
@@ -256,6 +299,7 @@ class _ThemeCard extends StatelessWidget {
                       issue: _preview(cover, language),
                       pageIndex: 0,
                       semanticLabel: name,
+                      deferUntilSettled: true,
                     ),
             ),
           ),
@@ -264,7 +308,7 @@ class _ThemeCard extends StatelessWidget {
             child: Text(
               name,
               style: context.text.bodySmall.copyWith(
-                color: theme.available ? c.textPrimary : c.textSecondary,
+                color: widget.theme.available ? c.textPrimary : c.textSecondary,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -278,15 +322,21 @@ class _ThemeCard extends StatelessWidget {
   /// Kapak önizlemesi için bellekte bir albüm; kaydedilmez. Sayı ve tarih,
   /// oluşturulacak albümünkiyle aynıdır.
   Issue _preview(String coverTemplate, String language) {
+    // Aynı ad ve kapak için aynı albüm: önizleme her yeniden çizimde baştan
+    // yerleşmez (klavye ve seçim değişimlerinde akıcılık).
+    final key = (widget.title, coverTemplate, language, widget.number);
+    final cached = _cached;
+    if (cached != null && _cachedKey == key) return cached;
+    _cachedKey = key;
     final now = DateTime.now().toUtc();
-    return Issue(
-      id: 'preview-${theme.id}',
-      title: title,
-      number: number,
+    return _cached = Issue(
+      id: 'preview-${widget.theme.id}',
+      title: widget.title,
+      number: widget.number,
       languageCode: language,
       createdAt: now,
       updatedAt: now,
-      themeId: theme.id,
+      themeId: widget.theme.id,
       pages: [IssuePage(id: 'cover', templateId: coverTemplate)],
     );
   }

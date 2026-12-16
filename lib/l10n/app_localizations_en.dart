@@ -810,4 +810,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stickerTrash => 'Drop here to delete';
+
+  @override
+  String get albumAddPage => 'Add page';
+
+  @override
+  String get albumAddPageHint => 'New pages are added empty';
+
+  @override
+  String get albumPageDuplicate => 'Duplicate';
+
+  @override
+  String get albumPageDelete => 'Delete';
+
+  @override
+  String get albumPageDeleted => 'Page deleted';
+
+  @override
+  String get albumUndo => 'Undo';
+
+  @override
+  String get albumMoveEarlier => 'Move earlier';
+
+  @override
+  String get albumMoveLater => 'Move later';
+
+  @override
+  String get albumPageHint => 'Press and hold, then drag to move';
+
+  @override
+  String get albumBackup => 'Back up';
+
+  @override
+  String get albumBackupHint =>
+      'Photos and pages in one file. Save it to Files or iCloud Drive.';
+
+  @override
+  String get albumBackupPreparing => 'Preparing backup…';
+
+  @override
+  String get albumBackupFailed => 'Couldn\'t prepare the backup. Try again.';
+
+  @override
+  String get albumRestore => 'Restore from backup';
+
+  @override
+  String get albumRestoring => 'Restoring backup…';
+
+  @override
+  String albumRestored(String title) {
+    return '$title restored';
+  }
+
+  @override
+  String get albumRestoreFailed =>
+      'Couldn\'t open this file. Make sure it\'s a ZineBooth backup.';
 }
