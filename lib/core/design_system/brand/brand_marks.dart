@@ -10,41 +10,41 @@ abstract final class BrandMarks {
   /// Yazının çizim alanı (wordmark.svg viewBox).
   static const Size wordmarkSize = Size(888, 136);
 
-  /// Z'nin dış hatları, kareler (delikler) olmadan.
+  /// Z'nin dış hatları, kareler (delikler) olmadan. Asıl sembol (symbol.svg); iOS ve
+  /// Android açılış ekranındaki logoyla aynı çizim olmalı (karar 37).
   static Path symbolOutline() => Path()
     ..moveTo(32.00, 32.00)
     ..lineTo(224.00, 32.00)
-    ..lineTo(147.67, 184.00)
-    ..lineTo(224.00, 184.00)
+    ..lineTo(131.05, 192.00)
+    ..lineTo(224.00, 192.00)
     ..lineTo(224.00, 224.00)
-    ..lineTo(20.57, 224.00)
-    ..lineTo(108.33, 72.00)
-    ..lineTo(32.00, 72.00)
+    ..lineTo(32.57, 224.00)
+    ..lineTo(124.95, 64.00)
+    ..lineTo(32.00, 64.00)
     ..close();
 
   /// Z'nin içindeki üç fotoğraf karesi, yukarıdan aşağı.
   static List<Path> symbolFrames() => [
     Path()
-      ..moveTo(136.92, 45.00)
-      ..lineTo(214.92, 45.00)
-      ..lineTo(188.36, 91.00)
-      ..lineTo(110.36, 91.00)
+      ..moveTo(149.34, 46.00)
+      ..lineTo(201.34, 46.00)
+      ..lineTo(174.40, 92.67)
+      ..lineTo(122.40, 92.67)
       ..close(),
     Path()
-      ..moveTo(102.28, 105.00)
-      ..lineTo(180.28, 105.00)
-      ..lineTo(153.72, 151.00)
-      ..lineTo(75.72, 151.00)
+      ..moveTo(115.47, 104.67)
+      ..lineTo(167.47, 104.67)
+      ..lineTo(140.53, 151.33)
+      ..lineTo(88.53, 151.33)
       ..close(),
     Path()
-      ..moveTo(67.64, 165.00)
-      ..lineTo(145.64, 165.00)
-      ..lineTo(119.08, 211.00)
-      ..lineTo(41.08, 211.00)
+      ..moveTo(81.60, 163.33)
+      ..lineTo(133.60, 163.33)
+      ..lineTo(106.66, 210.00)
+      ..lineTo(54.66, 210.00)
       ..close(),
   ];
 
-  /// Delikli tam sembol (tek renk).
   static Path symbol() {
     final path = symbolOutline()..fillType = PathFillType.evenOdd;
     for (final frame in symbolFrames()) {
