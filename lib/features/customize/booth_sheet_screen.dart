@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../app/app_scope.dart';
+import '../../core/design_system/components/motion/app_switcher.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
 import '../../core/design_system/components/feedback/app_sheet.dart';
@@ -409,11 +410,17 @@ class _BoothPage extends StatelessWidget {
               children: [
                 Positioned.fill(
                   child: ExcludeSemantics(
-                    child: IssuePageView(
-                      issue: sheet,
-                      pageIndex: index,
-                      semanticLabel: l10n.albumPageLabel(index + 1),
-                      showEditorHints: true,
+                    child: AppSwitcher(
+                      scale: false,
+                      child: KeyedSubtree(
+                        key: ValueKey(_styleKey(sheet.pages[index])),
+                        child: IssuePageView(
+                          issue: sheet,
+                          pageIndex: index,
+                          semanticLabel: l10n.albumPageLabel(index + 1),
+                          showEditorHints: true,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -624,3 +631,13 @@ class _StripPanelState extends State<_StripPanel> {
     );
   }
 }
+
+/// Sayfanın pul ve şerit stilleri; değişince sayfa çapraz geçişle yenilenir (karar 36).
+int _styleKey(IssuePage page) => Object.hash(
+  Object.hashAllUnordered([
+    for (final e in page.stampStyles.entries) Object.hash(e.key, e.value),
+  ]),
+  Object.hashAllUnordered([
+    for (final e in page.boothStyles.entries) Object.hash(e.key, e.value),
+  ]),
+);

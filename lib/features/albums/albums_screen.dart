@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/root_shell.dart';
+import '../../core/design_system/components/motion/app_stagger_in.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
 import '../../core/design_system/components/feedback/app_sheet.dart';
@@ -115,51 +116,56 @@ class _AlbumList extends StatelessWidget {
       for (var i = 0; i < issues.length; i += 2)
         issues.skip(i).take(2).toList(),
     ];
-    return ListView(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.screenPadding,
-        AppSpacing.huge,
-        AppSpacing.screenPadding,
-        // Kabuk, alttaki cam çubuğu güvenli alana katar.
-        MediaQuery.paddingOf(context).bottom,
-      ),
-      children: [
-        ClampedTextScale.display(
-          child: Semantics(
-            header: true,
-            child: Text(
-              l10n.albumsTitle,
-              style: context.text.display.copyWith(
-                color: context.colors.textPrimary,
+    return AppStaggerGroup(
+      child: ListView(
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.screenPadding,
+          AppSpacing.huge,
+          AppSpacing.screenPadding,
+          // Kabuk, alttaki cam çubuğu güvenli alana katar.
+          MediaQuery.paddingOf(context).bottom,
+        ),
+        children: [
+          ClampedTextScale.display(
+            child: Semantics(
+              header: true,
+              child: Text(
+                l10n.albumsTitle,
+                style: context.text.display.copyWith(
+                  color: context.colors.textPrimary,
+                ),
               ),
             ),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xl),
-        // İki sütun; satır yüksekliği metin ölçeğine göre büyür.
-        for (final row in rows) ...[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: _AlbumCard(issue: row[0])),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: row.length > 1
-                    ? _AlbumCard(issue: row[1])
-                    : const SizedBox.shrink(),
-              ),
-            ],
           ),
           const SizedBox(height: AppSpacing.xl),
-        ],
-        if (failures > 0)
-          Text(
-            l10n.albumsLoadFailures(failures),
-            style: context.text.caption.copyWith(
-              color: context.colors.textSecondary,
+          // İki sütun; satır yüksekliği metin ölçeğine göre büyür.
+          for (final (i, row) in rows.indexed) ...[
+            AppStaggerIn(
+              index: i,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: _AlbumCard(issue: row[0])),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: row.length > 1
+                        ? _AlbumCard(issue: row[1])
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
             ),
-          ),
-      ],
+            const SizedBox(height: AppSpacing.xl),
+          ],
+          if (failures > 0)
+            Text(
+              l10n.albumsLoadFailures(failures),
+              style: context.text.caption.copyWith(
+                color: context.colors.textSecondary,
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -234,11 +240,14 @@ class _AlbumCard extends StatelessWidget {
                       : context.colors.border,
                 ),
               ),
-              child: ExcludeSemantics(
-                child: IssuePageView(
-                  issue: issue,
-                  pageIndex: coverPageIndex(issue, library.catalog),
-                  semanticLabel: issue.title,
+              child: AlbumCoverHero(
+                issueId: issue.id,
+                child: ExcludeSemantics(
+                  child: IssuePageView(
+                    issue: issue,
+                    pageIndex: coverPageIndex(issue, library.catalog),
+                    semanticLabel: issue.title,
+                  ),
                 ),
               ),
             ),

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -17,13 +19,19 @@ class PagePainter extends CustomPainter {
   PagePainter({
     required this.drawList,
     required this.images,
+    this.imageOpacity,
     this.text = const TextLayoutEngine(),
     this.showEditorHints = true,
     this.showSafeArea = false,
-  });
+  }) : super(repaint: imageOpacity);
 
   final DrawList drawList;
   final Map<String, ui.Image> images;
+
+  /// Yalnızca ekranda: yeni yüklenen fotoğrafın belirme opaklığı (anahtar yoksa 1).
+  /// Sona erdiğinde çizim PDF ile aynıdır.
+  /// Değişince yalnızca yeniden boyanır; widget ağacı yeniden kurulmaz.
+  final ValueListenable<Map<String, double>>? imageOpacity;
   final TextLayoutEngine text;
 
   /// Basılmayan öğeler (boş yuva, ipucu metni) görünsün mü.
@@ -127,10 +135,11 @@ class PagePainter extends CustomPainter {
   void _image(Canvas canvas, ImageOp op) {
     final image = images[op.imageKey];
     final clip = _rect(op.clip);
-    if (image == null) {
+    final opacity = imageOpacity?.value[op.imageKey] ?? 1;
+    if (image == null || opacity < 1) {
       final paint = Paint()..color = AppPalette.line;
       op.oval ? canvas.drawOval(clip, paint) : canvas.drawRect(clip, paint);
-      return;
+      if (image == null) return;
     }
     canvas.save();
     op.oval ? canvas.clipPath(Path()..addOval(clip)) : canvas.clipRect(clip);
@@ -138,7 +147,9 @@ class PagePainter extends CustomPainter {
       image,
       Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
       _rect(op.dest),
-      Paint()..filterQuality = FilterQuality.medium,
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..color = Color.fromRGBO(0, 0, 0, opacity),
     );
     canvas.restore();
   }
@@ -186,6 +197,7 @@ class PagePainter extends CustomPainter {
   bool shouldRepaint(PagePainter old) =>
       old.drawList != drawList ||
       old.images != images ||
+      old.imageOpacity != imageOpacity ||
       old.showEditorHints != showEditorHints ||
       old.showSafeArea != showSafeArea;
 }
@@ -197,12 +209,14 @@ class PageCanvas extends StatelessWidget {
     required this.drawList,
     required this.images,
     required this.semanticLabel,
+    this.imageOpacity,
     this.showEditorHints = true,
     this.showSafeArea = false,
   });
 
   final DrawList drawList;
   final Map<String, ui.Image> images;
+  final ValueListenable<Map<String, double>>? imageOpacity;
 
   /// Sayfanın VoiceOver etiketi (yerelleştirilmiş).
   final String semanticLabel;
@@ -217,12 +231,17 @@ class PageCanvas extends StatelessWidget {
       child: Semantics(
         label: semanticLabel,
         image: true,
-        child: CustomPaint(
-          painter: PagePainter(
-            drawList: drawList,
-            images: images,
-            showEditorHints: showEditorHints,
-            showSafeArea: showSafeArea,
+        // Sayfa kendi katmanında: üstündeki kayma, belirme ve kapak uçuşu çizimi
+        // tekrarlatmaz, yalnızca katmanı taşır.
+        child: RepaintBoundary(
+          child: CustomPaint(
+            painter: PagePainter(
+              drawList: drawList,
+              images: images,
+              imageOpacity: imageOpacity,
+              showEditorHints: showEditorHints,
+              showSafeArea: showSafeArea,
+            ),
           ),
         ),
       ),

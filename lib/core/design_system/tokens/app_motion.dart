@@ -16,6 +16,7 @@ class AppMotion {
     required this.springBouncy,
     required this.springSnappyCurve,
     required this.springStandardCurve,
+    required this.stagger,
   });
 
   /// Reduce Motion kapalı.
@@ -30,6 +31,7 @@ class AppMotion {
     springBouncy: _spring(stiffness: 158, ratio: 0.7),
     springSnappyCurve: SpringCurve(_spring(stiffness: 439, ratio: 0.9)),
     springStandardCurve: SpringCurve(_spring(stiffness: 195, ratio: 0.85)),
+    stagger: const Duration(milliseconds: 45),
   );
 
   /// Reduce Motion açık: süreler 0, spring'ler aynı stiffness ile overshoot'suz (kritik sönüm).
@@ -44,6 +46,7 @@ class AppMotion {
     springBouncy: _spring(stiffness: 158, ratio: 1),
     springSnappyCurve: SpringCurve(_spring(stiffness: 439, ratio: 1)),
     springStandardCurve: SpringCurve(_spring(stiffness: 195, ratio: 1)),
+    stagger: Duration.zero,
   );
 
   /// `MediaQuery.disableAnimationsOf` açıksa [reduced], değilse [regular].
@@ -78,6 +81,9 @@ class AppMotion {
   /// animasyonlarda spring hissi için (chip genişliği). Süresi `springSnappyCurve.duration`;
   /// Reduce Motion'da süre 0 verilmelidir (bkz. [springSnappyDuration]).
   final SpringCurve springSnappyCurve;
+
+  /// Liste girişinde ardışık öğeler arasındaki gecikme ([AppStaggerIn]).
+  final Duration stagger;
 
   /// [springStandard]'ın eğri hâli: sheet ve toast girişi gibi yalnızca süre ve eğri alan
   /// animasyonlar için.

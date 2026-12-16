@@ -1,9 +1,11 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../app/app_scope.dart';
 import '../../core/data/issue_library.dart';
+import '../../core/design_system/tokens/app_motion.dart';
 import '../../core/domain/issue/issue.dart';
 import '../../core/page_engine/draw_list.dart';
 import '../../core/photos/photo_treatment.dart';
@@ -32,9 +34,17 @@ class IssuePageView extends StatefulWidget {
   State<IssuePageView> createState() => _IssuePageViewState();
 }
 
-class _IssuePageViewState extends State<IssuePageView> {
+class _IssuePageViewState extends State<IssuePageView>
+    with SingleTickerProviderStateMixin {
   DrawList? _list;
   Map<String, ui.Image> _images = const {};
+
+  // Sonradan yüklenen fotoğraflar yuvasında belirir (karar 36); önbellekten gelenler
+  // doğrudan çizilir. Anahtar → belirmenin başladığı an (ticker süresi).
+  final Map<String, Duration> _fadeStarts = {};
+  final ValueNotifier<Map<String, double>> _opacity = ValueNotifier(const {});
+  late final Ticker _ticker = createTicker(_tick);
+  Duration _now = Duration.zero;
 
   // Çizim listesi yalnızca sayfa ya da dergi değişince yeniden hesaplanır.
   Issue? _builtFor;
@@ -79,9 +89,39 @@ class _IssuePageViewState extends State<IssuePageView> {
       _list!.flattened.whereType<ImageOp>(),
       (key, image) {
         if (!mounted || !identical(_builtFor, issue)) return;
+        if (!AppMotion.of(context).reduceMotion) {
+          _fadeStarts[key] = _now;
+          if (!_ticker.isActive) _ticker.start();
+          _tick(_now);
+        }
         setState(() => _images = {..._images, key: image});
       },
     );
+  }
+
+  void _tick(Duration elapsed) {
+    if (!_ticker.isActive) return;
+    _now = elapsed;
+    final length = AppMotion.of(context).emphasis;
+    final opacity = <String, double>{};
+    _fadeStarts.removeWhere((key, start) {
+      final t = (elapsed - start).inMicroseconds / length.inMicroseconds;
+      if (t >= 1) return true;
+      opacity[key] = AppMotion.enter.transform(t.clamp(0, 1));
+      return false;
+    });
+    if (_fadeStarts.isEmpty) {
+      _ticker.stop();
+      _now = Duration.zero;
+    }
+    _opacity.value = opacity;
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _opacity.dispose();
+    super.dispose();
   }
 
   @override
@@ -91,6 +131,7 @@ class _IssuePageViewState extends State<IssuePageView> {
     return PageCanvas(
       drawList: list,
       images: _images,
+      imageOpacity: _opacity,
       semanticLabel: widget.semanticLabel,
       showEditorHints: widget.showEditorHints,
     );

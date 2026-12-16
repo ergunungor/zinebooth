@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
+import '../../core/design_system/tokens/app_motion.dart';
+import '../../core/design_system/components/motion/app_switcher.dart';
+import '../../core/design_system/components/motion/app_stagger_in.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
 import '../../core/design_system/components/feedback/app_sheet.dart';
@@ -119,8 +122,12 @@ class StampStylesScreen extends StatelessWidget {
                             ),
                           )
                         else
-                          for (final sheet in library.sheets)
-                            _SheetCard(sheet: sheet),
+                          for (final (i, sheet) in library.sheets.indexed)
+                            AppStaggerIn(
+                              key: ValueKey(sheet.id),
+                              index: i,
+                              child: _SheetCard(sheet: sheet),
+                            ),
                         const SizedBox(height: AppSpacing.xl),
                         Text(l10n.sheetDefaultStyle, style: context.text.title),
                         const SizedBox(height: AppSpacing.md),
@@ -186,7 +193,9 @@ class _StyleTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: DecoratedBox(
+            child: AnimatedContainer(
+              duration: context.motion.fast,
+              curve: AppMotion.move,
               decoration: AppRadius.decoration(
                 radius: AppRadius.lg,
                 color: c.surfaceMuted,
@@ -220,12 +229,16 @@ class _StyleTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                if (selected)
-                  Icon(
-                    AppIcons.check,
-                    size: AppIconSize.s20,
-                    color: c.brandText,
-                  ),
+                AppSwitcher(
+                  child: selected
+                      ? Icon(
+                          key: const ValueKey(true),
+                          AppIcons.check,
+                          size: AppIconSize.s20,
+                          color: c.brandText,
+                        )
+                      : const SizedBox(key: ValueKey(false)),
+                ),
               ],
             ),
           ),
@@ -364,9 +377,10 @@ class StampStyleStrip extends StatelessWidget {
                 children: [
                   SizedBox(
                     height: tileHeight,
-                    child: DecoratedBox(
-                      position: DecorationPosition.foreground,
-                      decoration: AppRadius.decoration(
+                    child: AnimatedContainer(
+                      duration: context.motion.fast,
+                      curve: AppMotion.move,
+                      foregroundDecoration: AppRadius.decoration(
                         radius: AppRadius.md,
                         side: BorderSide(
                           color: on ? c.textPrimary : c.border,

@@ -144,11 +144,14 @@ class _ContinueCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         border: Border.all(color: c.border),
                       ),
-                      child: ExcludeSemantics(
-                        child: IssuePageView(
-                          issue: issue,
-                          pageIndex: coverPageIndex(issue, library.catalog),
-                          semanticLabel: issue.title,
+                      child: AlbumCoverHero(
+                        issueId: issue.id,
+                        child: ExcludeSemantics(
+                          child: IssuePageView(
+                            issue: issue,
+                            pageIndex: coverPageIndex(issue, library.catalog),
+                            semanticLabel: issue.title,
+                          ),
                         ),
                       ),
                     ),

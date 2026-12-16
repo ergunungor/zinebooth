@@ -3,6 +3,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../app/app_scope.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
+import '../../core/design_system/components/motion/app_stagger_in.dart';
 import '../../core/design_system/foundations/app_haptics.dart';
 import '../../core/design_system/foundations/app_icons.dart';
 import '../../core/design_system/foundations/app_pressable.dart';
@@ -12,6 +13,7 @@ import '../../core/design_system/tokens/app_spacing.dart';
 import '../../core/domain/issue/issue.dart';
 import '../../core/domain/template/template.dart';
 import '../../l10n/app_localizations.dart';
+import '../shared/album_cover.dart';
 import '../shared/issue_page_view.dart';
 import 'issue_pdf_export.dart';
 import 'page_editor_screen.dart';
@@ -77,43 +79,50 @@ class AlbumScreen extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: ListView(
-                padding: EdgeInsets.fromLTRB(
-                  AppSpacing.screenPadding,
-                  AppSpacing.xs,
-                  AppSpacing.screenPadding,
-                  MediaQuery.paddingOf(context).bottom,
-                ),
-                children: [
-                  ClampedTextScale.display(
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        issue.title,
-                        style: context.text.display.copyWith(
-                          color: context.colors.textPrimary,
+              child: AppStaggerGroup(
+                child: ListView(
+                  padding: EdgeInsets.fromLTRB(
+                    AppSpacing.screenPadding,
+                    AppSpacing.xs,
+                    AppSpacing.screenPadding,
+                    MediaQuery.paddingOf(context).bottom,
+                  ),
+                  children: [
+                    ClampedTextScale.display(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          issue.title,
+                          style: context.text.display.copyWith(
+                            color: context.colors.textPrimary,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Text(
-                    meta,
-                    style: context.text.bodySmall.copyWith(
-                      color: context.colors.textSecondary,
+                    Text(
+                      meta,
+                      style: context.text.bodySmall.copyWith(
+                        color: context.colors.textSecondary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  for (final (left, right) in spreads(issue.pages.length)) ...[
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: _slot(issue, left)),
-                        Expanded(child: _slot(issue, right)),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.xl),
+                    for (final (i, (left, right)) in spreads(
+                      issue.pages.length,
+                    ).indexed) ...[
+                      AppStaggerIn(
+                        index: i,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: _slot(issue, left)),
+                            Expanded(child: _slot(issue, right)),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ],
@@ -159,11 +168,21 @@ class _PageThumb extends StatelessWidget {
               border: Border.all(color: pressed ? c.borderControl : c.border),
             ),
             child: ExcludeSemantics(
-              child: IssuePageView(
-                issue: issue,
-                pageIndex: index,
-                semanticLabel: label,
-              ),
+              child:
+                  index == coverPageIndex(issue, AppScope.read(context).catalog)
+                  ? AlbumCoverHero(
+                      issueId: issue.id,
+                      child: IssuePageView(
+                        issue: issue,
+                        pageIndex: index,
+                        semanticLabel: label,
+                      ),
+                    )
+                  : IssuePageView(
+                      issue: issue,
+                      pageIndex: index,
+                      semanticLabel: label,
+                    ),
             ),
           ),
           const SizedBox(height: AppSpacing.xxs),

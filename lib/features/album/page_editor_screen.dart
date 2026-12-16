@@ -1,3 +1,4 @@
+import '../../core/design_system/components/motion/app_switcher.dart';
 import '../../core/design_system/components/selection/app_color_swatches.dart';
 import '../../core/design_system/tokens/app_palette.dart';
 
@@ -523,11 +524,17 @@ class _EditablePage extends StatelessWidget {
           return Stack(
             children: [
               Positioned.fill(
-                child: IssuePageView(
-                  issue: issue,
-                  pageIndex: index,
-                  semanticLabel: l10n.albumPageLabel(index + 1),
-                  showEditorHints: true,
+                child: AppSwitcher(
+                  scale: false,
+                  child: KeyedSubtree(
+                    key: ValueKey(_styleKey(issue.pages[index])),
+                    child: IssuePageView(
+                      issue: issue,
+                      pageIndex: index,
+                      semanticLabel: l10n.albumPageLabel(index + 1),
+                      showEditorHints: true,
+                    ),
+                  ),
                 ),
               ),
               ...photos,
@@ -860,3 +867,13 @@ class _TextFormState extends State<_TextForm> {
     );
   }
 }
+
+/// Sayfanın pul ve şerit stilleri; değişince sayfa çapraz geçişle yenilenir (karar 36).
+int _styleKey(IssuePage page) => Object.hash(
+  Object.hashAllUnordered([
+    for (final e in page.stampStyles.entries) Object.hash(e.key, e.value),
+  ]),
+  Object.hashAllUnordered([
+    for (final e in page.boothStyles.entries) Object.hash(e.key, e.value),
+  ]),
+);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design_system/components/motion/app_stagger_in.dart';
 import '../../core/design_system/foundations/app_icons.dart';
 import '../../core/design_system/foundations/app_pressable.dart';
 import '../../core/design_system/foundations/clamped_text_scale.dart';
@@ -46,18 +47,24 @@ class CustomizeScreen extends StatelessWidget {
               style: context.text.body.copyWith(color: c.textSecondary),
             ),
             const SizedBox(height: AppSpacing.xl),
-            _StyleSection(
-              icon: AppIcons.customize,
-              title: l10n.customizeStamps,
-              body: l10n.customizeStampsBody,
-              onPressed: () => StampStylesScreen.open(context),
+            AppStaggerIn(
+              index: 0,
+              child: _StyleSection(
+                icon: AppIcons.customize,
+                title: l10n.customizeStamps,
+                body: l10n.customizeStampsBody,
+                onPressed: () => StampStylesScreen.open(context),
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
-            _StyleSection(
-              icon: AppIcons.images,
-              title: l10n.customizePhotobooth,
-              body: l10n.customizePhotoboothBody,
-              onPressed: () => BoothStylesScreen.open(context),
+            AppStaggerIn(
+              index: 1,
+              child: _StyleSection(
+                icon: AppIcons.images,
+                title: l10n.customizePhotobooth,
+                body: l10n.customizePhotoboothBody,
+                onPressed: () => BoothStylesScreen.open(context),
+              ),
             ),
           ],
         ),
