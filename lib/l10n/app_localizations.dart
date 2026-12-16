@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Geçici uygulama adı. Uygulama adı belli olunca değişir; çevrilmez.
   ///
   /// In tr, this message translates to:
-  /// **'Zine'**
+  /// **'ZineBooth'**
   String get appTitle;
 
   /// Yüklenirken butonun VoiceOver değeri.
@@ -1147,6 +1147,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Şeridi kaldır'**
   String get boothRemoveStrip;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem dili'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni albümler bu dille başlar. Mevcut albümlerin dili değişmez.'**
+  String get settingsLanguageHint;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakkında'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafların yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.'**
+  String get settingsPrivacy;
+
+  /// Dil adı her dilde kendi yazımıyla gösterilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkçe'**
+  String get settingsLanguageTurkish;
+
+  /// Dil adı her dilde kendi yazımıyla gösterilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
 }
 
 class _AppLocalizationsDelegate

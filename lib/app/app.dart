@@ -45,13 +45,21 @@ class _ZineAppState extends State<ZineApp> {
   Widget build(BuildContext context) {
     return AppScope(
       library: _library,
-      child: MaterialApp(
-        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: AppTheme.light,
-        debugShowCheckedModeBanner: false,
-        home: const RootShell(),
+      // Dil Ayarlar'dan değişince bütün uygulama yeni dille çizilir (karar 35).
+      child: ListenableBuilder(
+        listenable: _library,
+        builder: (context, _) => MaterialApp(
+          locale: switch (_library.languageCode) {
+            final code? => Locale(code),
+            null => null,
+          },
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: AppTheme.light,
+          debugShowCheckedModeBanner: false,
+          home: const RootShell(),
+        ),
       ),
     );
   }

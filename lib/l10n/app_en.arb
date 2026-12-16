@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Zine",
+  "appTitle": "ZineBooth",
   "commonLoading": "Loading",
   "commonClear": "Clear",
   "commonClose": "Close",
@@ -241,5 +241,13 @@
   "boothFrames": "Frames",
   "boothFrame": "Frame {number}, adjust framing",
   "boothFrameEmpty": "Empty frame {number}, add a photo",
-  "boothRemoveStrip": "Remove strip"
+  "boothRemoveStrip": "Remove strip",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System language",
+  "settingsLanguageHint": "New albums start in this language. Existing albums keep theirs.",
+  "settingsAbout": "About",
+  "settingsPrivacy": "Your photos are stored only on this device and are never sent anywhere.",
+  "settingsLanguageTurkish": "Türkçe",
+  "settingsLanguageEnglish": "English"
 }

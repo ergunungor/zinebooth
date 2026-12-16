@@ -94,6 +94,26 @@ class IssueLibrary extends ChangeNotifier {
     await _store.writePrefs(prefs);
   }
 
+  /// Arayüz dili (Ayarlar, karar 35): `tr`, `en` ya da null (cihaz dili). Yeni albümler
+  /// arayüz diliyle başlar; mevcut albümlerin baskı dili değişmez.
+  String? _languageCode;
+  String? get languageCode => _languageCode;
+
+  static const String _languagePref = 'language';
+
+  Future<void> setLanguageCode(String? code) async {
+    if (code == _languageCode) return;
+    _languageCode = code;
+    notifyListeners();
+    final prefs = {...await _store.readPrefs()};
+    if (code == null) {
+      prefs.remove(_languagePref);
+    } else {
+      prefs[_languagePref] = code;
+    }
+    await _store.writePrefs(prefs);
+  }
+
   /// Yeni şerit tabakalarının stili (Özelleştir > Photobooth stilleri, karar 34).
   BoothStyle _defaultBoothStyle = BoothStyle.classic;
   BoothStyle get defaultBoothStyle => _defaultBoothStyle;
@@ -311,6 +331,8 @@ class IssueLibrary extends ChangeNotifier {
               .where((v) => v.name == prefs[_stampStylePref])
               .firstOrNull ??
           StampStyle.classic;
+      final language = prefs[_languagePref];
+      _languageCode = language is String ? language : null;
       _defaultBoothStyle =
           BoothStyle.values
               .where((v) => v.name == prefs[_boothStylePref])

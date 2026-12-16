@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Zine';
+  String get appTitle => 'ZineBooth';
 
   @override
   String get commonLoading => 'Loading';
@@ -725,4 +725,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boothRemoveStrip => 'Remove strip';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System language';
+
+  @override
+  String get settingsLanguageHint =>
+      'New albums start in this language. Existing albums keep theirs.';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsPrivacy =>
+      'Your photos are stored only on this device and are never sent anywhere.';
+
+  @override
+  String get settingsLanguageTurkish => 'Türkçe';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
 }

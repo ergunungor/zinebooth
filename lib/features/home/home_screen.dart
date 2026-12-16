@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../app/app_scope.dart';
 import '../../app/root_shell.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
+import '../../core/design_system/components/buttons/app_icon_button.dart';
 import '../../core/design_system/foundations/app_pressable.dart';
 import '../../core/design_system/foundations/app_icons.dart';
 import '../../core/design_system/foundations/clamped_text_scale.dart';
@@ -15,6 +16,7 @@ import '../../core/domain/issue/issue.dart';
 import '../../l10n/app_localizations.dart';
 import '../album/album_screen.dart';
 import '../shared/album_cover.dart';
+import '../settings/settings_screen.dart';
 import '../shared/issue_page_view.dart';
 
 /// Ana sayfa (Öneri 2): bu ay, son düzenlenen albüm ("Devam et").
@@ -47,9 +49,22 @@ class HomeScreen extends StatelessWidget {
             MediaQuery.paddingOf(context).bottom,
           ),
           children: [
-            Text(
-              month,
-              style: context.text.overline.copyWith(color: c.textSecondary),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    month,
+                    style: context.text.overline.copyWith(
+                      color: c.textSecondary,
+                    ),
+                  ),
+                ),
+                AppIconButton.plain(
+                  icon: AppIcons.settings,
+                  semanticLabel: l10n.settingsTitle,
+                  onPressed: () => SettingsScreen.open(context),
+                ),
+              ],
             ),
             const SizedBox(height: AppSpacing.xs),
             ClampedTextScale.display(

@@ -85,7 +85,7 @@ void main() {
         _issue('tr', const [IssuePage(id: 'a', templateId: 'back_simple')]),
         0,
       );
-      expect(c.texts['credit'], 'Zine ile yapıldı');
+      expect(c.texts['credit'], 'ZineBooth ile yapıldı');
       final pm = c.postmarks['postmark']!;
       // En son tarih; şehirler eşit sayıdaysa ilk gelen.
       expect(pm.date, '06 KAS 26');

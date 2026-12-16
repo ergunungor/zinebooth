@@ -26,6 +26,9 @@ abstract final class AppIconSize {
 abstract final class AppIcons {
   static const String _f = 'PhosphorRegular';
 
+  /// gear
+  static const IconData settings = IconData(0xe270, fontFamily: _f);
+
   /// caretLeft
   static const IconData back = IconData(0xe138, fontFamily: _f);
 

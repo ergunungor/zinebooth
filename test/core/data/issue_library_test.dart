@@ -310,4 +310,23 @@ void main() {
       );
     },
   );
+
+  test('Dil tercihi kaydedilir; null cihaz diline döner', () async {
+    final temp = await Directory.systemTemp.createTemp('language_test');
+    addTearDown(() => temp.delete(recursive: true));
+    IssueLibrary open() => IssueLibrary(
+      openStore: () async => IssueStore(Directory('${temp.path}/issues')),
+    );
+    final first = open();
+    await first.init();
+    expect(first.languageCode, isNull);
+    await first.setLanguageCode('en');
+    final second = open();
+    await second.init();
+    expect(second.languageCode, 'en');
+    await second.setLanguageCode(null);
+    final third = open();
+    await third.init();
+    expect(third.languageCode, isNull);
+  });
 }

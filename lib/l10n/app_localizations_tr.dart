@@ -10,7 +10,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'Zine';
+  String get appTitle => 'ZineBooth';
 
   @override
   String get commonLoading => 'Yükleniyor';
@@ -643,4 +643,30 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get boothRemoveStrip => 'Şeridi kaldır';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsLanguage => 'Dil';
+
+  @override
+  String get settingsLanguageSystem => 'Sistem dili';
+
+  @override
+  String get settingsLanguageHint =>
+      'Yeni albümler bu dille başlar. Mevcut albümlerin dili değişmez.';
+
+  @override
+  String get settingsAbout => 'Hakkında';
+
+  @override
+  String get settingsPrivacy =>
+      'Fotoğrafların yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.';
+
+  @override
+  String get settingsLanguageTurkish => 'Türkçe';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
 }
