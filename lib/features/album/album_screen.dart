@@ -19,6 +19,8 @@ import '../../core/design_system/tokens/app_spacing.dart';
 import '../../core/design_system/tokens/app_motion.dart';
 import '../../core/domain/canvas_format.dart';
 import '../../core/domain/issue/issue.dart';
+import '../../core/page_engine/issue_layout.dart';
+import '../../core/page_engine/social_pages.dart';
 import '../../core/pdf/booklet_order.dart';
 import '../../core/domain/template/template.dart';
 import '../../l10n/app_localizations.dart';
@@ -28,6 +30,8 @@ import '../shared/issue_page_view.dart';
 import 'issue_pdf_export.dart';
 import 'page_editor_screen.dart';
 import 'share_pdf_sheet.dart';
+import '../social/social_png.dart';
+import '../social/social_screen.dart';
 
 /// Albüm: sayfalar basılı dergideki gibi karşılıklı (kapak sağda tek, arka kapak solda
 /// tek). Bir sayfaya dokununca büyük sayfa açılır.
@@ -185,6 +189,9 @@ class _AlbumScreenState extends State<AlbumScreen>
         onMove: fixed ? null : (delta) => _moveBy(issue, pageIndex, delta),
         onDuplicate: fixed ? null : () => _duplicate(issue, pageIndex),
         onDelete: fixed ? null : () => _delete(issue, pageIndex),
+        // Kapaklar taşınmaz; basılı tutunca yalnızca paylaşma seçeneği açılır.
+        onMenu: fixed ? () => _pageMenu(issue, pageIndex, fixed: true) : null,
+        onShare: () => _sharePage(issue, pageIndex),
       );
     }
 
@@ -213,7 +220,7 @@ class _AlbumScreenState extends State<AlbumScreen>
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),
                       const Spacer(),
-                      _SharePdfButton(issue: issue),
+                      _ShareButton(issue: issue),
                       Builder(
                         builder: (context) => AppIconButton.plain(
                           icon: AppIcons.more,
@@ -462,7 +469,7 @@ class _AlbumScreenState extends State<AlbumScreen>
     );
   }
 
-  Future<void> _pageMenu(Issue issue, int index) async {
+  Future<void> _pageMenu(Issue issue, int index, {bool fixed = false}) async {
     final l10n = AppLocalizations.of(context);
     final action = await AppSheet.show<_PageAction>(
       context,
@@ -471,25 +478,64 @@ class _AlbumScreenState extends State<AlbumScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppButton.secondary(
-            label: l10n.albumPageDuplicate,
-            icon: AppIcons.copy,
-            onPressed: () => Navigator.of(context).pop(_PageAction.duplicate),
+            label: l10n.pageShareImage,
+            icon: AppIcons.share,
+            onPressed: () => Navigator.of(context).pop(_PageAction.share),
           ),
-          const SizedBox(height: AppSpacing.sm),
-          AppButton.destructive(
-            label: l10n.albumPageDelete,
-            icon: AppIcons.trash,
-            onPressed: () => Navigator.of(context).pop(_PageAction.delete),
-          ),
+          if (!fixed) ...[
+            const SizedBox(height: AppSpacing.sm),
+            AppButton.secondary(
+              label: l10n.albumPageDuplicate,
+              icon: AppIcons.copy,
+              onPressed: () => Navigator.of(context).pop(_PageAction.duplicate),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            AppButton.destructive(
+              label: l10n.albumPageDelete,
+              icon: AppIcons.trash,
+              onPressed: () => Navigator.of(context).pop(_PageAction.delete),
+            ),
+          ],
         ],
       ),
     );
     if (!mounted || action == null) return;
     switch (action) {
+      case _PageAction.share:
+        await _sharePage(issue, index);
       case _PageAction.duplicate:
         _duplicate(issue, index);
       case _PageAction.delete:
         _delete(issue, index);
+    }
+  }
+
+  /// Tek sayfa, 4:5 gönderide çerçeveli PNG olarak (karar 41).
+  Future<void> _sharePage(Issue issue, int index) async {
+    final l10n = AppLocalizations.of(context);
+    final library = AppScope.read(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final list = layoutIssuePage(issue, index, library.catalog);
+    if (list == null) return;
+    AppHaptics.light();
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.socialPreparing)));
+    final name = '${issue.title} ${_pageLabel(context, issue, index)}';
+    try {
+      final files = await SocialPng.write([
+        await SocialPng.framedPage(library, issue, list),
+      ], name);
+      messenger.hideCurrentSnackBar();
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(files.single.path, mimeType: 'image/png')]),
+      );
+    } catch (e) {
+      debugPrint('Sayfa görseli hazırlanamadı: $e');
+      AppHaptics.error();
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.socialFailed)));
     }
   }
 
@@ -552,7 +598,7 @@ class _AlbumScreenState extends State<AlbumScreen>
   }
 }
 
-enum _PageAction { duplicate, delete }
+enum _PageAction { share, duplicate, delete }
 
 String _pageLabel(BuildContext context, Issue issue, int index) {
   final l10n = AppLocalizations.of(context);
@@ -773,6 +819,8 @@ class _PageThumb extends StatefulWidget {
     this.onMove,
     this.onDuplicate,
     this.onDelete,
+    this.onMenu,
+    this.onShare,
   });
 
   final Issue issue;
@@ -801,6 +849,12 @@ class _PageThumb extends StatefulWidget {
   final ValueChanged<int>? onMove;
   final VoidCallback? onDuplicate;
   final VoidCallback? onDelete;
+
+  /// Taşınamayan sayfada basılı tutunca açılan menü.
+  final VoidCallback? onMenu;
+
+  /// Sayfayı görsel olarak paylaşır (karar 41).
+  final VoidCallback? onShare;
 
   @override
   State<_PageThumb> createState() => _PageThumbState();
@@ -891,6 +945,8 @@ class _PageThumbState extends State<_PageThumb>
               widget.onDuplicate?.call(),
           CustomSemanticsAction(label: l10n.albumPageDelete): () =>
               widget.onDelete?.call(),
+          CustomSemanticsAction(label: l10n.pageShareImage): () =>
+              widget.onShare?.call(),
         },
         child: GestureDetector(
           onLongPressStart: (d) {
@@ -905,6 +961,22 @@ class _PageThumbState extends State<_PageThumb>
               widget.onDragUpdate?.call(d.globalPosition),
           onLongPressEnd: (_) => widget.onDragEnd?.call(),
           onLongPressCancel: () => widget.onDragEnd?.call(),
+          child: thumb,
+        ),
+      );
+    }
+
+    if (!movable && widget.onMenu != null) {
+      thumb = Semantics(
+        customSemanticsActions: {
+          CustomSemanticsAction(label: l10n.pageShareImage): () =>
+              widget.onShare?.call(),
+        },
+        child: GestureDetector(
+          onLongPress: () {
+            AppHaptics.medium();
+            widget.onMenu?.call();
+          },
           child: thumb,
         ),
       );
@@ -1014,16 +1086,16 @@ class _RenderFlip extends RenderProxyBox {
 
 /// Okuma PDF'ini hazırlayıp iOS/Android paylaşım sayfasını açar. Hazırlanırken buton
 /// yerinde yükleniyor göstergesi durur; ikinci dokunuş yok sayılır.
-class _SharePdfButton extends StatefulWidget {
-  const _SharePdfButton({required this.issue});
+class _ShareButton extends StatefulWidget {
+  const _ShareButton({required this.issue});
 
   final Issue issue;
 
   @override
-  State<_SharePdfButton> createState() => _SharePdfButtonState();
+  State<_ShareButton> createState() => _ShareButtonState();
 }
 
-class _SharePdfButtonState extends State<_SharePdfButton> {
+class _ShareButtonState extends State<_ShareButton> {
   bool _busy = false;
 
   Future<void> _share() async {
@@ -1037,9 +1109,30 @@ class _SharePdfButtonState extends State<_SharePdfButton> {
         : box.localToGlobal(Offset.zero) & box.size;
     final issue = widget.issue;
     AppHaptics.light();
-    final kind = await SharePdfSheet.show(context, issue);
-    if (kind == null || !mounted) return;
+    final socials = SocialPages.templatesFor(issue, library.catalog);
+    final choice = await ShareSheet.show(
+      context,
+      issue,
+      hasStory: socials.any((t) => t.format == CanvasFormat.story),
+      hasPost: socials.any((t) => t.format == CanvasFormat.post),
+    );
+    if (choice == null || !mounted) return;
+    final kind = switch (choice) {
+      ShareChoice.story => null,
+      ShareChoice.post => null,
+      ShareChoice.carousel => null,
+      ShareChoice.pdfReading => PdfKind.reading,
+      ShareChoice.pdfBooklet => PdfKind.booklet,
+    };
+    if (choice case ShareChoice.story || ShareChoice.post) {
+      return SocialScreen.open(
+        context,
+        issue.id,
+        choice == ShareChoice.story ? CanvasFormat.story : CanvasFormat.post,
+      );
+    }
     setState(() => _busy = true);
+    if (kind == null) return _carousel(issue, origin);
     try {
       final number = issue.number.toString().padLeft(2, '0');
       final file = await exportIssuePdf(
@@ -1068,6 +1161,33 @@ class _SharePdfButtonState extends State<_SharePdfButton> {
     }
   }
 
+  /// Kaydırmalı gönderi: açık dergi ve sayfalar, PNG olarak (karar 41).
+  Future<void> _carousel(Issue issue, Rect? origin) async {
+    final l10n = AppLocalizations.of(context);
+    final library = AppScope.read(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final files = await SocialPng.write(
+        await SocialPng.carousel(library, issue),
+        '${issue.title} ${l10n.shareCarouselTitle}',
+      );
+      if (!mounted) return;
+      setState(() => _busy = false);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [for (final f in files) XFile(f.path, mimeType: 'image/png')],
+          sharePositionOrigin: origin,
+        ),
+      );
+    } catch (e) {
+      debugPrint('Kaydırmalı gönderi hazırlanamadı: $e');
+      AppHaptics.error();
+      messenger.showSnackBar(SnackBar(content: Text(l10n.socialFailed)));
+    } finally {
+      if (mounted && _busy) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -1076,7 +1196,7 @@ class _SharePdfButtonState extends State<_SharePdfButton> {
         dimension: AppSpacing.touchTarget,
         child: Center(
           child: Semantics(
-            label: l10n.albumPdfPreparing,
+            label: l10n.socialPreparing,
             liveRegion: true,
             child: SizedBox.square(
               dimension: AppIconSize.s20,
@@ -1092,7 +1212,7 @@ class _SharePdfButtonState extends State<_SharePdfButton> {
     }
     return AppIconButton.plain(
       icon: AppIcons.share,
-      semanticLabel: l10n.albumSharePdf,
+      semanticLabel: l10n.shareTitle,
       onPressed: widget.issue.pages.isEmpty ? null : _share,
     );
   }

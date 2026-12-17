@@ -1,0 +1,186 @@
+{
+  "id": "year_story_month",
+  "name": {
+    "tr": "Yılımız · Yılın ayı",
+    "en": "Our year · Month of the year"
+  },
+  "kind": "social",
+  "format": "story",
+  "family": "year_story_month",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowBlue",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": -10,
+        "y": 175
+      },
+      "radius": 100,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 192
+      },
+      "stops": [
+        {
+          "color": "mist",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "glow",
+          "opacity": 1,
+          "at": 0.2
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.9,
+          "at": 0.36
+        },
+        {
+          "color": "flare",
+          "opacity": 0.35,
+          "at": 0.48
+        },
+        {
+          "color": "glow",
+          "opacity": 0.6,
+          "at": 0.58
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.3,
+          "at": 0.74
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 23,
+        "y": 25,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 25,
+        "y": 27.1,
+        "w": 52,
+        "h": 2.6
+      },
+      "autoFill": "issueTitle"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrKicker",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 35,
+        "w": 90,
+        "h": 4
+      },
+      "defaultText": {
+        "tr": "Yılın ayı",
+        "en": "Month of the year"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "source": "year_month.title"
+    },
+    {
+      "id": "month",
+      "type": "text",
+      "style": "yrMonth",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 41,
+        "w": 90,
+        "h": 16
+      },
+      "autoFill": "topMonth"
+    },
+    {
+      "id": "count",
+      "type": "text",
+      "style": "yrSub",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 58,
+        "w": 90,
+        "h": 4
+      },
+      "autoFill": "topMonthCountLine"
+    },
+    {
+      "id": "p1",
+      "type": "photo",
+      "box": {
+        "x": 6,
+        "y": 66,
+        "w": 45,
+        "h": 45
+      },
+      "source": "year_month.p1"
+    },
+    {
+      "id": "p2",
+      "type": "photo",
+      "box": {
+        "x": 51,
+        "y": 66,
+        "w": 45,
+        "h": 45
+      },
+      "source": "year_month.p2"
+    },
+    {
+      "id": "p3",
+      "type": "photo",
+      "box": {
+        "x": 6,
+        "y": 111,
+        "w": 45,
+        "h": 45
+      },
+      "source": "year_month.p3"
+    },
+    {
+      "id": "p4",
+      "type": "photo",
+      "box": {
+        "x": 51,
+        "y": 111,
+        "w": 45,
+        "h": 45
+      },
+      "source": "year_month.p4"
+    }
+  ]
+}

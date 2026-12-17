@@ -865,4 +865,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get albumRestoreFailed =>
       'Couldn\'t open this file. Make sure it\'s a ZineBooth backup.';
+
+  @override
+  String get shareTitle => 'Share';
+
+  @override
+  String get shareSocialSection => 'Social media';
+
+  @override
+  String get sharePrintSection => 'Print';
+
+  @override
+  String get shareStoryTitle => 'Story';
+
+  @override
+  String get shareStoryBody => 'Vertical images for Instagram and TikTok';
+
+  @override
+  String get sharePostTitle => 'Post';
+
+  @override
+  String get sharePostBody => '4:5 images for your feed';
+
+  @override
+  String get shareCarouselTitle => 'Carousel post';
+
+  @override
+  String get shareCarouselBody =>
+      'An open spread, then each page. If Instagram doesn\'t take them all, save to Photos and pick them there.';
+
+  @override
+  String get socialHint =>
+      'Tap to edit. Changes apply to this image only; your album stays the same.';
+
+  @override
+  String get socialEditHint => 'Tap to edit';
+
+  @override
+  String get socialShareOne => 'Share this';
+
+  @override
+  String socialShareAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String get socialPreparing => 'Preparing…';
+
+  @override
+  String get socialFailed => 'Couldn\'t prepare the image. Try again.';
+
+  @override
+  String get pageShareImage => 'Share as image';
 }

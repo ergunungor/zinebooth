@@ -57,6 +57,20 @@ abstract final class TemplateValidator {
       add('içindekiler alt satırı var ama başlığı yok');
     }
 
+    // Albümden alınan içerik yalnızca sosyal şablonlarda (karar 41).
+    if (!isSocial) {
+      for (final e in t.elements) {
+        final source = switch (e) {
+          PhotoSlotElement() => e.source,
+          TextFieldElement() => e.source,
+          _ => null,
+        };
+        if (source != null) {
+          add('${e.id}: source yalnızca sosyal şablonda olur');
+        }
+      }
+    }
+
     final safe = t.format.safeArea;
     for (final e in t.elements) {
       final where = '${e.id} (${e.runtimeType})';

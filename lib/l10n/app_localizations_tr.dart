@@ -783,4 +783,56 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get albumRestoreFailed =>
       'Bu dosya açılamadı. ZineBooth yedeği olduğundan emin ol.';
+
+  @override
+  String get shareTitle => 'Paylaş';
+
+  @override
+  String get shareSocialSection => 'Sosyal medya';
+
+  @override
+  String get sharePrintSection => 'Baskı';
+
+  @override
+  String get shareStoryTitle => 'Story';
+
+  @override
+  String get shareStoryBody => 'Instagram ve TikTok için dikey görseller';
+
+  @override
+  String get sharePostTitle => 'Gönderi';
+
+  @override
+  String get sharePostBody => 'Akış için 4:5 görseller';
+
+  @override
+  String get shareCarouselTitle => 'Kaydırmalı gönderi';
+
+  @override
+  String get shareCarouselBody =>
+      'Açık dergi, sonra sayfalar tek tek. Instagram hepsini almazsa Fotoğraflar\'a kaydedip oradan seç.';
+
+  @override
+  String get socialHint =>
+      'Düzenlemek için dokun. Değişiklik yalnızca bu görsele uygulanır, albüm değişmez.';
+
+  @override
+  String get socialEditHint => 'Düzenlemek için dokun';
+
+  @override
+  String get socialShareOne => 'Bunu paylaş';
+
+  @override
+  String socialShareAll(int count) {
+    return 'Hepsi ($count)';
+  }
+
+  @override
+  String get socialPreparing => 'Hazırlanıyor…';
+
+  @override
+  String get socialFailed => 'Görsel hazırlanamadı. Tekrar dene.';
+
+  @override
+  String get pageShareImage => 'Görsel olarak paylaş';
 }

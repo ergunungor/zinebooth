@@ -428,6 +428,7 @@ class Issue {
     required this.updatedAt,
     this.themeId = AlbumTheme.classicId,
     this.pages = const [],
+    this.socials = const [],
     this.photos = const {},
     this.kind = IssueKind.album,
   });
@@ -453,6 +454,10 @@ class Issue {
       // Karar 22'den önce açılmış albümlerde alan yok: klasik tema.
       themeId: r.optString('theme') ?? AlbumTheme.classicId,
       pages: r.list('pages', IssuePage.fromJson),
+      // Karar 41'den önceki kayıtlarda alan yok.
+      socials: r.has('socials')
+          ? r.list('socials', IssuePage.fromJson)
+          : const [],
       photos: {for (final p in photos) p.id: p},
       // Karar 33'ten önceki kayıtlarda alan yok: albüm.
       kind: r.optEnum('kind', IssueKind.values, IssueKind.album),
@@ -486,6 +491,10 @@ class Issue {
   /// Albüm şablonu (karar 22); eklenebilecek sayfaları belirler.
   final String themeId;
   final List<IssuePage> pages;
+
+  /// Sosyal sayfalar (karar 41): story ve gönderiler. Dergiye ve baskıya girmez;
+  /// kullanıcı bir sosyal şablonu ilk düzenlediğinde buraya eklenir.
+  final List<IssuePage> socials;
   final Map<String, PhotoAsset> photos;
   final IssueKind kind;
 
@@ -495,6 +504,7 @@ class Issue {
   Issue copyWith({
     String? title,
     List<IssuePage>? pages,
+    List<IssuePage>? socials,
     Map<String, PhotoAsset>? photos,
     DateTime? updatedAt,
   }) {
@@ -507,6 +517,7 @@ class Issue {
       updatedAt: updatedAt ?? this.updatedAt,
       themeId: themeId,
       pages: pages ?? this.pages,
+      socials: socials ?? this.socials,
       photos: photos ?? this.photos,
       kind: kind,
     );
@@ -522,6 +533,7 @@ class Issue {
     'updatedAt': updatedAt.toUtc().toIso8601String(),
     'theme': themeId,
     'pages': [for (final p in pages) p.toJson()],
+    if (socials.isNotEmpty) 'socials': [for (final p in socials) p.toJson()],
     'photos': [for (final p in photos.values) p.toJson()],
     if (kind != IssueKind.album) 'kind': kind.name,
   };
@@ -537,6 +549,7 @@ class Issue {
       other.updatedAt == updatedAt &&
       other.themeId == themeId &&
       listEquals(other.pages, pages) &&
+      listEquals(other.socials, socials) &&
       mapEquals(other.photos, photos) &&
       other.kind == kind;
 

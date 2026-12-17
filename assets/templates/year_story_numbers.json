@@ -1,0 +1,313 @@
+{
+  "id": "year_story_numbers",
+  "name": {
+    "tr": "Yılımız · Rakamlar",
+    "en": "Our year · Numbers"
+  },
+  "kind": "social",
+  "format": "story",
+  "family": "year_story_numbers",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowRed",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 54,
+        "y": -10
+      },
+      "radius": 115,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 192
+      },
+      "stops": [
+        {
+          "color": "blush",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "flare",
+          "opacity": 1,
+          "at": 0.16
+        },
+        {
+          "color": "ember",
+          "opacity": 0.95,
+          "at": 0.3
+        },
+        {
+          "color": "glow",
+          "opacity": 0.55,
+          "at": 0.4
+        },
+        {
+          "color": "flare",
+          "opacity": 0.85,
+          "at": 0.5
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.45,
+          "at": 0.6
+        },
+        {
+          "color": "flare",
+          "opacity": 0.55,
+          "at": 0.7
+        },
+        {
+          "color": "glow",
+          "opacity": 0.25,
+          "at": 0.82
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "glowBlue",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 0,
+        "y": 200
+      },
+      "radius": 90,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 192
+      },
+      "stops": [
+        {
+          "color": "mist",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "glow",
+          "opacity": 1,
+          "at": 0.2
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.9,
+          "at": 0.36
+        },
+        {
+          "color": "flare",
+          "opacity": 0.35,
+          "at": 0.48
+        },
+        {
+          "color": "glow",
+          "opacity": 0.6,
+          "at": 0.58
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.3,
+          "at": 0.74
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 23,
+        "y": 25,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 25,
+        "y": 27.1,
+        "w": 52,
+        "h": 2.6
+      },
+      "autoFill": "issueTitle"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrKicker",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 35,
+        "w": 90,
+        "h": 4
+      },
+      "defaultText": {
+        "tr": "Rakamlarla yılımız",
+        "en": "Our year in numbers"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "source": "year_numbers.title"
+    },
+    {
+      "id": "photos",
+      "type": "text",
+      "style": "yrStat",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 46,
+        "w": 90,
+        "h": 15
+      },
+      "autoFill": "photoCount"
+    },
+    {
+      "id": "photosLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 62,
+        "w": 90,
+        "h": 3.5
+      },
+      "defaultText": {
+        "tr": "fotoğraf",
+        "en": "photos"
+      },
+      "when": {
+        "filled": "photos"
+      }
+    },
+    {
+      "id": "days",
+      "type": "text",
+      "style": "yrStat",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 70,
+        "w": 90,
+        "h": 15
+      },
+      "autoFill": "dayCount"
+    },
+    {
+      "id": "daysLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 86,
+        "w": 90,
+        "h": 3.5
+      },
+      "defaultText": {
+        "tr": "gün",
+        "en": "days"
+      },
+      "when": {
+        "filled": "days"
+      }
+    },
+    {
+      "id": "cities",
+      "type": "text",
+      "style": "yrStatRed",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 94,
+        "w": 90,
+        "h": 15
+      },
+      "autoFill": "cityCount"
+    },
+    {
+      "id": "citiesLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 110,
+        "w": 90,
+        "h": 3.5
+      },
+      "defaultText": {
+        "tr": "şehir",
+        "en": "cities"
+      },
+      "when": {
+        "filled": "cities"
+      }
+    },
+    {
+      "id": "km",
+      "type": "text",
+      "style": "yrStatRed",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 118,
+        "w": 90,
+        "h": 15
+      },
+      "autoFill": "distanceKm"
+    },
+    {
+      "id": "kmLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 134,
+        "w": 90,
+        "h": 3.5
+      },
+      "defaultText": {
+        "tr": "kilometre",
+        "en": "kilometres"
+      },
+      "when": {
+        "filled": "km"
+      }
+    }
+  ]
+}

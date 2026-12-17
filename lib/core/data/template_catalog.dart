@@ -27,6 +27,24 @@ class TemplateCatalog {
         'şablon kimliği tekrar ediyor: $dup',
       );
     }
+    // Sosyal şablonların albüm kaynakları bilinen bir sayfanın bilinen anahtarı.
+    for (final t in templates) {
+      for (final e in t.elements) {
+        final source = switch (e) {
+          PhotoSlotElement() => e.source,
+          TextFieldElement() => e.source,
+          _ => null,
+        };
+        if (source == null) continue;
+        final from = _templates[source.templateId];
+        if (from == null || !from.contentKeys.contains(source.key)) {
+          throw JsonFormatException(
+            '${t.id}.${e.id}',
+            'bilinmeyen kaynak: ${source.templateId}.${source.key}',
+          );
+        }
+      }
+    }
     final themeIds = <String>{};
     for (final theme in themes) {
       if (!themeIds.add(theme.id)) {
@@ -55,6 +73,14 @@ class TemplateCatalog {
           throw JsonFormatException(
             'tema ${theme.id}',
             'notlar sayfası bilinen bir iç sayfa olmalı: $notes',
+          );
+        }
+      }
+      for (final id in theme.socials) {
+        if (_templates[id]?.kind != TemplateKind.social) {
+          throw JsonFormatException(
+            'tema ${theme.id}',
+            'sosyal şablon bilinen bir sosyal şablon olmalı: $id',
           );
         }
       }

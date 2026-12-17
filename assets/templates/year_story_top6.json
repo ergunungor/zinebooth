@@ -1,0 +1,134 @@
+{
+  "id": "year_story_top6",
+  "name": {
+    "tr": "Yılımız · Top 6",
+    "en": "Our year · Top 6"
+  },
+  "kind": "social",
+  "format": "story",
+  "family": "year_story_top6",
+  "background": "night",
+  "elements": [
+    {
+      "id": "p1",
+      "type": "photo",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 54.0,
+        "h": 64.0
+      },
+      "source": "year_top6.p1"
+    },
+    {
+      "id": "p2",
+      "type": "photo",
+      "box": {
+        "x": 54.0,
+        "y": 0.0,
+        "w": 54.0,
+        "h": 64.0
+      },
+      "source": "year_top6.p2"
+    },
+    {
+      "id": "p3",
+      "type": "photo",
+      "box": {
+        "x": 0.0,
+        "y": 64.0,
+        "w": 54.0,
+        "h": 64.0
+      },
+      "source": "year_top6.p3"
+    },
+    {
+      "id": "p4",
+      "type": "photo",
+      "box": {
+        "x": 54.0,
+        "y": 64.0,
+        "w": 54.0,
+        "h": 64.0
+      },
+      "source": "year_top6.p4"
+    },
+    {
+      "id": "p5",
+      "type": "photo",
+      "box": {
+        "x": 0.0,
+        "y": 128.0,
+        "w": 54.0,
+        "h": 64.0
+      },
+      "source": "year_top6.p5"
+    },
+    {
+      "id": "p6",
+      "type": "photo",
+      "box": {
+        "x": 54.0,
+        "y": 128.0,
+        "w": 54.0,
+        "h": 64.0
+      },
+      "source": "year_top6.p6"
+    },
+    {
+      "id": "band",
+      "type": "box",
+      "fill": "night",
+      "box": {
+        "x": 12,
+        "y": 83.5,
+        "w": 84,
+        "h": 25
+      }
+    },
+    {
+      "id": "kicker",
+      "type": "text",
+      "style": "yrSub",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 88.0,
+        "w": 80,
+        "h": 3.6
+      },
+      "defaultText": {
+        "tr": "Yılın kareleri",
+        "en": "Shots of the year"
+      },
+      "placeholder": {
+        "tr": "Alt başlık",
+        "en": "Subtitle"
+      },
+      "source": "year_top6.kicker"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 14,
+        "y": 94.0,
+        "w": 80,
+        "h": 9
+      },
+      "defaultText": {
+        "tr": "Top 6",
+        "en": "Top 6"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "source": "year_top6.title"
+    }
+  ]
+}

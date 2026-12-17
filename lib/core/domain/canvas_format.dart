@@ -32,16 +32,16 @@ enum CanvasFormat {
     output: CanvasOutput.pdf,
   ),
 
-  /// Story, Reels, TikTok (9:16). **Varsayım:** güvenli alan, sosyal şablonlardan önce
-  /// güncel kaynaklardan doğrulanacak (TEMPLATES_AND_PRINT.md, "Sosyal biçimler").
+  /// Story, Reels, TikTok (9:16). Güvenli alan Instagram ve TikTok arayüzünü birlikte
+  /// karşılar; sağdaki geniş pay TikTok'un düğmeleri için (TEMPLATES_AND_PRINT.md).
   story(
     width: 108,
     height: 192,
-    safe: EdgeInsets2(top: 25, right: 6, bottom: 34, left: 6),
+    safe: EdgeInsets2(top: 25, right: 12, bottom: 34, left: 6),
     output: CanvasOutput.png,
   ),
 
-  /// Gönderi (4:5). **Varsayım:** güvenli alan doğrulanacak.
+  /// Gönderi (4:5).
   post(
     width: 108,
     height: 135,
@@ -49,7 +49,7 @@ enum CanvasFormat {
     output: CanvasOutput.png,
   ),
 
-  /// Kare (1:1). **Varsayım:** güvenli alan doğrulanacak.
+  /// Kare (1:1).
   square(
     width: 108,
     height: 108,

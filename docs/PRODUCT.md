@@ -61,7 +61,7 @@ Uygulama üç sekmeden oluşur. Sekmeler altta yüzen bir cam çubukta durur, ya
 5. Sayfaları sürükleyerek yeniden sıralar, kopyalar ya da siler.
 
 ### Önizleme
-Dergiyi gerçek bir dergi gibi, sayfa çevirerek görür. Karşılıklı sayfalar yan yana (spread) gösterilir.
+Albüm ekranında karşılıklı sayfalar yan yana (spread) gösterilir. Sayfa çevirmeli ayrı bir okuma modu yok (2026-12-17'de kapsamdan çıkarıldı).
 
 ### Dışa aktarma
 Kullanıcı iki PDF türünden birini seçer (ayrıntılar `TEMPLATES_AND_PRINT.md`'de):
@@ -119,7 +119,7 @@ Kurallar:
 - Metin düzenleme
 - Otomatik posta damgası ve kapak önerileri
 - Sayfa sıralama, kopyalama, silme
-- Dergi önizleme (sayfa çevirme, karşılıklı sayfalar)
+- Dergi önizleme (karşılıklı sayfalar)
 - Okuma PDF'i ve kitapçık PDF'i
 - Baskı rehberi
 - Tek sayfayı görsel olarak paylaşma
@@ -156,7 +156,7 @@ Bu dilimden sonra en kritik test: **PDF'i bir fotokopicide bastırmak.** Renkler
 3. **Sosyal çıktı:** Sosyal şablonlar, PNG dışa aktarma, paylaşma. Baskı testinden hemen sonra.
 4. **Kitapçık:** Kitapçık PDF'i, sayfa sayısı kuralı, baskı rehberi
 5. **Şablonların tamamı:** Kolaj, photobooth, metin, arka kapak, notlar
-6. **Editör deneyimi:** Sayfa sıralama, önizleme (sayfa çevirme), otomatik kapak önerileri
+6. **Editör deneyimi:** Sayfa sıralama, otomatik kapak önerileri
 7. **Polish:** Localization QA, farklı ekran boyutları, performans (büyük fotoğraflar), erişilebilirlik, baskı testleri
 
 ---

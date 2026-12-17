@@ -36,5 +36,17 @@
     "year_letter",
     "year_back"
   ],
-  "notes": "year_notes"
+  "notes": "year_notes",
+  "socials": [
+    "year_story_open",
+    "year_story_numbers",
+    "year_story_month",
+    "year_story_places",
+    "year_story_top6",
+    "year_story_photo",
+    "year_post_open",
+    "year_post_numbers",
+    "year_post_top6",
+    "year_post_photo"
+  ]
 }

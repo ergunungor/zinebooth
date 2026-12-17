@@ -34,6 +34,7 @@ import '../../core/page_engine/draw_list.dart';
 import '../../core/page_engine/page_layout.dart';
 import '../../core/page_engine/page_painter.dart';
 import '../../core/page_engine/page_content.dart';
+import '../../core/page_engine/social_pages.dart';
 import '../../core/page_engine/stamp_geometry.dart';
 import '../../core/page_engine/sticker_geometry.dart';
 import '../../core/photos/focus_finder.dart';
@@ -52,17 +53,30 @@ class PageEditorScreen extends StatefulWidget {
     super.key,
     required this.issueId,
     required this.initialPage,
+    this.socialFormat,
   });
 
   final String issueId;
   final int initialPage;
 
-  static Future<void> open(BuildContext context, String issueId, int page) =>
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => PageEditorScreen(issueId: issueId, initialPage: page),
-        ),
-      );
+  /// Doluysa albümün sayfaları yerine bu biçimdeki sosyal sayfalar düzenlenir
+  /// (karar 41). Editör onları sayfa gibi görür; değişiklikler [Issue.socials]'a yazılır.
+  final CanvasFormat? socialFormat;
+
+  static Future<void> open(
+    BuildContext context,
+    String issueId,
+    int page, {
+    CanvasFormat? socialFormat,
+  }) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => PageEditorScreen(
+        issueId: issueId,
+        initialPage: page,
+        socialFormat: socialFormat,
+      ),
+    ),
+  );
 
   @override
   State<PageEditorScreen> createState() => _PageEditorScreenState();
@@ -100,7 +114,39 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
   Issue? _without;
 
   Issue? get _issue =>
-      _library.issues.where((i) => i.id == widget.issueId).firstOrNull;
+      _asView(_library.issues.where((i) => i.id == widget.issueId).firstOrNull);
+
+  // Sosyal düzenlemede albümün sosyal görünümü; albüm değişmedikçe aynı nesne kalır
+  // (sayfa çizimleri nesne kimliğine göre önbelleklenir).
+  Issue? _viewOf;
+  Issue? _view;
+
+  Issue? _asView(Issue? issue) {
+    final format = widget.socialFormat;
+    if (issue == null || format == null) return issue;
+    if (identical(issue, _viewOf)) return _view;
+    _viewOf = issue;
+    return _view = SocialPages.view(
+      issue,
+      SocialPages.templatesFor(
+        issue,
+        _library.catalog,
+        where: (t) => t.format == format,
+      ),
+    );
+  }
+
+  /// Düzenlenen dergiyi kaydeder. Sosyal düzenlemede [edited] görünümden türetilmiştir;
+  /// değişen sosyal sayfalar albüme yazılır.
+  void _save(Issue edited) {
+    if (widget.socialFormat == null) return _library.update(edited);
+    final real = _library.issues
+        .where((i) => i.id == widget.issueId)
+        .firstOrNull;
+    final before = _issue;
+    if (real == null || before == null) return;
+    _library.update(SocialPages.write(real, before, edited));
+  }
 
   @override
   void dispose() {
@@ -133,7 +179,7 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
     if (issue == null) return;
     final pages = [...issue.pages];
     pages[index] = change(pages[index]);
-    _library.update(issue.copyWith(pages: pages));
+    _save(issue.copyWith(pages: pages));
   }
 
   /// Dolu yuva: kadraj düzenleyici; boş yuva: fotoğraf seçici (karar 31).
@@ -195,7 +241,7 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
           slot: PhotoFill(photoId: asset.id, crop: crop),
         },
       );
-      _library.update(
+      _save(
         issue.copyWith(
           photos: {...issue.photos, asset.id: asset},
           pages: pages,
@@ -320,7 +366,7 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
             ? {...page.boothStyles, id: choice.style}
             : null,
       );
-      _library.update(
+      _save(
         issue.copyWith(
           photos: {...issue.photos, for (final a in assets) a.id: a},
           pages: pages,
@@ -655,10 +701,14 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final issue = AppScope.of(context).issues
-        .where((i) => i.id == widget.issueId)
-        .firstOrNull;
-    if (issue == null) return const Scaffold(body: SizedBox.shrink());
+    final issue = _asView(
+      AppScope.of(context).issues
+          .where((i) => i.id == widget.issueId)
+          .firstOrNull,
+    );
+    if (issue == null || issue.pages.isEmpty) {
+      return const Scaffold(body: SizedBox.shrink());
+    }
     final total = issue.pages.length;
     final index = _current.clamp(0, total - 1);
     final page = issue.pages[index];
@@ -699,11 +749,17 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
                           ),
                         ),
                       ),
-                      AppIconButton.plain(
-                        icon: AppIcons.plus,
-                        semanticLabel: l10n.stickerAdd,
-                        onPressed: _importing ? null : () => _addSticker(index),
-                      ),
+                      // Sosyal sayfaya pul ve şerit eklenmez.
+                      if (widget.socialFormat == null)
+                        AppIconButton.plain(
+                          icon: AppIcons.plus,
+                          semanticLabel: l10n.stickerAdd,
+                          onPressed: _importing
+                              ? null
+                              : () => _addSticker(index),
+                        )
+                      else
+                        const SizedBox(width: AppSpacing.touchTarget),
                       if (hasOptions)
                         AppIconButton.plain(
                           icon: AppIcons.more,

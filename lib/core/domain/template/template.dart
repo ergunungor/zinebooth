@@ -187,6 +187,9 @@ sealed class TemplateElement {
           box: box,
           when: when,
           shape: r.optEnum('shape', PhotoShape.values, PhotoShape.rect),
+          source: r.has('source')
+              ? AlbumSource.fromJson(r.raw('source'), '$path.source')
+              : null,
         );
       case 'text':
         return TextFieldElement(
@@ -217,6 +220,9 @@ sealed class TemplateElement {
           dropCapLines: r.has('dropCap') ? r.integer('dropCap') : 0,
           photo: r.optString('photo'),
           rank: r.has('rank') ? r.integer('rank') : null,
+          source: r.has('source')
+              ? AlbumSource.fromJson(r.raw('source'), '$path.source')
+              : null,
         );
       case 'stamp':
         return StampElement(
@@ -325,6 +331,25 @@ sealed class TemplateElement {
   }
 }
 
+/// Sosyal şablonda içeriğin albümdeki kaynağı (karar 41): `"year_photo.photo"`,
+/// albümün ilk `year_photo` sayfasının `photo` yuvası (ya da metni).
+@immutable
+class AlbumSource {
+  const AlbumSource(this.templateId, this.key);
+
+  factory AlbumSource.fromJson(Object? json, String path) {
+    final raw = json is String ? json : null;
+    final dot = raw?.indexOf('.') ?? -1;
+    if (raw == null || dot <= 0 || dot == raw.length - 1) {
+      throw JsonFormatException(path, '"şablon.anahtar" bekleniyordu');
+    }
+    return AlbumSource(raw.substring(0, dot), raw.substring(dot + 1));
+  }
+
+  final String templateId;
+  final String key;
+}
+
 /// Kullanıcının fotoğraf koyduğu yuva.
 class PhotoSlotElement extends TemplateElement {
   const PhotoSlotElement({
@@ -332,9 +357,14 @@ class PhotoSlotElement extends TemplateElement {
     required super.box,
     super.when,
     this.shape = PhotoShape.rect,
+    this.source,
   });
 
   final PhotoShape shape;
+
+  /// Sosyal şablonda fotoğrafın alındığı albüm yuvası; boşsa albümün henüz
+  /// kullanılmamış fotoğraflarından biri.
+  final AlbumSource? source;
 }
 
 /// Metin alanı. Satırları sayfa motoru bir kez hesaplar (karar 2).
@@ -355,6 +385,7 @@ class TextFieldElement extends TemplateElement {
     this.dropCapLines = 0,
     this.photo,
     this.rank,
+    this.source,
   });
 
   /// `page_styles.json` içindeki stil adı.
@@ -391,6 +422,9 @@ class TextFieldElement extends TemplateElement {
 
   /// Sıralı otomatik metinlerde ([rankedAutoFills]) kaçıncı öğe, 1'den.
   final int? rank;
+
+  /// Sosyal şablonda, kullanıcı albümde yazdıysa alınan metin (karar 41).
+  final AlbumSource? source;
 }
 
 /// İçindekiler: albümde başlığı yazılmış sayfaları sırayla, sayfa numarasıyla

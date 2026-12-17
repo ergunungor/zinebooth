@@ -11,54 +11,106 @@ import '../../core/design_system/tokens/app_spacing.dart';
 import '../../core/domain/issue/issue.dart';
 import '../../core/pdf/booklet_order.dart';
 import '../../l10n/app_localizations.dart';
-import 'issue_pdf_export.dart';
 
-/// Paylaş butonunun akışı (karar 30, 3A): önce PDF türü seçilir; kitapçıkta paylaşım
-/// sayfasından önce baskı rehberi gösterilir. Vazgeçilirse null.
-abstract final class SharePdfSheet {
-  static Future<PdfKind?> show(BuildContext context, Issue issue) async {
+/// Paylaşımın türü: sosyal çıktı (karar 41) ya da PDF (karar 30).
+enum ShareChoice { story, post, carousel, pdfReading, pdfBooklet }
+
+/// Paylaş butonunun akışı: önce ne paylaşılacağı seçilir; kitapçıkta paylaşım
+/// sayfasından önce baskı rehberi gösterilir (karar 30, 3A). Vazgeçilirse null.
+/// Temanın story ya da gönderi şablonu yoksa o seçenek görünmez.
+abstract final class ShareSheet {
+  static Future<ShareChoice?> show(
+    BuildContext context,
+    Issue issue, {
+    required bool hasStory,
+    required bool hasPost,
+  }) async {
     final l10n = AppLocalizations.of(context);
-    final kind = await AppSheet.show<PdfKind>(
+    final choice = await AppSheet.show<ShareChoice>(
       context,
-      title: l10n.albumSharePdf,
-      builder: (context) => const _KindChooser(),
+      title: l10n.shareTitle,
+      builder: (context) => _Chooser(hasStory: hasStory, hasPost: hasPost),
     );
-    if (kind != PdfKind.booklet || !context.mounted) return kind;
+    if (choice != ShareChoice.pdfBooklet || !context.mounted) return choice;
     final go = await AppSheet.show<bool>(
       context,
       title: l10n.printGuideTitle,
       builder: (context) => _PrintGuide(pageCount: issue.pages.length),
     );
-    return go == true ? PdfKind.booklet : null;
+    return go == true ? ShareChoice.pdfBooklet : null;
   }
 }
 
-class _KindChooser extends StatelessWidget {
-  const _KindChooser();
+class _Chooser extends StatelessWidget {
+  const _Chooser({required this.hasStory, required this.hasPost});
+
+  final bool hasStory;
+  final bool hasPost;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    void pick(PdfKind kind) {
+    void pick(ShareChoice choice) {
       AppHaptics.selection();
-      Navigator.of(context).pop(kind);
+      Navigator.of(context).pop(choice);
     }
 
+    Widget section(String title) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+      child: Semantics(
+        header: true,
+        child: Text(
+          title,
+          style: context.text.label.copyWith(
+            color: context.colors.textSecondary,
+          ),
+        ),
+      ),
+    );
+
+    const gap = SizedBox(height: AppSpacing.xs);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        section(l10n.shareSocialSection),
+        if (hasStory) ...[
+          _OptionRow(
+            icon: AppIcons.image,
+            title: l10n.shareStoryTitle,
+            body: l10n.shareStoryBody,
+            onPressed: () => pick(ShareChoice.story),
+          ),
+          gap,
+        ],
+        if (hasPost) ...[
+          _OptionRow(
+            icon: AppIcons.images,
+            title: l10n.sharePostTitle,
+            body: l10n.sharePostBody,
+            onPressed: () => pick(ShareChoice.post),
+          ),
+          gap,
+        ],
+        _OptionRow(
+          icon: AppIcons.issue,
+          title: l10n.shareCarouselTitle,
+          body: l10n.shareCarouselBody,
+          onPressed: () => pick(ShareChoice.carousel),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        section(l10n.sharePrintSection),
         _OptionRow(
           icon: AppIcons.pdf,
           title: l10n.pdfReadingTitle,
           body: l10n.pdfReadingBody,
-          onPressed: () => pick(PdfKind.reading),
+          onPressed: () => pick(ShareChoice.pdfReading),
         ),
-        const SizedBox(height: AppSpacing.xs),
+        gap,
         _OptionRow(
           icon: AppIcons.printer,
           title: l10n.pdfBookletTitle,
           body: l10n.pdfBookletBody,
-          onPressed: () => pick(PdfKind.booklet),
+          onPressed: () => pick(ShareChoice.pdfBooklet),
         ),
       ],
     );

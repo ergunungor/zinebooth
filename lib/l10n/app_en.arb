@@ -285,5 +285,21 @@
   "albumRestore": "Restore from backup",
   "albumRestoring": "Restoring backup…",
   "albumRestored": "{title} restored",
-  "albumRestoreFailed": "Couldn't open this file. Make sure it's a ZineBooth backup."
+  "albumRestoreFailed": "Couldn't open this file. Make sure it's a ZineBooth backup.",
+  "shareTitle": "Share",
+  "shareSocialSection": "Social media",
+  "sharePrintSection": "Print",
+  "shareStoryTitle": "Story",
+  "shareStoryBody": "Vertical images for Instagram and TikTok",
+  "sharePostTitle": "Post",
+  "sharePostBody": "4:5 images for your feed",
+  "shareCarouselTitle": "Carousel post",
+  "shareCarouselBody": "An open spread, then each page. If Instagram doesn't take them all, save to Photos and pick them there.",
+  "socialHint": "Tap to edit. Changes apply to this image only; your album stays the same.",
+  "socialEditHint": "Tap to edit",
+  "socialShareOne": "Share this",
+  "socialShareAll": "All ({count})",
+  "socialPreparing": "Preparing…",
+  "socialFailed": "Couldn't prepare the image. Try again.",
+  "pageShareImage": "Share as image"
 }

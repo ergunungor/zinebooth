@@ -105,6 +105,7 @@ void main() {
 
   test('Albüm şablonları A5, pul tabakaları A4 (karar 33)', () {
     for (final t in catalog.all) {
+      if (t.kind == TemplateKind.social) continue;
       expect(
         t.format,
         t.family == 'sheet' ? CanvasFormat.a4 : CanvasFormat.a5,
@@ -112,6 +113,32 @@ void main() {
       );
     }
   });
+
+  test(
+    'Sosyal şablonlar story ya da gönderi; kaynakları albümde var (karar 41)',
+    () {
+      final year = catalog.theme('year')!;
+      expect(year.socials, isNotEmpty);
+      for (final id in year.socials) {
+        final t = catalog[id]!;
+        expect(t.kind, TemplateKind.social, reason: id);
+        expect([CanvasFormat.story, CanvasFormat.post], contains(t.format));
+        for (final e in t.elements) {
+          final source = switch (e) {
+            PhotoSlotElement() => e.source,
+            TextFieldElement() => e.source,
+            _ => null,
+          };
+          if (source == null) continue;
+          expect(
+            year.pages,
+            contains(source.templateId),
+            reason: '$id/${e.id}',
+          );
+        }
+      }
+    },
+  );
 
   test('Pul tabakasında pullar düz, kesim çizgili ve birbirine değmez', () {
     for (final id in ['sheet_small', 'sheet_medium', 'sheet_large']) {

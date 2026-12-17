@@ -54,7 +54,17 @@
     "sheet_small.json",
     "sheet_medium.json",
     "sheet_large.json",
-    "booth_sheet.json"
+    "booth_sheet.json",
+    "year_story_open.json",
+    "year_story_numbers.json",
+    "year_story_month.json",
+    "year_story_places.json",
+    "year_story_top6.json",
+    "year_story_photo.json",
+    "year_post_open.json",
+    "year_post_numbers.json",
+    "year_post_top6.json",
+    "year_post_photo.json"
   ],
   "themes": [
     "theme_airmail.json",

@@ -183,7 +183,8 @@ class IssueStore {
   /// eklenen ama henüz yerleşmemiş bir fotoğraf silinmesin).
   Future<Issue> removeUnusedPhotos(Issue issue) async {
     final used = {
-      for (final page in issue.pages)
+      // Sosyal sayfalar da albümün fotoğraflarını kullanır (karar 41).
+      for (final page in [...issue.pages, ...issue.socials])
         for (final fill in page.photos.values) fill.photoId,
     };
     final kept = {

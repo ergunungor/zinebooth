@@ -1,0 +1,322 @@
+{
+  "id": "year_post_numbers",
+  "name": {
+    "tr": "Yılımız · Rakamlar",
+    "en": "Our year · Numbers"
+  },
+  "kind": "social",
+  "format": "post",
+  "family": "year_post_numbers",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowRed",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 54,
+        "y": -15
+      },
+      "radius": 95,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 135
+      },
+      "stops": [
+        {
+          "color": "blush",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "flare",
+          "opacity": 1,
+          "at": 0.16
+        },
+        {
+          "color": "ember",
+          "opacity": 0.95,
+          "at": 0.3
+        },
+        {
+          "color": "glow",
+          "opacity": 0.55,
+          "at": 0.4
+        },
+        {
+          "color": "flare",
+          "opacity": 0.85,
+          "at": 0.5
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.45,
+          "at": 0.6
+        },
+        {
+          "color": "flare",
+          "opacity": 0.55,
+          "at": 0.7
+        },
+        {
+          "color": "glow",
+          "opacity": 0.25,
+          "at": 0.82
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 26,
+        "y": 10,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 28,
+        "y": 12.1,
+        "w": 52,
+        "h": 2.6
+      },
+      "autoFill": "issueTitle"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrKicker",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 22,
+        "w": 96,
+        "h": 4
+      },
+      "defaultText": {
+        "tr": "Rakamlarla yılımız",
+        "en": "Our year in numbers"
+      },
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "source": "year_numbers.title"
+    },
+    {
+      "id": "photos",
+      "type": "text",
+      "style": "yrStatS",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 38,
+        "w": 48,
+        "h": 12
+      },
+      "autoFill": "photoCount"
+    },
+    {
+      "id": "photosLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 51,
+        "w": 48,
+        "h": 3.5
+      },
+      "defaultText": {
+        "tr": "fotoğraf",
+        "en": "photos"
+      },
+      "when": {
+        "filled": "photos"
+      }
+    },
+    {
+      "id": "days",
+      "type": "text",
+      "style": "yrStatS",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 54,
+        "y": 38,
+        "w": 48,
+        "h": 12
+      },
+      "autoFill": "dayCount"
+    },
+    {
+      "id": "daysLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 54,
+        "y": 51,
+        "w": 48,
+        "h": 3.5
+      },
+      "defaultText": {
+        "tr": "gün",
+        "en": "days"
+      },
+      "when": {
+        "filled": "days"
+      }
+    },
+    {
+      "id": "cities",
+      "type": "text",
+      "style": "yrStatSRed",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 64,
+        "w": 48,
+        "h": 12
+      },
+      "autoFill": "cityCount"
+    },
+    {
+      "id": "citiesLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 77,
+        "w": 48,
+        "h": 3.5
+      },
+      "defaultText": {
+        "tr": "şehir",
+        "en": "cities"
+      },
+      "when": {
+        "filled": "cities"
+      }
+    },
+    {
+      "id": "km",
+      "type": "text",
+      "style": "yrStatSRed",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 54,
+        "y": 64,
+        "w": 48,
+        "h": 12
+      },
+      "autoFill": "distanceKm"
+    },
+    {
+      "id": "kmLabel",
+      "type": "text",
+      "style": "yrStatLabel",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 54,
+        "y": 77,
+        "w": 48,
+        "h": 3.5
+      },
+      "defaultText": {
+        "tr": "kilometre",
+        "en": "kilometres"
+      },
+      "when": {
+        "filled": "km"
+      }
+    },
+    {
+      "id": "rule",
+      "type": "rule",
+      "color": "fog",
+      "weightPt": 0.4,
+      "box": {
+        "x": 20,
+        "y": 91,
+        "w": 68,
+        "h": 0
+      }
+    },
+    {
+      "id": "dayKicker",
+      "type": "text",
+      "style": "yrSub",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 97,
+        "w": 96,
+        "h": 3.6
+      },
+      "defaultText": {
+        "tr": "En çok fotoğraf çektiğimiz gün",
+        "en": "The day we took the most photos"
+      },
+      "placeholder": {
+        "tr": "Alt başlık",
+        "en": "Subtitle"
+      },
+      "source": "year_numbers.dayKicker"
+    },
+    {
+      "id": "busiest",
+      "type": "text",
+      "style": "yrCaption",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 103,
+        "w": 96,
+        "h": 8
+      },
+      "autoFill": "busiestDay"
+    },
+    {
+      "id": "busiestCount",
+      "type": "text",
+      "style": "yrSub",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 112,
+        "w": 96,
+        "h": 4
+      },
+      "autoFill": "busiestDayCountLine"
+    }
+  ]
+}

@@ -830,5 +830,74 @@
   "albumRestoreFailed": "Bu dosya açılamadı. ZineBooth yedeği olduğundan emin ol.",
   "@albumRestoreFailed": {
     "description": "Yedek dosyası okunamadı."
+  },
+  "shareTitle": "Paylaş",
+  "@shareTitle": {
+    "description": "Albümün paylaş menüsünün başlığı."
+  },
+  "shareSocialSection": "Sosyal medya",
+  "@shareSocialSection": {
+    "description": "Paylaş menüsünde bölüm başlığı."
+  },
+  "sharePrintSection": "Baskı",
+  "@sharePrintSection": {
+    "description": "Paylaş menüsünde bölüm başlığı."
+  },
+  "shareStoryTitle": "Story",
+  "@shareStoryTitle": {
+    "description": "Dikey 9:16 sosyal görsel."
+  },
+  "shareStoryBody": "Instagram ve TikTok için dikey görseller",
+  "@shareStoryBody": {
+    "description": "Story seçeneğinin açıklaması."
+  },
+  "sharePostTitle": "Gönderi",
+  "@sharePostTitle": {
+    "description": "4:5 sosyal görsel."
+  },
+  "sharePostBody": "Akış için 4:5 görseller",
+  "@sharePostBody": {
+    "description": "Gönderi seçeneğinin açıklaması."
+  },
+  "shareCarouselTitle": "Kaydırmalı gönderi",
+  "@shareCarouselTitle": {
+    "description": "Albüm sayfalarından çok görselli gönderi."
+  },
+  "shareCarouselBody": "Açık dergi, sonra sayfalar tek tek. Instagram hepsini almazsa Fotoğraflar'a kaydedip oradan seç.",
+  "@shareCarouselBody": {
+    "description": "Kaydırmalı gönderinin açıklaması ve ipucu."
+  },
+  "socialHint": "Düzenlemek için dokun. Değişiklik yalnızca bu görsele uygulanır, albüm değişmez.",
+  "@socialHint": {
+    "description": "Sosyal ekranının açıklaması."
+  },
+  "socialEditHint": "Düzenlemek için dokun",
+  "@socialEditHint": {
+    "description": "Sosyal önizlemenin VoiceOver ipucu."
+  },
+  "socialShareOne": "Bunu paylaş",
+  "@socialShareOne": {
+    "description": "Gösterilen sosyal görseli paylaşır."
+  },
+  "socialShareAll": "Hepsi ({count})",
+  "@socialShareAll": {
+    "description": "Bütün sosyal görselleri paylaşır.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "socialPreparing": "Hazırlanıyor…",
+  "@socialPreparing": {
+    "description": "Sosyal görseller hazırlanırken buton metni."
+  },
+  "socialFailed": "Görsel hazırlanamadı. Tekrar dene.",
+  "@socialFailed": {
+    "description": "Sosyal görsel yazılamadı."
+  },
+  "pageShareImage": "Görsel olarak paylaş",
+  "@pageShareImage": {
+    "description": "Sayfa menüsünde tek sayfayı PNG olarak paylaşır."
   }
 }

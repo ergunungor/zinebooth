@@ -1411,6 +1411,102 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu dosya açılamadı. ZineBooth yedeği olduğundan emin ol.'**
   String get albumRestoreFailed;
+
+  /// Albümün paylaş menüsünün başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaş'**
+  String get shareTitle;
+
+  /// Paylaş menüsünde bölüm başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sosyal medya'**
+  String get shareSocialSection;
+
+  /// Paylaş menüsünde bölüm başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baskı'**
+  String get sharePrintSection;
+
+  /// Dikey 9:16 sosyal görsel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Story'**
+  String get shareStoryTitle;
+
+  /// Story seçeneğinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Instagram ve TikTok için dikey görseller'**
+  String get shareStoryBody;
+
+  /// 4:5 sosyal görsel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderi'**
+  String get sharePostTitle;
+
+  /// Gönderi seçeneğinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akış için 4:5 görseller'**
+  String get sharePostBody;
+
+  /// Albüm sayfalarından çok görselli gönderi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydırmalı gönderi'**
+  String get shareCarouselTitle;
+
+  /// Kaydırmalı gönderinin açıklaması ve ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık dergi, sonra sayfalar tek tek. Instagram hepsini almazsa Fotoğraflar\'a kaydedip oradan seç.'**
+  String get shareCarouselBody;
+
+  /// Sosyal ekranının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenlemek için dokun. Değişiklik yalnızca bu görsele uygulanır, albüm değişmez.'**
+  String get socialHint;
+
+  /// Sosyal önizlemenin VoiceOver ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenlemek için dokun'**
+  String get socialEditHint;
+
+  /// Gösterilen sosyal görseli paylaşır.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu paylaş'**
+  String get socialShareOne;
+
+  /// Bütün sosyal görselleri paylaşır.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi ({count})'**
+  String socialShareAll(int count);
+
+  /// Sosyal görseller hazırlanırken buton metni.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlanıyor…'**
+  String get socialPreparing;
+
+  /// Sosyal görsel yazılamadı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görsel hazırlanamadı. Tekrar dene.'**
+  String get socialFailed;
+
+  /// Sayfa menüsünde tek sayfayı PNG olarak paylaşır.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görsel olarak paylaş'**
+  String get pageShareImage;
 }
 
 class _AppLocalizationsDelegate

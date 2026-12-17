@@ -1,0 +1,156 @@
+{
+  "id": "year_story_photo",
+  "name": {
+    "tr": "Yılımız · Yılın fotoğrafı",
+    "en": "Our year · Photo of the year"
+  },
+  "kind": "social",
+  "format": "story",
+  "family": "year_story_photo",
+  "background": "night",
+  "elements": [
+    {
+      "id": "photo",
+      "type": "photo",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 192
+      },
+      "source": "year_photo.photo"
+    },
+    {
+      "id": "scrimTop",
+      "type": "gradient",
+      "from": "top",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 42
+      },
+      "stops": [
+        {
+          "color": "night",
+          "opacity": 0.55,
+          "at": 0
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "scrimBottom",
+      "type": "gradient",
+      "from": "bottom",
+      "box": {
+        "x": 0,
+        "y": 96,
+        "w": 108,
+        "h": 96
+      },
+      "stops": [
+        {
+          "color": "night",
+          "opacity": 0.92,
+          "at": 0
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "tagBox",
+      "type": "box",
+      "stroke": "card",
+      "strokePt": 0.6,
+      "box": {
+        "x": 23,
+        "y": 25,
+        "w": 56,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "tag",
+      "type": "text",
+      "style": "yrTag",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 25,
+        "y": 27.1,
+        "w": 52,
+        "h": 2.6
+      },
+      "autoFill": "issueTitle"
+    },
+    {
+      "id": "kicker",
+      "type": "text",
+      "style": "yrKicker",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 128,
+        "w": 90,
+        "h": 4
+      },
+      "defaultText": {
+        "tr": "Yılın fotoğrafı",
+        "en": "Photo of the year"
+      },
+      "placeholder": {
+        "tr": "Alt başlık",
+        "en": "Subtitle"
+      },
+      "source": "year_photo.kicker"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "style": "yrTitle",
+      "align": "center",
+      "maxLines": 1,
+      "box": {
+        "x": 6,
+        "y": 134,
+        "w": 90,
+        "h": 9
+      },
+      "autoFill": "photoDayMonth",
+      "photo": "photo",
+      "placeholder": {
+        "tr": "Başlık",
+        "en": "Title"
+      },
+      "source": "year_photo.title"
+    },
+    {
+      "id": "quote",
+      "type": "text",
+      "style": "yrQuote",
+      "align": "center",
+      "maxLines": 2,
+      "box": {
+        "x": 8,
+        "y": 146,
+        "w": 86,
+        "h": 11.5
+      },
+      "placeholder": {
+        "tr": "Bu fotoğraf neden?",
+        "en": "Why this photo?"
+      },
+      "source": "year_photo.quote"
+    }
+  ]
+}

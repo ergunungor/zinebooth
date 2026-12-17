@@ -67,11 +67,11 @@ Sosyal şablonlar aynı şablon modelini ve aynı çizim motorunu kullanır; ç�
 
 | Biçim | Oran | Piksel | Güvenli alan (birim) |
 |---|---|---|---|
-| Story / Reels / TikTok | 9:16 | 1080 × 1920 | üst 25, alt 34, yanlar 6 |
+| Story / Reels / TikTok | 9:16 | 1080 × 1920 | üst 25, alt 34, sol 6, sağ 12 |
 | Gönderi | 4:5 | 1080 × 1350 | her kenar 6 |
 | Kare | 1:1 | 1080 × 1080 | her kenar 6 |
 
-**Varsayım:** Piksel ölçüleri ve güvenli alanlar (Instagram ve TikTok arayüzünün kapattığı bölgeler) sosyal şablonlara başlamadan önce güncel kaynaklardan doğrulanır.
+Güvenli alanlar 2026-12-17'de doğrulandı: Instagram story üst ve altta ~250 px, TikTok üst 108, alt 320, sol 60, sağ 120 px (beğeni ve yorum düğmeleri) ister. Story değerleri ikisini birden karşılar. Resmî piksel şablonu yayımlanmadığı için değerler arayüz değiştikçe gözden geçirilir.
 
 ---
 

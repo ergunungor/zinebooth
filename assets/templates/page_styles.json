@@ -431,6 +431,22 @@
       "tracking": -0.02,
       "lineHeight": 1.0
     },
+    "yrStatS": {
+      "font": "archivoWide",
+      "sizePt": 32,
+      "color": "card",
+      "weight": 900,
+      "tracking": -0.02,
+      "lineHeight": 1.0
+    },
+    "yrStatSRed": {
+      "font": "archivoWide",
+      "sizePt": 32,
+      "color": "flare",
+      "weight": 900,
+      "tracking": -0.02,
+      "lineHeight": 1.0
+    },
     "yrStatLabel": {
       "font": "figtree",
       "sizePt": 7.5,
