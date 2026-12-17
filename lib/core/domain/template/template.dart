@@ -242,6 +242,9 @@ sealed class TemplateElement {
           when: when,
           style: r.optEnum('style', BoothStyle.values, BoothStyle.classic),
           cut: r.optBool('cut', false),
+          frames: r.has('frames')
+              ? r.number('frames').round()
+              : BoothElement.frameCount,
         );
       case 'postmark':
         return PostmarkElement(id: id, box: box, when: when);
@@ -541,9 +544,21 @@ class BoothElement extends TemplateElement {
     super.when,
     this.style = BoothStyle.classic,
     this.cut = false,
+    this.frames = frameCount,
   });
 
+  /// En çok kare sayısı; tabakadaki şeritler hep bu kadardır.
   static const int frameCount = 4;
+
+  /// Şeritteki kare sayısı (1–4); kısa şerit aynı genişlikte, daha kısadır (karar 42).
+  final int frames;
+
+  /// [frames] karelik şeridin yüksekliği (mm), [width] genişliğinde. 4 karelik
+  /// şeridin oranı 44:172; her eksik kare bir kare adımı (kare + aralık) kısaltır.
+  static double heightFor(double width, int frames) {
+    final s = width / 33;
+    return width * 172 / 44 - (frameCount - frames) * 29.5 * s;
+  }
 
   /// Şablondaki varsayılan stil; kullanıcı şerit şerit değiştirebilir.
   final BoothStyle style;
@@ -553,9 +568,7 @@ class BoothElement extends TemplateElement {
 
   /// [i]. karenin fotoğraf anahtarı (1'den başlar).
   String frameKey(int i) => '$id.$i';
-  List<String> get frameKeys => [
-    for (var i = 1; i <= frameCount; i++) frameKey(i),
-  ];
+  List<String> get frameKeys => [for (var i = 1; i <= frames; i++) frameKey(i)];
 
   String get captionKey => '$id.caption';
   String get numberKey => '$id.number';
@@ -572,8 +585,10 @@ class BoothElement extends TemplateElement {
   String get monthShortKey => '$id.monthShort';
   String get yearKey => '$id.year';
 
+  /// Bilet stilinin etiketi ("Kabin · 3 poz"), kare sayısına göre.
+  String get ticketKey => '$id.ticket';
+
   /// Sayfadaki bütün şeritlerin ortak baskı yazıları.
-  static const String ticketLabelKey = 'booth.ticketLabel';
   static const String mastheadKey = 'booth.masthead';
 
   /// Çizilecek stil: sayfadaki seçim (`IssuePage.boothStyles`), yoksa şablondaki.

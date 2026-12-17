@@ -22,12 +22,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonClose => 'Close';
 
   @override
-  String get devPhotoProbe => 'Photo probe';
-
-  @override
-  String get devGallery => 'Design system';
-
-  @override
   String pageSeason(String season, String year) {
     String _temp0 = intl.Intl.selectLogic(season, {
       'winter': 'Winter',
@@ -103,9 +97,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String pageStampNumber(String number) {
     return 'No. $number';
   }
-
-  @override
-  String get devTemplatePreview => 'Template preview';
 
   @override
   String get commonCancel => 'Cancel';
@@ -493,10 +484,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stampStylesBody =>
-      'Make stamp sheets from your photos to print on sticker paper. The default type sets the stamps in new albums and sheets.';
-
-  @override
-  String get stampStylesDefault => 'Default';
+      'Make stamp sheets from your photos to print on sticker paper.';
 
   @override
   String get stampPreviewCaption => 'Sunset';
@@ -581,9 +569,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sheetDefaultStyle => 'Default stamp type';
-
-  @override
   String get sheetEditHint => 'Tap or press and hold a stamp to edit it.';
 
   @override
@@ -603,14 +588,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sheetCrop => 'Framing';
 
   @override
-  String get pageBoothTicket => 'Booth · 4 shots';
+  String pageBoothTicket(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shots',
+      one: '1 shot',
+    );
+    return 'Booth · $_temp0';
+  }
 
   @override
   String get pageBoothMasthead => 'Booth Gazette';
 
   @override
   String get boothStylesBody =>
-      'Turn your photos into four-frame photobooth strips to print on sticker paper, cut and stick. The default style sets the strips in new sheets.';
+      'Turn your photos into photobooth strips to print on sticker paper, cut and stick.';
 
   @override
   String get boothSheetsTitle => 'My strip sheets';
@@ -618,9 +611,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boothSheetsEmpty =>
       'Pick your photos; every four become a photobooth strip.';
-
-  @override
-  String get boothDefaultStyle => 'Default style';
 
   @override
   String get boothStyleTitle => 'Strip style';
@@ -917,4 +907,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pageShareImage => 'Share as image';
+
+  @override
+  String get stickerBoothFramesHint =>
+      'Pick 1–4 photos; the strip gets one frame per photo.';
+
+  @override
+  String get boardBackground => 'Background';
+
+  @override
+  String get boardShare => 'Share';
+
+  @override
+  String get customizeBoards => 'My pages';
+
+  @override
+  String get customizeBoardsBody =>
+      'Make a story- or post-sized page; place stamps and strips anywhere, then share.';
+
+  @override
+  String get boardsBody =>
+      'Pick a background, add stamps and strips; drag, rotate and resize them. Share it as a story or post when you\'re done.';
+
+  @override
+  String get boardNew => 'New page';
+
+  @override
+  String get boardsEmpty => 'No pages yet.';
+
+  @override
+  String get boardDelete => 'Delete page';
+
+  @override
+  String boardMeta(String format, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'empty',
+    );
+    return '$format · $_temp0';
+  }
+
+  @override
+  String get boardStory => 'Story';
+
+  @override
+  String get boardPost => 'Post';
+
+  @override
+  String boardDefaultName(int number) {
+    return 'Page $number';
+  }
+
+  @override
+  String get boardNameHint => 'e.g. Weekend in Lisbon';
+
+  @override
+  String get boardFormat => 'Size';
+
+  @override
+  String get boardCreate => 'Create';
+
+  @override
+  String get stampSingle => 'Make a single stamp';
+
+  @override
+  String get stampSingleBody => 'One stamp, to share as a story or post.';
+
+  @override
+  String get boothSingle => 'Make a single strip';
+
+  @override
+  String get boothSingleBody =>
+      'One strip of 1–4 frames, to share as a story or post.';
 }

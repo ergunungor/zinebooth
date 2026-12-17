@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
@@ -12,14 +11,12 @@ import '../../core/design_system/foundations/app_icons.dart';
 import '../../core/design_system/foundations/app_pressable.dart';
 import '../../core/design_system/foundations/clamped_text_scale.dart';
 import '../../core/design_system/foundations/context_extensions.dart';
-import '../../core/design_system/gallery/design_system_gallery.dart';
 import '../../core/design_system/tokens/app_spacing.dart';
 import '../../core/domain/issue/issue.dart';
 import '../../l10n/app_localizations.dart';
 import '../album/album_screen.dart';
+import '../album/page_editor_screen.dart';
 import 'album_backup_actions.dart';
-import '../dev/photo_probe_screen.dart';
-import '../dev/template_preview_screen.dart';
 import '../shared/album_cover.dart';
 import '../shared/issue_page_view.dart';
 
@@ -42,13 +39,6 @@ class AlbumsScreen extends StatelessWidget {
               const _EmptyState()
             else
               _AlbumList(issues: issues, failures: library.failures.length),
-            // Geliştirme ekranları yalnızca debug sürümünde.
-            if (kDebugMode)
-              const Positioned(
-                top: AppSpacing.xs,
-                right: AppSpacing.xs,
-                child: _DevButtons(),
-              ),
           ],
         ),
       ),
@@ -355,40 +345,14 @@ class _AlbumCard extends StatelessWidget {
   }
 }
 
-class _DevButtons extends StatelessWidget {
-  const _DevButtons();
-
-  void _push(BuildContext context, Widget screen) =>
-      Navigator.of(context)
-          .push(MaterialPageRoute<void>(builder: (_) => screen));
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Row(
-      children: [
-        AppIconButton.plain(
-          icon: AppIcons.camera,
-          semanticLabel: l10n.devPhotoProbe,
-          onPressed: () => _push(context, const PhotoProbeScreen()),
-        ),
-        AppIconButton.plain(
-          icon: AppIcons.issue,
-          semanticLabel: l10n.devTemplatePreview,
-          onPressed: () => _push(context, const TemplatePreviewScreen()),
-        ),
-        AppIconButton.plain(
-          icon: AppIcons.info,
-          semanticLabel: l10n.devGallery,
-          onPressed: () => _push(context, const DesignSystemGallery()),
-        ),
-      ],
-    );
-  }
-}
-
 /// Yedekten açar; açılan albümü gösterir.
 Future<void> _restore(BuildContext context) async {
   final issue = await pickAndRestore(context);
-  if (issue != null && context.mounted) AlbumScreen.open(context, issue.id);
+  if (issue == null || !context.mounted) return;
+  // Serbest sayfa yedeği düzenleyicide açılır (karar 42).
+  if (issue.kind == IssueKind.board) {
+    await PageEditorScreen.open(context, issue.id, 0);
+  } else {
+    await AlbumScreen.open(context, issue.id);
+  }
 }

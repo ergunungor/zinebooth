@@ -16,14 +16,6 @@
   "@commonClose": {
     "description": "Sheet'in kapat ikonu ve scrim'in VoiceOver etiketi."
   },
-  "devPhotoProbe": "Fotoğraf denemesi",
-  "@devPhotoProbe": {
-    "description": "Yalnızca geliştirme sürümünde görünen fotoğraf metadata deneme ekranı."
-  },
-  "devGallery": "Tasarım sistemi",
-  "@devGallery": {
-    "description": "Yalnızca geliştirme sürümünde görünen galeri ekranının adı."
-  },
   "pageSeason": "{season, select, winter{Kış} spring{İlkbahar} summer{Yaz} autumn{Sonbahar} other{}} {year}",
   "@pageSeason": {
     "description": "Mevsim temasının kapağında albümün mevsimi ve yılı. Örn. \"Kış 2026\".",
@@ -109,10 +101,6 @@
         "example": "024"
       }
     }
-  },
-  "devTemplatePreview": "Şablon önizleme",
-  "@devTemplatePreview": {
-    "description": "Yalnızca geliştirme sürümünde görünen şablon önizleme ekranının adı."
   },
   "commonCancel": "Vazgeç",
   "@commonCancel": {
@@ -549,8 +537,7 @@
       }
     }
   },
-  "stampStylesBody": "Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap. Varsayılan tip, yeni albüm ve tabakaların pullarını belirler.",
-  "stampStylesDefault": "Varsayılan",
+  "stampStylesBody": "Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap.",
   "stampPreviewCaption": "Moda",
   "stampPreviewCity": "İstanbul",
   "cropRemove": "Kaldır",
@@ -571,7 +558,6 @@
   "sheetDeleteBody": "“{title}” silinecek. Galerindeki fotoğraflar etkilenmez. Bu işlem geri alınamaz.",
   "sheetPrintHint": "Çıkartma kâğıdına %100 ölçekle bas, kesik çizgilerden kes.",
   "sheetDefaultName": "Pul tabakası {number}",
-  "sheetDefaultStyle": "Varsayılan pul tipi",
   "@sheetMeta": {
     "placeholders": {
       "count": {
@@ -622,18 +608,21 @@
     }
   },
   "sheetCrop": "Kadraj",
-  "pageBoothTicket": "Kabin · 4 poz",
+  "pageBoothTicket": "Kabin · {count} poz",
   "pageBoothMasthead": "Kabin Postası",
   "@pageBoothTicket": {
-    "description": "Baskı: bilet stili photobooth şeridinin koçan etiketi."
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "@pageBoothMasthead": {
     "description": "Baskı: gazete stili photobooth şeridinin manşeti."
   },
-  "boothStylesBody": "Fotoğraflarından dört karelik photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır. Varsayılan stil, yeni tabakaların şeritlerini belirler.",
+  "boothStylesBody": "Fotoğraflarından photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır.",
   "boothSheetsTitle": "Şerit tabakalarım",
   "boothSheetsEmpty": "Fotoğraflarını seç; her dördü bir photobooth şeridi olsun.",
-  "boothDefaultStyle": "Varsayılan stil",
   "boothStyleTitle": "Şerit stili",
   "boothStyleClassic": "Klasik",
   "boothStyleBooth": "Kabin",
@@ -899,5 +888,42 @@
   "pageShareImage": "Görsel olarak paylaş",
   "@pageShareImage": {
     "description": "Sayfa menüsünde tek sayfayı PNG olarak paylaşır."
+  },
+  "stickerBoothFramesHint": "1–4 fotoğraf seç; şerit seçtiğin kadar kare olur.",
+  "boardBackground": "Arka plan",
+  "boardShare": "Paylaş",
+  "customizeBoards": "Sayfalarım",
+  "customizeBoardsBody": "Story ya da gönderi boyutunda sayfa yap; pulları ve şeritleri istediğin yere koy, paylaş.",
+  "boardsBody": "Arka planını seç, pul ve şerit ekle; sürükle, döndür, boyutunu değiştir. Bitince story ya da gönderi olarak paylaş.",
+  "boardNew": "Yeni sayfa",
+  "boardsEmpty": "Henüz sayfa yok.",
+  "boardDelete": "Sayfayı sil",
+  "boardMeta": "{format} · {count, plural, =0{boş} other{{count} öğe}}",
+  "boardStory": "Story",
+  "boardPost": "Gönderi",
+  "boardDefaultName": "Sayfa {number}",
+  "boardNameHint": "Örn. Kapadokya hafta sonu",
+  "boardFormat": "Boyut",
+  "boardCreate": "Oluştur",
+  "stampSingle": "Tek pul yap",
+  "stampSingleBody": "Tek bir pul, story ya da gönderi olarak paylaşmak için.",
+  "boothSingle": "Tek şerit yap",
+  "boothSingleBody": "1–4 karelik tek bir şerit, story ya da gönderi olarak paylaşmak için.",
+  "@boardMeta": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@boardDefaultName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   }
 }

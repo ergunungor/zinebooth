@@ -4,8 +4,6 @@
   "commonLoading": "Loading",
   "commonClear": "Clear",
   "commonClose": "Close",
-  "devPhotoProbe": "Photo probe",
-  "devGallery": "Design system",
   "pageSeason": "{season, select, winter{Winter} spring{Spring} summer{Summer} autumn{Autumn} other{}} {year}",
   "pagePhotoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
   "pageCityCount": "{count, plural, =1{1 city} other{{count} cities}}",
@@ -14,7 +12,6 @@
   "pageCoverSummaryPhotos": "In this issue: {photos, plural, =1{1 photo} other{{photos} photos}}.",
   "pageAppCredit": "Made with {app}",
   "pageStampNumber": "No. {number}",
-  "devTemplatePreview": "Template preview",
   "commonCancel": "Cancel",
   "commonOptions": "Options",
   "newIssueNameLabel": "Album name",
@@ -132,8 +129,7 @@
       }
     }
   },
-  "stampStylesBody": "Make stamp sheets from your photos to print on sticker paper. The default type sets the stamps in new albums and sheets.",
-  "stampStylesDefault": "Default",
+  "stampStylesBody": "Make stamp sheets from your photos to print on sticker paper.",
   "stampPreviewCaption": "Sunset",
   "stampPreviewCity": "Lisbon",
   "cropRemove": "Remove",
@@ -154,7 +150,6 @@
   "sheetDeleteBody": "“{title}” will be deleted. Photos in your library aren't affected. This can't be undone.",
   "sheetPrintHint": "Print on sticker paper at 100% scale and cut along the dashed lines.",
   "sheetDefaultName": "Stamp sheet {number}",
-  "sheetDefaultStyle": "Default stamp type",
   "@sheetMeta": {
     "placeholders": {
       "count": {
@@ -205,7 +200,7 @@
     }
   },
   "sheetCrop": "Framing",
-  "pageBoothTicket": "Booth · 4 shots",
+  "pageBoothTicket": "Booth · {count, plural, =1{1 shot} other{{count} shots}}",
   "pageBoothMasthead": "Booth Gazette",
   "@pageBoothTicket": {
     "description": "Baskı: bilet stili photobooth şeridinin koçan etiketi."
@@ -213,10 +208,9 @@
   "@pageBoothMasthead": {
     "description": "Baskı: gazete stili photobooth şeridinin manşeti."
   },
-  "boothStylesBody": "Turn your photos into four-frame photobooth strips to print on sticker paper, cut and stick. The default style sets the strips in new sheets.",
+  "boothStylesBody": "Turn your photos into photobooth strips to print on sticker paper, cut and stick.",
   "boothSheetsTitle": "My strip sheets",
   "boothSheetsEmpty": "Pick your photos; every four become a photobooth strip.",
-  "boothDefaultStyle": "Default style",
   "boothStyleTitle": "Strip style",
   "boothStyleClassic": "Classic",
   "boothStyleBooth": "Booth",
@@ -301,5 +295,25 @@
   "socialShareAll": "All ({count})",
   "socialPreparing": "Preparing…",
   "socialFailed": "Couldn't prepare the image. Try again.",
-  "pageShareImage": "Share as image"
+  "pageShareImage": "Share as image",
+  "stickerBoothFramesHint": "Pick 1–4 photos; the strip gets one frame per photo.",
+  "boardBackground": "Background",
+  "boardShare": "Share",
+  "customizeBoards": "My pages",
+  "customizeBoardsBody": "Make a story- or post-sized page; place stamps and strips anywhere, then share.",
+  "boardsBody": "Pick a background, add stamps and strips; drag, rotate and resize them. Share it as a story or post when you're done.",
+  "boardNew": "New page",
+  "boardsEmpty": "No pages yet.",
+  "boardDelete": "Delete page",
+  "boardMeta": "{format} · {count, plural, =0{empty} =1{1 item} other{{count} items}}",
+  "boardStory": "Story",
+  "boardPost": "Post",
+  "boardDefaultName": "Page {number}",
+  "boardNameHint": "e.g. Weekend in Lisbon",
+  "boardFormat": "Size",
+  "boardCreate": "Create",
+  "stampSingle": "Make a single stamp",
+  "stampSingleBody": "One stamp, to share as a story or post.",
+  "boothSingle": "Make a single strip",
+  "boothSingleBody": "One strip of 1–4 frames, to share as a story or post."
 }

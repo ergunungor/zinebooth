@@ -69,6 +69,12 @@ class IssueLibrary extends ChangeNotifier {
       if (i.kind == IssueKind.boothSheet) i,
   ];
 
+  /// Serbest sosyal sayfalar (karar 42), son düzenlenen önce.
+  List<Issue> get boards => [
+    for (final i in _issues)
+      if (i.kind == IssueKind.board) i,
+  ];
+
   List<IssueLoadFailure> _failures = const [];
   List<IssueLoadFailure> get failures => _failures;
 
@@ -220,6 +226,56 @@ class IssueLibrary extends ChangeNotifier {
       pages[pageIndex] = page.copyWith(photos: photos);
     }
     update(sheet.copyWith(pages: pages));
+  }
+
+  /// Yeni serbest sayfa (karar 42): [backgroundId] arka plan şablonuyla tek boş
+  /// sayfa. [stickers] verilirse sayfa onlarla açılır (tek pul / tek şerit).
+  Future<Issue> createBoard({
+    required String title,
+    required String languageCode,
+    required String backgroundId,
+    List<PageSticker> stickers = const [],
+    Map<String, PhotoFill> photos = const {},
+    Map<String, PhotoAsset> assets = const {},
+    Map<String, String> stampStyles = const {},
+    Map<String, String> boothStyles = const {},
+  }) async {
+    final now = DateTime.now().toUtc();
+    final board = Issue(
+      id: LocalId.next(),
+      title: title.trim(),
+      number: boards.length + 1,
+      languageCode: languageCode,
+      createdAt: now,
+      updatedAt: now,
+      kind: IssueKind.board,
+      photos: assets,
+      pages: [
+        IssuePage(
+          id: LocalId.next(),
+          templateId: backgroundId,
+          stickers: stickers,
+          photos: photos,
+          stampStyles: stampStyles,
+          boothStyles: boothStyles,
+        ),
+      ],
+    );
+    await _store.save(board);
+    _issues = [board, ..._issues];
+    notifyListeners();
+    return board;
+  }
+
+  /// Serbest sayfanın arka planını değiştirir; nesneler ve yazılar korunur.
+  void setBoardBackground(String issueId, String backgroundId) {
+    final board = byId(issueId);
+    if (board == null || board.pages.isEmpty) return;
+    update(
+      board.copyWith(
+        pages: [board.pages.first.copyWith(templateId: backgroundId)],
+      ),
+    );
   }
 
   /// Photobooth şerit tabakası şablonu (karar 34).

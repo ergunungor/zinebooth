@@ -41,6 +41,7 @@ import '../../core/photos/focus_finder.dart';
 import '../../l10n/app_localizations.dart';
 import '../customize/booth_styles_screen.dart';
 import '../customize/stamp_styles_screen.dart';
+import '../boards/board_actions.dart';
 import '../shared/issue_page_view.dart';
 import 'photo_crop_screen.dart';
 
@@ -54,10 +55,14 @@ class PageEditorScreen extends StatefulWidget {
     required this.issueId,
     required this.initialPage,
     this.socialFormat,
+    this.addOnOpen,
   });
 
   final String issueId;
   final int initialPage;
+
+  /// Doluysa açılınca bu tür seçili "ekle" paneli gelir (yeni serbest sayfa, karar 42).
+  final StickerKind? addOnOpen;
 
   /// Doluysa albümün sayfaları yerine bu biçimdeki sosyal sayfalar düzenlenir
   /// (karar 41). Editör onları sayfa gibi görür; değişiklikler [Issue.socials]'a yazılır.
@@ -68,12 +73,14 @@ class PageEditorScreen extends StatefulWidget {
     String issueId,
     int page, {
     CanvasFormat? socialFormat,
+    StickerKind? addOnOpen,
   }) => Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) => PageEditorScreen(
         issueId: issueId,
         initialPage: page,
         socialFormat: socialFormat,
+        addOnOpen: addOnOpen,
       ),
     ),
   );
@@ -149,6 +156,16 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.addOnOpen case final kind?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _addSticker(widget.initialPage, kind: kind);
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _live.dispose();
     _pages.dispose();
@@ -196,7 +213,8 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
       crop: fill.crop,
       slot: rect,
       oval: oval,
-      removable: issue.isSheet,
+      // Tabakada fotoğraf pulla birlikte kalkar; serbest sayfada öğe ayrıca silinir.
+      removable: issue.isSheet && issue.kind != IssueKind.board,
     );
     switch (result) {
       case CropChanged(:final crop):
@@ -298,7 +316,10 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
 
   /// + tuşu: pul ya da şerit seçilir, fotoğrafları alınır, sayfanın ortasına
   /// orta boyda eklenir ve seçili gelir (karar 38).
-  Future<void> _addSticker(int index) async {
+  Future<void> _addSticker(
+    int index, {
+    StickerKind kind = StickerKind.stamp,
+  }) async {
     if (_importing) return;
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -306,13 +327,14 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
       context,
       title: l10n.stickerAddTitle,
       builder: (_) => _NewStickerForm(
+        kind: kind,
         stampStyle: _library.defaultStampStyle,
         boothStyle: _library.defaultBoothStyle,
       ),
     );
     if (choice == null || !mounted) return;
-    final kind = choice.kind;
-    final files = switch (kind) {
+    final chosen = choice.kind;
+    final files = switch (chosen) {
       StickerKind.stamp => [
         ?await _picker.pickImage(source: ImageSource.gallery),
       ],
@@ -343,15 +365,17 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
       final safe = template.format.safeArea;
       final sticker = PageSticker(
         id: id,
-        kind: kind,
+        kind: chosen,
         x: (safe.left + safe.right) / 2,
         y: (safe.top + safe.bottom) / 2,
         size: choice.size,
+        // Şerit, seçilen fotoğraf kadar kare olur (karar 42).
+        frames: fills.length.clamp(1, BoothElement.frameCount),
       );
-      // Pulun fotoğrafı öğe kimliğinde, şeridin kareleri `kimlik.1`…`kimlik.4`.
-      final keys = kind == StickerKind.stamp
+      // Pulun fotoğrafı öğe kimliğinde, şeridin kareleri `kimlik.1`…`kimlik.n`.
+      final keys = chosen == StickerKind.stamp
           ? [id]
-          : [for (var i = 1; i <= BoothElement.frameCount; i++) '$id.$i'];
+          : [for (var i = 1; i <= fills.length; i++) '$id.$i'];
       final pages = [...issue.pages];
       pages[index] = page.copyWith(
         stickers: [...page.stickers, sticker],
@@ -359,10 +383,10 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
           ...page.photos,
           for (final (i, fill) in fills.indexed) keys[i]: fill,
         },
-        stampStyles: kind == StickerKind.stamp
+        stampStyles: chosen == StickerKind.stamp
             ? {...page.stampStyles, id: choice.style}
             : null,
-        boothStyles: kind == StickerKind.booth
+        boothStyles: chosen == StickerKind.booth
             ? {...page.boothStyles, id: choice.style}
             : null,
       );
@@ -713,7 +737,9 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
     final index = _current.clamp(0, total - 1);
     final page = issue.pages[index];
     final template = _library.catalog[page.templateId];
+    final board = issue.kind == IssueKind.board;
     final hasOptions =
+        board ||
         _PageOptions.of(page, template).isNotEmpty ||
         (template?.elements.any((e) => e is StampElement) ?? false);
     // Alttaki sekme çubuğu da güvenli alan sayılır (RootShell).
@@ -738,11 +764,25 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
                         semanticLabel: l10n.commonBack,
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),
-                      // Sağdaki iki düğmeyle dengede dursun diye.
-                      const SizedBox(width: AppSpacing.touchTarget),
+                      // Sağdaki iki düğmeyle dengede dursun diye; serbest sayfada
+                      // burada paylaş durur.
+                      if (board)
+                        Builder(
+                          builder: (context) => AppIconButton.plain(
+                            icon: AppIcons.share,
+                            semanticLabel: l10n.boardShare,
+                            onPressed: () => BoardActions.share(context, issue),
+                          ),
+                        )
+                      else
+                        const SizedBox(width: AppSpacing.touchTarget),
                       Expanded(
                         child: Text(
-                          l10n.editorPageOf(index + 1, total),
+                          board
+                              ? issue.title
+                              : l10n.editorPageOf(index + 1, total),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
                           style: context.text.label.copyWith(
                             color: context.colors.textSecondary,
@@ -763,8 +803,13 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
                       if (hasOptions)
                         AppIconButton.plain(
                           icon: AppIcons.more,
-                          semanticLabel: l10n.editorPageSettings,
-                          onPressed: () => _settings(index),
+                          semanticLabel: board
+                              ? l10n.boardBackground
+                              : l10n.editorPageSettings,
+                          onPressed: board
+                              ? () =>
+                                    BoardActions.pickBackground(context, issue)
+                              : () => _settings(index),
                         )
                       else
                         const SizedBox(width: AppSpacing.touchTarget),
@@ -958,8 +1003,13 @@ typedef _NewSticker = ({StickerKind kind, String style, StickerSize size});
 /// + paneli: pul tabakası oluşturmadaki gibi tür, önizlemeli stil, boyut ve eğim
 /// seçilir; "Fotoğrafları seç" ile galeri açılır.
 class _NewStickerForm extends StatefulWidget {
-  const _NewStickerForm({required this.stampStyle, required this.boothStyle});
+  const _NewStickerForm({
+    required this.kind,
+    required this.stampStyle,
+    required this.boothStyle,
+  });
 
+  final StickerKind kind;
   final StampStyle stampStyle;
   final BoothStyle boothStyle;
 
@@ -968,7 +1018,7 @@ class _NewStickerForm extends StatefulWidget {
 }
 
 class _NewStickerFormState extends State<_NewStickerForm> {
-  StickerKind _kind = StickerKind.stamp;
+  late StickerKind _kind = widget.kind;
   late StampStyle _stamp = widget.stampStyle;
   late BoothStyle _booth = widget.boothStyle;
   StickerSize _size = StickerSize.medium;
@@ -1009,6 +1059,15 @@ class _NewStickerFormState extends State<_NewStickerForm> {
           selected: _size.index,
           onChanged: (i) => setState(() => _size = StickerSize.values[i]),
         ),
+        if (!stamp) ...[
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.stickerBoothFramesHint,
+            style: context.text.bodySmall.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+        ],
         const SizedBox(height: AppSpacing.lg),
         AppButton.primary(
           label: l10n.sheetChoosePhotos,
@@ -1123,7 +1182,7 @@ class _StickerPanel extends StatelessWidget {
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
             children: [
-              for (var n = 1; n <= BoothElement.frameCount; n++)
+              for (var n = 1; n <= sticker.frames; n++)
                 AppButton.secondary(
                   label: l10n.stickerFrame(n),
                   icon: AppIcons.image,

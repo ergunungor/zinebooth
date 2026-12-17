@@ -18,7 +18,9 @@ import '../core/design_system/foundations/clamped_text_scale.dart';
 import '../core/design_system/foundations/context_extensions.dart';
 import '../core/design_system/tokens/app_spacing.dart';
 import '../features/albums/album_backup_actions.dart';
+import '../core/domain/issue/issue.dart';
 import '../features/album/album_screen.dart';
+import '../features/album/page_editor_screen.dart';
 import '../features/albums/albums_screen.dart';
 import '../features/albums/new_album_sheet.dart';
 import '../features/customize/customize_screen.dart';
@@ -100,13 +102,18 @@ class _RootShellState extends State<RootShell> {
       while (_incoming.isNotEmpty && mounted) {
         final issue = await restoreBackup(context, _incoming.removeAt(0));
         if (issue == null || !mounted) continue;
-        setState(() => _tab = AppTab.albums);
-        final navigator = _navigators[AppTab.albums]!.currentState;
+        // Serbest sayfa yedeği Özelleştir'de, düzenleyicide açılır (karar 42).
+        final board = issue.kind == IssueKind.board;
+        final tab = board ? AppTab.customize : AppTab.albums;
+        setState(() => _tab = tab);
+        final navigator = _navigators[tab]!.currentState;
         navigator?.popUntil((r) => r.isFirst);
         unawaited(
           navigator?.push(
             MaterialPageRoute<void>(
-              builder: (_) => AlbumScreen(issueId: issue.id),
+              builder: (_) => board
+                  ? PageEditorScreen(issueId: issue.id, initialPage: 0)
+                  : AlbumScreen(issueId: issue.id),
             ),
           ),
         );

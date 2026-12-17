@@ -4,7 +4,6 @@ import 'package:zine/core/design_system/components/buttons/app_button.dart';
 import 'package:zine/core/design_system/components/buttons/app_icon_button.dart';
 import 'package:zine/core/design_system/foundations/app_icons.dart';
 import 'package:zine/core/design_system/foundations/app_theme.dart';
-import 'package:zine/core/design_system/gallery/design_system_gallery.dart';
 import 'package:zine/l10n/app_localizations.dart';
 
 Widget _host(Widget child, {double textScale = 1}) {
@@ -69,23 +68,4 @@ void main() {
     );
     handle.dispose();
   });
-
-  for (final scale in [1.0, 2.0]) {
-    testWidgets('Galeri metin ölçeği $scale ile taşmadan çizilir', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(390, 844) * 3;
-      tester.view.devicePixelRatio = 3;
-      addTearDown(tester.view.reset);
-
-      await tester.pumpWidget(
-        _host(const DesignSystemGallery(), textScale: scale),
-      );
-      await tester.pumpAndSettle();
-      // Aşağı kaydırarak tüm bölümleri kur.
-      await tester.drag(find.byType(ListView), const Offset(0, -6000));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-    });
-  }
 }

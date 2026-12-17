@@ -238,6 +238,7 @@ class PageSticker {
     required this.y,
     this.size = StickerSize.medium,
     this.rotation = 0,
+    this.frames = 4,
   });
 
   /// İlk sürümün hazır eğimleri (sola/düz/sağa), derece olarak.
@@ -259,6 +260,7 @@ class PageSticker {
       rotation: r.has('rotation')
           ? r.number('rotation')
           : _legacyTilt[r.optString('tilt')] ?? 0,
+      frames: r.has('frames') ? r.number('frames').round().clamp(1, 4) : 4,
     );
   }
 
@@ -271,6 +273,9 @@ class PageSticker {
 
   /// Saat yönünde derece; kullanıcı iki parmakla serbestçe döndürür.
   final double rotation;
+
+  /// Şeridin kare sayısı (1–4, karar 42); pulda kullanılmaz.
+  final int frames;
 
   /// Yeni öğe kimliklerinin öneki.
   static const String idPrefix = 'st';
@@ -287,6 +292,7 @@ class PageSticker {
     y: y ?? this.y,
     size: size ?? this.size,
     rotation: rotation ?? this.rotation,
+    frames: frames,
   );
 
   Map<String, Object?> toJson() => {
@@ -296,6 +302,7 @@ class PageSticker {
     'y': y,
     'size': size.name,
     'rotation': rotation,
+    if (kind == StickerKind.booth && frames != 4) 'frames': frames,
   };
 
   @override
@@ -306,10 +313,11 @@ class PageSticker {
       other.x == x &&
       other.y == y &&
       other.size == size &&
-      other.rotation == rotation;
+      other.rotation == rotation &&
+      other.frames == frames;
 
   @override
-  int get hashCode => Object.hash(id, kind, x, y, size, rotation);
+  int get hashCode => Object.hash(id, kind, x, y, size, rotation, frames);
 }
 
 /// Dergiye kopyalanmış bir fotoğraf (karar 4). Dosyalar derginin `photos/` klasöründe.
@@ -414,7 +422,15 @@ class PhotoAsset {
 }
 
 /// Kaydın türü: albüm ya da çıkartma kağıdına basılan pul tabakası (karar 33).
-enum IssueKind { album, stampSheet, boothSheet }
+enum IssueKind {
+  album,
+  stampSheet,
+  boothSheet,
+
+  /// Serbest sosyal sayfa (karar 42): story ya da gönderi boyutunda tek sayfa, üstünde
+  /// kullanıcının yerleştirdiği pul ve şeritler.
+  board,
+}
 
 /// Bir dergi (PRODUCT.md §3).
 @immutable
@@ -498,7 +514,7 @@ class Issue {
   final Map<String, PhotoAsset> photos;
   final IssueKind kind;
 
-  /// Albüm değil, kesip yapıştırmalık tabaka (pul ya da photobooth şeridi).
+  /// Albüm değil: kesip yapıştırmalık tabaka ya da serbest sayfa.
   bool get isSheet => kind != IssueKind.album;
 
   Issue copyWith({

@@ -30,6 +30,7 @@ import '../../core/page_engine/stamp_geometry.dart';
 import '../../l10n/app_localizations.dart';
 import '../shared/issue_page_view.dart';
 import 'booth_sheet_screen.dart';
+import '../boards/boards_screen.dart';
 
 /// Özelleştir > Photobooth stilleri (karar 34): şerit tabakaları ve on bir stilin
 /// önizlemesi. Seçilen stil yeni tabakaların varsayılanı olur.
@@ -96,6 +97,20 @@ class BoothStylesScreen extends StatelessWidget {
                     l10n.boothStylesBody,
                     style: context.text.body.copyWith(color: c.textSecondary),
                   ),
+                  const SizedBox(height: AppSpacing.md),
+                  AppButton.secondary(
+                    label: l10n.boothSingle,
+                    icon: AppIcons.image,
+                    onPressed: () =>
+                        NewBoard.show(context, kind: StickerKind.booth),
+                  ),
+                  const SizedBox(height: AppSpacing.xxs),
+                  Text(
+                    l10n.boothSingleBody,
+                    style: context.text.caption.copyWith(
+                      color: c.textSecondary,
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.lg),
                   Row(
                     children: [
@@ -129,14 +144,7 @@ class BoothStylesScreen extends StatelessWidget {
                         index: i,
                         child: _BoothSheetCard(sheet: sheet),
                       ),
-                  const SizedBox(height: AppSpacing.xl),
-                  Text(l10n.boothDefaultStyle, style: context.text.title),
-                  const SizedBox(height: AppSpacing.md),
-                  BoothStyleStrip(
-                    selected: library.defaultBoothStyle,
-                    onChanged: library.setDefaultBoothStyle,
-                    painter: (s) => BoothStyleStrip.sample(context, s),
-                  ),
+                  const SizedBox(height: AppSpacing.lg),
                 ],
               ),
             ),
@@ -285,7 +293,7 @@ class _BoothPreviewPainter extends CustomPainter {
       languageCode: languageCode,
       boothStyles: {'b': style},
       texts: {
-        BoothElement.ticketLabelKey: strings.boothTicket,
+        e.ticketKey: strings.boothTicket(e.frames),
         BoothElement.mastheadKey: strings.boothMasthead,
         StampElement.parAvionKey: strings.stampParAvion,
         e.captionKey: caption,
@@ -380,6 +388,8 @@ class _NewBoothSheet extends StatefulWidget {
       languageCode: Localizations.localeOf(context).languageCode,
       style: style,
     );
+    // Son seçilen stil, eklenen şeritlerin ve yeni tabakaların başlangıcı olur.
+    library.setDefaultBoothStyle(style);
     if (!context.mounted) return;
     await BoothSheetScreen.open(context, sheet.id, pickOnOpen: true);
   }

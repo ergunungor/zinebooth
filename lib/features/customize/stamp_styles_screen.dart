@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
 import '../../core/design_system/tokens/app_motion.dart';
-import '../../core/design_system/components/motion/app_switcher.dart';
 import '../../core/design_system/components/motion/app_stagger_in.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
@@ -29,6 +28,7 @@ import '../../core/page_engine/page_painter.dart';
 import '../../l10n/app_localizations.dart';
 import '../shared/issue_page_view.dart';
 import 'stamp_sheet_screen.dart';
+import '../boards/boards_screen.dart';
 
 /// Özelleştir > Pul stilleri: pul tabakaları (karar 33) ve sekiz tipin önizlemesi
 /// (karar 32). Dokunulan tip yeni albüm ve tabakaların varsayılanı olur.
@@ -54,7 +54,6 @@ class StampStylesScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final library = AppScope.of(context);
     final c = context.colors;
-    final selected = library.defaultStampStyle;
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -95,6 +94,20 @@ class StampStylesScreen extends StatelessWidget {
                             color: c.textSecondary,
                           ),
                         ),
+                        const SizedBox(height: AppSpacing.md),
+                        AppButton.secondary(
+                          label: l10n.stampSingle,
+                          icon: AppIcons.image,
+                          onPressed: () =>
+                              NewBoard.show(context, kind: StickerKind.stamp),
+                        ),
+                        const SizedBox(height: AppSpacing.xxs),
+                        Text(
+                          l10n.stampSingleBody,
+                          style: context.text.caption.copyWith(
+                            color: c.textSecondary,
+                          ),
+                        ),
                         const SizedBox(height: AppSpacing.lg),
                         Row(
                           children: [
@@ -128,34 +141,7 @@ class StampStylesScreen extends StatelessWidget {
                               index: i,
                               child: _SheetCard(sheet: sheet),
                             ),
-                        const SizedBox(height: AppSpacing.xl),
-                        Text(l10n.sheetDefaultStyle, style: context.text.title),
-                        const SizedBox(height: AppSpacing.md),
-                      ],
-                    ),
-                  ),
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.screenPadding,
-                      0,
-                      AppSpacing.screenPadding,
-                      AppSpacing.lg,
-                    ),
-                    sliver: SliverGrid.count(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: AppSpacing.md,
-                      crossAxisSpacing: AppSpacing.md,
-                      childAspectRatio: 0.66,
-                      children: [
-                        for (final s in StampStyle.values)
-                          _StyleTile(
-                            style: s,
-                            selected: s == selected,
-                            onPressed: () {
-                              AppHaptics.selection();
-                              library.setDefaultStampStyle(s);
-                            },
-                          ),
+                        const SizedBox(height: AppSpacing.lg),
                       ],
                     ),
                   ),
@@ -169,86 +155,6 @@ class StampStylesScreen extends StatelessWidget {
   }
 }
 
-class _StyleTile extends StatelessWidget {
-  const _StyleTile({
-    required this.style,
-    required this.selected,
-    required this.onPressed,
-  });
-
-  final StampStyle style;
-  final bool selected;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final c = context.colors;
-    final label = StampStylesScreen.name(l10n, style);
-    return AppPressable(
-      semanticLabel: label,
-      semanticSelected: selected,
-      onPressed: onPressed,
-      builder: (context, _) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: AnimatedContainer(
-              duration: context.motion.fast,
-              curve: AppMotion.move,
-              decoration: AppRadius.decoration(
-                radius: AppRadius.lg,
-                color: c.surfaceMuted,
-                side: BorderSide(
-                  color: selected ? c.textPrimary : c.border,
-                  width: selected ? 2 : 1,
-                ),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.lg),
-                child: CustomPaint(
-                  painter: _StampPreviewPainter(
-                    style: style,
-                    languageCode: Localizations.localeOf(context).languageCode,
-                    styles: AppScope.of(context).catalog.styles,
-                    l10n: l10n,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          ExcludeSemantics(
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    label,
-                    style: context.text.body,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                AppSwitcher(
-                  child: selected
-                      ? Icon(
-                          key: const ValueKey(true),
-                          AppIcons.check,
-                          size: AppIconSize.s20,
-                          color: c.brandText,
-                        )
-                      : const SizedBox(key: ValueKey(false)),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Tek pulu sayfa motoruyla çizer: önizleme ile baskı aynı koddan gelir.
 class _StampPreviewPainter extends CustomPainter {
   _StampPreviewPainter({
     required this.style,
@@ -460,6 +366,8 @@ class _NewSheet extends StatefulWidget {
       templateId: template,
       style: style,
     );
+    // Son seçilen tip, eklenen pulların ve yeni tabakaların başlangıcı olur.
+    library.setDefaultStampStyle(style);
     if (!context.mounted) return;
     await StampSheetScreen.open(context, sheet.id, pickOnOpen: true);
   }

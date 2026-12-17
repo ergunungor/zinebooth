@@ -22,12 +22,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get commonClose => 'Kapat';
 
   @override
-  String get devPhotoProbe => 'Fotoğraf denemesi';
-
-  @override
-  String get devGallery => 'Tasarım sistemi';
-
-  @override
   String pageSeason(String season, String year) {
     String _temp0 = intl.Intl.selectLogic(season, {
       'winter': 'Kış',
@@ -73,9 +67,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String pageStampNumber(String number) {
     return 'No. $number';
   }
-
-  @override
-  String get devTemplatePreview => 'Şablon önizleme';
 
   @override
   String get commonCancel => 'Vazgeç';
@@ -434,10 +425,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stampStylesBody =>
-      'Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap. Varsayılan tip, yeni albüm ve tabakaların pullarını belirler.';
-
-  @override
-  String get stampStylesDefault => 'Varsayılan';
+      'Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap.';
 
   @override
   String get stampPreviewCaption => 'Moda';
@@ -510,9 +498,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get sheetDefaultStyle => 'Varsayılan pul tipi';
-
-  @override
   String get sheetEditHint =>
       'Pulu düzenlemek için üstüne dokun ya da basılı tut.';
 
@@ -533,14 +518,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sheetCrop => 'Kadraj';
 
   @override
-  String get pageBoothTicket => 'Kabin · 4 poz';
+  String pageBoothTicket(int count) {
+    return 'Kabin · $count poz';
+  }
 
   @override
   String get pageBoothMasthead => 'Kabin Postası';
 
   @override
   String get boothStylesBody =>
-      'Fotoğraflarından dört karelik photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır. Varsayılan stil, yeni tabakaların şeritlerini belirler.';
+      'Fotoğraflarından photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır.';
 
   @override
   String get boothSheetsTitle => 'Şerit tabakalarım';
@@ -548,9 +535,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get boothSheetsEmpty =>
       'Fotoğraflarını seç; her dördü bir photobooth şeridi olsun.';
-
-  @override
-  String get boothDefaultStyle => 'Varsayılan stil';
 
   @override
   String get boothStyleTitle => 'Şerit stili';
@@ -835,4 +819,79 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pageShareImage => 'Görsel olarak paylaş';
+
+  @override
+  String get stickerBoothFramesHint =>
+      '1–4 fotoğraf seç; şerit seçtiğin kadar kare olur.';
+
+  @override
+  String get boardBackground => 'Arka plan';
+
+  @override
+  String get boardShare => 'Paylaş';
+
+  @override
+  String get customizeBoards => 'Sayfalarım';
+
+  @override
+  String get customizeBoardsBody =>
+      'Story ya da gönderi boyutunda sayfa yap; pulları ve şeritleri istediğin yere koy, paylaş.';
+
+  @override
+  String get boardsBody =>
+      'Arka planını seç, pul ve şerit ekle; sürükle, döndür, boyutunu değiştir. Bitince story ya da gönderi olarak paylaş.';
+
+  @override
+  String get boardNew => 'Yeni sayfa';
+
+  @override
+  String get boardsEmpty => 'Henüz sayfa yok.';
+
+  @override
+  String get boardDelete => 'Sayfayı sil';
+
+  @override
+  String boardMeta(String format, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğe',
+      zero: 'boş',
+    );
+    return '$format · $_temp0';
+  }
+
+  @override
+  String get boardStory => 'Story';
+
+  @override
+  String get boardPost => 'Gönderi';
+
+  @override
+  String boardDefaultName(int number) {
+    return 'Sayfa $number';
+  }
+
+  @override
+  String get boardNameHint => 'Örn. Kapadokya hafta sonu';
+
+  @override
+  String get boardFormat => 'Boyut';
+
+  @override
+  String get boardCreate => 'Oluştur';
+
+  @override
+  String get stampSingle => 'Tek pul yap';
+
+  @override
+  String get stampSingleBody =>
+      'Tek bir pul, story ya da gönderi olarak paylaşmak için.';
+
+  @override
+  String get boothSingle => 'Tek şerit yap';
+
+  @override
+  String get boothSingleBody =>
+      '1–4 karelik tek bir şerit, story ya da gönderi olarak paylaşmak için.';
 }

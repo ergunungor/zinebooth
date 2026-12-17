@@ -1,0 +1,146 @@
+{
+  "id": "board_post_night",
+  "name": {
+    "tr": "Gece",
+    "en": "Night"
+  },
+  "kind": "social",
+  "format": "post",
+  "family": "board",
+  "background": "night",
+  "elements": [
+    {
+      "id": "glowRed",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 0,
+        "y": 27.0
+      },
+      "radius": 113.4,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 135
+      },
+      "stops": [
+        {
+          "color": "blush",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "flare",
+          "opacity": 1,
+          "at": 0.16
+        },
+        {
+          "color": "ember",
+          "opacity": 0.95,
+          "at": 0.3
+        },
+        {
+          "color": "glow",
+          "opacity": 0.55,
+          "at": 0.4
+        },
+        {
+          "color": "flare",
+          "opacity": 0.85,
+          "at": 0.5
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.45,
+          "at": 0.6
+        },
+        {
+          "color": "flare",
+          "opacity": 0.55,
+          "at": 0.7
+        },
+        {
+          "color": "glow",
+          "opacity": 0.25,
+          "at": 0.82
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "glowBlue",
+      "type": "gradient",
+      "shape": "radial",
+      "center": {
+        "x": 108,
+        "y": 121.5
+      },
+      "radius": 91.8,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 135
+      },
+      "stops": [
+        {
+          "color": "mist",
+          "opacity": 1,
+          "at": 0
+        },
+        {
+          "color": "glow",
+          "opacity": 1,
+          "at": 0.2
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.9,
+          "at": 0.36
+        },
+        {
+          "color": "flare",
+          "opacity": 0.35,
+          "at": 0.48
+        },
+        {
+          "color": "glow",
+          "opacity": 0.6,
+          "at": 0.58
+        },
+        {
+          "color": "deepBlue",
+          "opacity": 0.3,
+          "at": 0.74
+        },
+        {
+          "color": "night",
+          "opacity": 0,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "style": "boardCaptionLight",
+      "align": "center",
+      "maxLines": 2,
+      "box": {
+        "x": 6,
+        "y": 115,
+        "w": 96,
+        "h": 13.5
+      },
+      "placeholder": {
+        "tr": "Yazı ekle",
+        "en": "Add a caption"
+      }
+    }
+  ]
+}

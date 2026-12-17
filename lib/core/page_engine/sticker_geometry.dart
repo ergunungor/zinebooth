@@ -26,16 +26,19 @@ abstract final class StickerGeometry {
   /// Döndürürken bu kadar dereceden yakınsa düz konuma yapışır.
   static const double snapDegrees = 3;
 
-  static (double, double) sizeOf(StickerKind kind, StickerSize size) =>
-      switch (kind) {
-        StickerKind.stamp => _stamp[size]!,
-        StickerKind.booth => _booth[size]!,
-      };
+  /// Öğenin ölçüsü (mm); kısa şerit aynı genişlikte, kare sayısına göre kısalır.
+  static (double, double) sizeOf(PageSticker sticker) => switch (sticker.kind) {
+    StickerKind.stamp => _stamp[sticker.size]!,
+    StickerKind.booth => (
+      _booth[sticker.size]!.$1,
+      BoothElement.heightFor(_booth[sticker.size]!.$1, sticker.frames),
+    ),
+  };
 
   /// Öğenin kutusu: merkez, döndürülmüş hâli sayfanın içinde kalacak şekilde
   /// sıkıştırılır (karar 38: güvenli alan değil, sayfa kenarı).
   static Box boxOf(PageSticker sticker, CanvasFormat format) {
-    final (w, h) = sizeOf(sticker.kind, sticker.size);
+    final (w, h) = sizeOf(sticker);
     final (cx, cy) = clampCenter(sticker, format);
     return Box(
       x: cx - w / 2,
@@ -47,7 +50,7 @@ abstract final class StickerGeometry {
   }
 
   static Rect2 _rotatedSize(PageSticker sticker) {
-    final (w, h) = sizeOf(sticker.kind, sticker.size);
+    final (w, h) = sizeOf(sticker);
     return Box(
       x: 0,
       y: 0,
@@ -95,7 +98,11 @@ abstract final class StickerGeometry {
     final box = boxOf(sticker, format);
     return switch (sticker.kind) {
       StickerKind.stamp => StampElement(id: sticker.id, box: box),
-      StickerKind.booth => BoothElement(id: sticker.id, box: box),
+      StickerKind.booth => BoothElement(
+        id: sticker.id,
+        box: box,
+        frames: sticker.frames,
+      ),
     };
   }
 

@@ -44,7 +44,7 @@ class PageStrings {
   String get stampTo => _l10n.pageStampTo;
 
   /// Photobooth şeritlerinin sabit baskı yazıları (karar 34).
-  String get boothTicket => _l10n.pageBoothTicket;
+  String boothTicket(int frames) => _l10n.pageBoothTicket(frames);
   String get boothMasthead => _l10n.pageBoothMasthead;
 
   /// "Şub" (noktasız kısa ay adı).
@@ -377,7 +377,7 @@ class PageContent {
           }
         case BoothElement():
           boothStyles[e.id] = e.styleIn(page.boothStyles);
-          texts[BoothElement.ticketLabelKey] = strings.boothTicket;
+          texts[e.ticketKey] = strings.boothTicket(e.frames);
           texts[BoothElement.mastheadKey] = strings.boothMasthead;
           texts[StampElement.parAvionKey] = strings.stampParAvion;
           texts[e.captionKey] = resolve(e.captionKey, null, null);

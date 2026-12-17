@@ -122,18 +122,6 @@ abstract class AppLocalizations {
   /// **'Kapat'**
   String get commonClose;
 
-  /// Yalnızca geliştirme sürümünde görünen fotoğraf metadata deneme ekranı.
-  ///
-  /// In tr, this message translates to:
-  /// **'Fotoğraf denemesi'**
-  String get devPhotoProbe;
-
-  /// Yalnızca geliştirme sürümünde görünen galeri ekranının adı.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tasarım sistemi'**
-  String get devGallery;
-
   /// Mevsim temasının kapağında albümün mevsimi ve yılı. Örn. "Kış 2026".
   ///
   /// In tr, this message translates to:
@@ -181,12 +169,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'No. {number}'**
   String pageStampNumber(String number);
-
-  /// Yalnızca geliştirme sürümünde görünen şablon önizleme ekranının adı.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şablon önizleme'**
-  String get devTemplatePreview;
 
   /// İşlemden vazgeçme butonu.
   ///
@@ -797,14 +779,8 @@ abstract class AppLocalizations {
   /// No description provided for @stampStylesBody.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap. Varsayılan tip, yeni albüm ve tabakaların pullarını belirler.'**
+  /// **'Fotoğraflarından çıkartma kâğıdına basılacak pul tabakaları yap.'**
   String get stampStylesBody;
-
-  /// No description provided for @stampStylesDefault.
-  ///
-  /// In tr, this message translates to:
-  /// **'Varsayılan'**
-  String get stampStylesDefault;
 
   /// No description provided for @stampPreviewCaption.
   ///
@@ -926,12 +902,6 @@ abstract class AppLocalizations {
   /// **'Pul tabakası {number}'**
   String sheetDefaultName(int number);
 
-  /// No description provided for @sheetDefaultStyle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Varsayılan pul tipi'**
-  String get sheetDefaultStyle;
-
   /// No description provided for @sheetEditHint.
   ///
   /// In tr, this message translates to:
@@ -962,11 +932,11 @@ abstract class AppLocalizations {
   /// **'Kadraj'**
   String get sheetCrop;
 
-  /// Baskı: bilet stili photobooth şeridinin koçan etiketi.
+  /// No description provided for @pageBoothTicket.
   ///
   /// In tr, this message translates to:
-  /// **'Kabin · 4 poz'**
-  String get pageBoothTicket;
+  /// **'Kabin · {count} poz'**
+  String pageBoothTicket(int count);
 
   /// Baskı: gazete stili photobooth şeridinin manşeti.
   ///
@@ -977,7 +947,7 @@ abstract class AppLocalizations {
   /// No description provided for @boothStylesBody.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraflarından dört karelik photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır. Varsayılan stil, yeni tabakaların şeritlerini belirler.'**
+  /// **'Fotoğraflarından photobooth şeritleri yap, çıkartma kâğıdına bas, kesip yapıştır.'**
   String get boothStylesBody;
 
   /// No description provided for @boothSheetsTitle.
@@ -991,12 +961,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Fotoğraflarını seç; her dördü bir photobooth şeridi olsun.'**
   String get boothSheetsEmpty;
-
-  /// No description provided for @boothDefaultStyle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Varsayılan stil'**
-  String get boothDefaultStyle;
 
   /// No description provided for @boothStyleTitle.
   ///
@@ -1507,6 +1471,126 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Görsel olarak paylaş'**
   String get pageShareImage;
+
+  /// No description provided for @stickerBoothFramesHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'1–4 fotoğraf seç; şerit seçtiğin kadar kare olur.'**
+  String get stickerBoothFramesHint;
+
+  /// No description provided for @boardBackground.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arka plan'**
+  String get boardBackground;
+
+  /// No description provided for @boardShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaş'**
+  String get boardShare;
+
+  /// No description provided for @customizeBoards.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfalarım'**
+  String get customizeBoards;
+
+  /// No description provided for @customizeBoardsBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Story ya da gönderi boyutunda sayfa yap; pulları ve şeritleri istediğin yere koy, paylaş.'**
+  String get customizeBoardsBody;
+
+  /// No description provided for @boardsBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arka planını seç, pul ve şerit ekle; sürükle, döndür, boyutunu değiştir. Bitince story ya da gönderi olarak paylaş.'**
+  String get boardsBody;
+
+  /// No description provided for @boardNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sayfa'**
+  String get boardNew;
+
+  /// No description provided for @boardsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz sayfa yok.'**
+  String get boardsEmpty;
+
+  /// No description provided for @boardDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfayı sil'**
+  String get boardDelete;
+
+  /// No description provided for @boardMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'{format} · {count, plural, =0{boş} other{{count} öğe}}'**
+  String boardMeta(String format, int count);
+
+  /// No description provided for @boardStory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Story'**
+  String get boardStory;
+
+  /// No description provided for @boardPost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderi'**
+  String get boardPost;
+
+  /// No description provided for @boardDefaultName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa {number}'**
+  String boardDefaultName(int number);
+
+  /// No description provided for @boardNameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Kapadokya hafta sonu'**
+  String get boardNameHint;
+
+  /// No description provided for @boardFormat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boyut'**
+  String get boardFormat;
+
+  /// No description provided for @boardCreate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oluştur'**
+  String get boardCreate;
+
+  /// No description provided for @stampSingle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek pul yap'**
+  String get stampSingle;
+
+  /// No description provided for @stampSingleBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek bir pul, story ya da gönderi olarak paylaşmak için.'**
+  String get stampSingleBody;
+
+  /// No description provided for @boothSingle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek şerit yap'**
+  String get boothSingle;
+
+  /// No description provided for @boothSingleBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'1–4 karelik tek bir şerit, story ya da gönderi olarak paylaşmak için.'**
+  String get boothSingleBody;
 }
 
 class _AppLocalizationsDelegate

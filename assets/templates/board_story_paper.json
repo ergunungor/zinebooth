@@ -1,0 +1,30 @@
+{
+  "id": "board_story_paper",
+  "name": {
+    "tr": "Krem kağıt",
+    "en": "Cream paper"
+  },
+  "kind": "social",
+  "format": "story",
+  "family": "board",
+  "background": "paper",
+  "elements": [
+    {
+      "id": "caption",
+      "type": "text",
+      "style": "boardCaption",
+      "align": "center",
+      "maxLines": 2,
+      "box": {
+        "x": 6,
+        "y": 144,
+        "w": 90,
+        "h": 13.5
+      },
+      "placeholder": {
+        "tr": "Yazı ekle",
+        "en": "Add a caption"
+      }
+    }
+  ]
+}

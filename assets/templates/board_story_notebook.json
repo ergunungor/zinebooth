@@ -1,0 +1,55 @@
+{
+  "id": "board_story_notebook",
+  "name": {
+    "tr": "Defter",
+    "en": "Notebook"
+  },
+  "kind": "social",
+  "format": "story",
+  "family": "board",
+  "background": "card",
+  "elements": [
+    {
+      "id": "lines",
+      "type": "lines",
+      "spacingMm": 6,
+      "color": "line",
+      "weightPt": 0.6,
+      "box": {
+        "x": 6,
+        "y": 25,
+        "w": 90,
+        "h": 133
+      }
+    },
+    {
+      "id": "margin",
+      "type": "rule",
+      "color": "postalRed",
+      "weightPt": 0.8,
+      "box": {
+        "x": 18,
+        "y": 25,
+        "w": 0,
+        "h": 133
+      }
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "style": "boardCaption",
+      "align": "center",
+      "maxLines": 2,
+      "box": {
+        "x": 6,
+        "y": 144,
+        "w": 90,
+        "h": 13.5
+      },
+      "placeholder": {
+        "tr": "Yazı ekle",
+        "en": "Add a caption"
+      }
+    }
+  ]
+}

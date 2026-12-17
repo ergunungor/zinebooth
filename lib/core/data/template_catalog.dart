@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../domain/canvas_format.dart';
 import '../domain/json_reader.dart';
 import '../domain/template/album_theme.dart';
 import '../domain/template/page_style.dart';
@@ -126,6 +127,15 @@ class TemplateCatalog {
 
   List<Template> ofKind(TemplateKind kind) =>
       all.where((t) => t.kind == kind).toList();
+
+  /// Serbest sayfaların arka planları (karar 42), [format] biçiminde, index sırasıyla.
+  List<Template> boardBackgrounds(CanvasFormat format) => [
+    for (final t in all)
+      if (t.family == boardFamily && t.format == format) t,
+  ];
+
+  /// Serbest sayfa arka planlarının şablon ailesi.
+  static const String boardFamily = 'board';
 
   /// [readFile] dosya adı → içerik (JSON metni). Testlerde diskten, uygulamada
   /// asset bundle'dan okunur.

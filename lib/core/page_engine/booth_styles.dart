@@ -101,7 +101,7 @@ extension _BoothStyles on PageLayoutEngine {
 
   List<DrawOp> _boothClassic(_BoothFrame f) => [
     _fill(f.r, 'card'),
-    for (var i = 1; i <= 4; i++) ..._boothPhoto(f, i, f.frame(i)),
+    for (var i = 1; i <= f.n; i++) ..._boothPhoto(f, i, f.frame(i)),
     ..._boothText(
       f,
       f.caption,
@@ -119,7 +119,7 @@ extension _BoothStyles on PageLayoutEngine {
 
   List<DrawOp> _boothCabin(_BoothFrame f) => [
     _fill(f.r, 'boothBlack'),
-    for (var i = 1; i <= 4; i++)
+    for (var i = 1; i <= f.n; i++)
       ..._boothPhoto(
         f,
         i,
@@ -175,7 +175,7 @@ extension _BoothStyles on PageLayoutEngine {
     return [
       _fill(r, 'filmBase'),
       PathOp(path: holes.build(), fill: PageLayoutEngine._color('paper')),
-      for (var i = 1; i <= 4; i++) ...[
+      for (var i = 1; i <= f.n; i++) ...[
         ..._boothPhoto(f, i, frame(i)),
         ..._boothText(
           f,
@@ -215,11 +215,11 @@ extension _BoothStyles on PageLayoutEngine {
     final outline = StampGeometry.ticketOutline(r, stub, 1.6 * s);
     return [
       PathOp(path: outline, fill: PageLayoutEngine._color('ticketCream')),
-      for (var i = 1; i <= 4; i++) ..._boothPhoto(f, i, f.frame(i)),
+      for (var i = 1; i <= f.n; i++) ..._boothPhoto(f, i, f.frame(i)),
       _dashH(r.left + 2.4 * s, r.right - 2.4 * s, stub, 0.8 * s, 'inkMuted'),
       ..._boothText(
         f,
-        f.content.texts[BoothElement.ticketLabelKey] ?? '',
+        f.content.texts[f.e.ticketKey] ?? '',
         EngineStyles.stampLabel,
         stub + 3.4 * s,
         size: 0.8,
@@ -253,7 +253,7 @@ extension _BoothStyles on PageLayoutEngine {
         path: StampGeometry.roundedRect(f.r, 2.5 * s),
         fill: PageLayoutEngine._color('popRed'),
       ),
-      for (var i = 1; i <= 4; i++) ...[
+      for (var i = 1; i <= f.n; i++) ...[
         PathOp(
           path: StampGeometry.roundedRect(f.frame(i), 1.5 * s),
           fill: PageLayoutEngine._color('card'),
@@ -287,7 +287,7 @@ extension _BoothStyles on PageLayoutEngine {
         ],
         stops: const [0, 0.3, 0.65],
       ),
-      for (var i = 1; i <= 4; i++) ...[
+      for (var i = 1; i <= f.n; i++) ...[
         ..._boothPhoto(f, i, f.frame(i)),
         PathOp(
           path: PathData.rect(f.frame(i)),
@@ -319,7 +319,7 @@ extension _BoothStyles on PageLayoutEngine {
     final w = r.width - 7 * s, lip = 2.6 * s, gap = 1.2 * s;
     final h = w + lip;
     final ops = <DrawOp>[_fill(r, 'instantGray')];
-    for (var i = 1; i <= 4; i++) {
+    for (var i = 1; i <= f.n; i++) {
       final top = r.top + 2.2 * s + (i - 1) * (h + gap);
       final card = Rect2(r.left + 3.5 * s, top, r.right - 3.5 * s, top + h);
       final photo = Rect2(
@@ -336,7 +336,7 @@ extension _BoothStyles on PageLayoutEngine {
           children: [
             RectOp(rect: card, color: PageLayoutEngine._color('white')),
             ..._boothPhoto(f, i, photo),
-            if (i == 4)
+            if (i == f.n)
               ..._boothText(
                 f,
                 f.caption,
@@ -363,7 +363,7 @@ extension _BoothStyles on PageLayoutEngine {
 
   List<DrawOp> _boothRiso(_BoothFrame f) => [
     _fill(f.r, 'risoYellow'),
-    for (var i = 1; i <= 4; i++)
+    for (var i = 1; i <= f.n; i++)
       ..._boothPhoto(f, i, f.frame(i), treatment: PhotoTreatment.riso),
     ..._boothText(
       f,
@@ -388,7 +388,9 @@ extension _BoothStyles on PageLayoutEngine {
   List<DrawOp> _boothNewspaper(_BoothFrame f) {
     final r = f.r, s = f.s;
     final head = 8.5 * s, foot = 8 * s, m = 2.5 * s, gap = 1.5 * s;
-    final side = (r.height - head - foot - m - 3 * gap) / 4;
+    // Kare kenarı 4 karelik şeritten; kısa şeritte kareler aynı boyda kalır.
+    final full = BoothElement.heightFor(r.width, BoothElement.frameCount);
+    final side = (full - head - foot - m - 3 * gap) / 4;
     final left = r.left + (r.width - side) / 2;
     Rect2 frame(int i) {
       final top = r.top + head + (i - 1) * (side + gap);
@@ -404,7 +406,7 @@ extension _BoothStyles on PageLayoutEngine {
       stroke: PageLayoutEngine._color('newsInk'),
       strokeWidth: w,
     );
-    final footTop = frame(4).bottom + 2.2 * s;
+    final footTop = frame(f.n).bottom + 2.2 * s;
     return [
       _fill(r, 'newsprint'),
       ..._boothText(
@@ -416,7 +418,7 @@ extension _BoothStyles on PageLayoutEngine {
       ),
       rule(r.top + 6.8 * s, 0.35 * s),
       rule(r.top + 7.5 * s, 0.12 * s),
-      for (var i = 1; i <= 4; i++)
+      for (var i = 1; i <= f.n; i++)
         ..._boothPhoto(f, i, frame(i), treatment: PhotoTreatment.halftone),
       rule(footTop, 0.12 * s),
       ..._boothText(
@@ -451,7 +453,7 @@ extension _BoothStyles on PageLayoutEngine {
       return Rect2(inner.left + m, top, inner.right - m, top + side);
     }
 
-    final footTop = frame(4).bottom;
+    final footTop = frame(f.n).bottom;
     final foot = inner.bottom - footTop;
     return [
       _fill(r, 'card'),
@@ -469,7 +471,7 @@ extension _BoothStyles on PageLayoutEngine {
         ],
       ),
       _fill(inner, 'card'),
-      for (var i = 1; i <= 4; i++) ..._boothPhoto(f, i, frame(i)),
+      for (var i = 1; i <= f.n; i++) ..._boothPhoto(f, i, frame(i)),
       ..._boothText(
         f,
         f.content.texts[StampElement.parAvionKey] ?? '',
@@ -491,6 +493,7 @@ extension _BoothStyles on PageLayoutEngine {
 
   List<DrawOp> _boothSparkle(_BoothFrame f) {
     final r = f.r, s = f.s;
+    final full = BoothElement.heightFor(r.width, BoothElement.frameCount);
     final outline = StampGeometry.roundedRect(r, 4 * s);
     PathData star(double cx, double cy, double k) {
       final b = PathBuilder()
@@ -523,7 +526,7 @@ extension _BoothStyles on PageLayoutEngine {
           ),
         ],
       ),
-      for (var i = 1; i <= 4; i++) ...[
+      for (var i = 1; i <= f.n; i++) ...[
         ..._boothPhoto(f, i, f.frame(i), radius: 3 * s),
         PathOp(
           path: StampGeometry.roundedRect(f.frame(i), 3 * s),
@@ -531,16 +534,19 @@ extension _BoothStyles on PageLayoutEngine {
           strokeWidth: 0.5 * s,
         ),
       ],
+      // Yıldızlar 4 karelik şeride göre yerleşik, karelerle aynı yerde kalır; kısa
+      // şeritte kare bölümünün altına düşenler çizilmez.
       for (final (x, y, k) in [
         (0.88, 0.035, 2.0),
         (0.1, 0.3, 1.5),
         (0.9, 0.56, 1.7),
         (0.12, 0.84, 1.2),
       ])
-        PathOp(
-          path: star(r.left + r.width * x, r.top + r.height * y, k * s),
-          fill: PageLayoutEngine._color('white'),
-        ),
+        if (r.top + full * y < f.footerTop)
+          PathOp(
+            path: star(r.left + r.width * x, r.top + full * y, k * s),
+            fill: PageLayoutEngine._color('white'),
+          ),
       ..._boothText(
         f,
         f.caption,
@@ -573,17 +579,20 @@ class _BoothFrame {
   final PageContent content;
   final double s;
 
+  /// Kare sayısı (1–4).
+  int get n => e.frames;
+
   double get m => 2.5 * s;
   double get gap => 1.5 * s;
   double get side => r.width - 2 * m;
 
-  /// Standart yerleşimde [i]. kare (1–4).
+  /// Standart yerleşimde [i]. kare (1–[n]).
   Rect2 frame(int i) {
     final top = r.top + m + (i - 1) * (side + gap);
     return Rect2(r.left + m, top, r.right - m, top + side);
   }
 
-  double get footerTop => frame(4).bottom;
+  double get footerTop => frame(n).bottom;
 
   /// Alt bölümde [t] oranındaki yükseklik (0 üst, 1 alt).
   double footer(double t) => footerTop + (r.bottom - footerTop) * t;

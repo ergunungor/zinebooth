@@ -45,6 +45,7 @@ Uygulama üç sekmeden oluşur. Sekmeler altta yüzen bir cam çubukta durur, ya
 - **Ana sayfa:** Ay başlığının altında, en son düzenlenen albüm için "Devam et" kartı ve baskı için kaç sayfa eksik olduğu görünür. Pulların fotoğrafı olduğunda "Son pullar" şeridi çıkar.
 - **Albümler:** Bütün albümler (albüm = dergi), son düzenlenen önce. Buradan albüm açılır ve silinir.
 - **Özelleştir:** Pul ve photobooth sayfaları için stil şablonları. Bu stiller albüm sayfalarında seçilir. Şablon düzeni veriyle tanımlıdır; stil yalnızca görünüşü değiştirir.
+  - **Sayfalarım:** Story ya da gönderi boyutunda serbest sayfalar. Kullanıcı arka plan seçer (krem kağıt, kraft, gece, posta kırmızısı, hava postası, defter), üstüne istediği kadar pul ve şerit ekler, sürükler, döndürür, büyütüp küçültür; altına isteğe bağlı bir yazı yazar ve sayfayı PNG olarak paylaşır. "Tek pul yap" ve "Tek şerit yap" kısayolları içinde tek bir öğeyle başlayan sayfa açar. Sayfalar albüm gibi yedeklenir.
 
 "+" her sekmeden yeni albüm açar; Özelleştir'deyken oluşturulursa Albümler'e geçilir. Her sekme kendi gezinme geçmişini korur. Cam yalnızca yüzen öğelerde kullanılır ve hiçbir zaman basılmaz.
 
@@ -74,6 +75,7 @@ Kitapçık PDF'i seçildiğinde uygulama **basit bir baskı rehberi** gösterir:
 Dergiden Instagram ve TikTok için içerik çıkarılır. Sosyal içerik **derginin bir çıktısıdır**: ayrı bir proje değil, "bu sayıdan story çıkar". Fotoğraflar, damgalar ve sayı bilgisi dergiden gelir.
 - **Sosyal şablonlar:** Sosyal biçimlere özel tasarlanmış şablonlar (ör. "Bu ay şimdiye kadar" story'si). Biçimler: story (9:16), gönderi (4:5), kare (1:1), çok görselli kaydırmalı gönderi (carousel).
 - **Tek sayfa paylaşma:** Bir dergi sayfasını ya da kapağı görsel olarak paylaşma.
+- **Serbest sayfa:** Albümden bağımsız, Özelleştir > Sayfalarım'da yapılan story ya da gönderi (bkz. Uygulama yapısı).
 - Çıktı durağan görseldir (PNG). Video şimdilik yok (bkz. bölüm 11).
 
 ---

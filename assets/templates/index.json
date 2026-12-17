@@ -64,7 +64,19 @@
     "year_post_open.json",
     "year_post_numbers.json",
     "year_post_top6.json",
-    "year_post_photo.json"
+    "year_post_photo.json",
+    "board_story_paper.json",
+    "board_story_kraft.json",
+    "board_story_night.json",
+    "board_story_red.json",
+    "board_story_airmail.json",
+    "board_story_notebook.json",
+    "board_post_paper.json",
+    "board_post_kraft.json",
+    "board_post_night.json",
+    "board_post_red.json",
+    "board_post_airmail.json",
+    "board_post_notebook.json"
   ],
   "themes": [
     "theme_airmail.json",

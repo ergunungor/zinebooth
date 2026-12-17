@@ -167,6 +167,9 @@ abstract final class TemplateValidator {
             if (sheet[name] == null) add('$where: "$name" stili tanımlı değil');
           }
         case BoothElement():
+          if (e.frames < 1 || e.frames > BoothElement.frameCount) {
+            add('$where: kare sayısı 1–${BoothElement.frameCount} olmalı');
+          }
           for (final name in const [
             EngineStyles.stampCaption,
             EngineStyles.stampDisplay,

@@ -1,0 +1,102 @@
+{
+  "id": "board_story_airmail",
+  "name": {
+    "tr": "Hava postası",
+    "en": "Airmail"
+  },
+  "kind": "social",
+  "format": "story",
+  "family": "board",
+  "background": "card",
+  "elements": [
+    {
+      "id": "edge1",
+      "type": "stripes",
+      "colors": [
+        "postalRed",
+        "card",
+        "postalBlue",
+        "card"
+      ],
+      "stripeMm": 2.4,
+      "angle": -45,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 108,
+        "h": 4
+      }
+    },
+    {
+      "id": "edge2",
+      "type": "stripes",
+      "colors": [
+        "postalRed",
+        "card",
+        "postalBlue",
+        "card"
+      ],
+      "stripeMm": 2.4,
+      "angle": -45,
+      "box": {
+        "x": 0,
+        "y": 188,
+        "w": 108,
+        "h": 4
+      }
+    },
+    {
+      "id": "edge3",
+      "type": "stripes",
+      "colors": [
+        "postalRed",
+        "card",
+        "postalBlue",
+        "card"
+      ],
+      "stripeMm": 2.4,
+      "angle": -45,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 192
+      }
+    },
+    {
+      "id": "edge4",
+      "type": "stripes",
+      "colors": [
+        "postalRed",
+        "card",
+        "postalBlue",
+        "card"
+      ],
+      "stripeMm": 2.4,
+      "angle": -45,
+      "box": {
+        "x": 104,
+        "y": 0,
+        "w": 4,
+        "h": 192
+      }
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "style": "boardCaption",
+      "align": "center",
+      "maxLines": 2,
+      "box": {
+        "x": 6,
+        "y": 144,
+        "w": 90,
+        "h": 13.5
+      },
+      "placeholder": {
+        "tr": "Yazı ekle",
+        "en": "Add a caption"
+      }
+    }
+  ]
+}
