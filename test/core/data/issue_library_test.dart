@@ -329,4 +329,23 @@ void main() {
     await third.init();
     expect(third.languageCode, isNull);
   });
+
+  test('Gizlenen kayıt listeden çıkar, diskte kalır, geri getirilir', () async {
+    final library = await openTestLibrary();
+    final a = await library.create(title: 'Lizbon', languageCode: 'tr');
+    final b = await library.create(title: 'Porto', languageCode: 'tr');
+
+    final hidden = library.hide(a.id);
+    expect(hidden, a);
+    expect(library.issues.map((i) => i.id), [b.id]);
+    expect(await library.store.load(a.id), a);
+
+    library.unhide(hidden!);
+    expect(library.issues.map((i) => i.id).toSet(), {a.id, b.id});
+
+    library.hide(a.id);
+    await library.delete(a.id);
+    expect(library.issues.map((i) => i.id), [b.id]);
+    expect((await library.store.list()).issues.map((i) => i.id), [b.id]);
+  });
 }

@@ -982,4 +982,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boothSingleBody =>
       'One strip of 1–4 frames, to share as a story or post.';
+
+  @override
+  String itemDeleted(String title) {
+    return '“$title” deleted';
+  }
+
+  @override
+  String get undoCancel => 'Cancel';
+
+  @override
+  String get selectionCancel => 'Exit selection';
+
+  @override
+  String selectionCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get selectionShare => 'Share selected';
+
+  @override
+  String get selectionDelete => 'Delete selected';
+
+  @override
+  String get selectionStart => 'Select';
+
+  @override
+  String selectionDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items deleted',
+      one: '1 item deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String selectionDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count items',
+      one: 'Delete 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String selectionDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count selected items will be deleted.',
+      one: 'The selected item will be deleted.',
+    );
+    return '$_temp0 Photos in your gallery aren\'t affected.';
+  }
+
+  @override
+  String get sheetsPdfFileName => 'Sheets';
 }

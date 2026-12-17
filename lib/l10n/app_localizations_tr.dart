@@ -894,4 +894,47 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get boothSingleBody =>
       '1–4 karelik tek bir şerit, story ya da gönderi olarak paylaşmak için.';
+
+  @override
+  String itemDeleted(String title) {
+    return '“$title” silindi';
+  }
+
+  @override
+  String get undoCancel => 'İptal et';
+
+  @override
+  String get selectionCancel => 'Seçimi kapat';
+
+  @override
+  String selectionCount(int count) {
+    return '$count seçili';
+  }
+
+  @override
+  String get selectionShare => 'Seçilenleri paylaş';
+
+  @override
+  String get selectionDelete => 'Seçilenleri sil';
+
+  @override
+  String get selectionStart => 'Seç';
+
+  @override
+  String selectionDeleted(int count) {
+    return '$count öğe silindi';
+  }
+
+  @override
+  String selectionDeleteTitle(int count) {
+    return '$count öğeyi sil';
+  }
+
+  @override
+  String selectionDeleteBody(int count) {
+    return 'Seçilen $count öğe silinecek. Galerindeki fotoğraflar etkilenmez.';
+  }
+
+  @override
+  String get sheetsPdfFileName => 'Tabakalar';
 }

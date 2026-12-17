@@ -925,5 +925,51 @@
         "type": "int"
       }
     }
+  },
+  "itemDeleted": "“{title}” silindi",
+  "@itemDeleted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "undoCancel": "İptal et",
+  "selectionCancel": "Seçimi kapat",
+  "selectionCount": "{count} seçili",
+  "selectionShare": "Seçilenleri paylaş",
+  "selectionDelete": "Seçilenleri sil",
+  "selectionStart": "Seç",
+  "selectionDeleted": "{count} öğe silindi",
+  "selectionDeleteTitle": "{count} öğeyi sil",
+  "selectionDeleteBody": "Seçilen {count} öğe silinecek. Galerindeki fotoğraflar etkilenmez.",
+  "sheetsPdfFileName": "Tabakalar",
+  "@selectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@selectionDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@selectionDeleteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@selectionDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

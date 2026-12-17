@@ -5,6 +5,7 @@ import '../../core/data/template_catalog.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
 import '../../core/design_system/components/feedback/app_sheet.dart';
+import '../../core/design_system/components/feedback/app_swipe_to_delete.dart';
 import '../../core/design_system/components/inputs/app_text_field.dart';
 import '../../core/design_system/components/motion/app_stagger_in.dart';
 import '../../core/design_system/components/selection/app_choice_chips.dart';
@@ -20,8 +21,12 @@ import '../../core/domain/issue/issue.dart';
 import '../../core/domain/template/template.dart';
 import '../../l10n/app_localizations.dart';
 import '../album/page_editor_screen.dart';
+import '../shared/delete_with_undo.dart';
 import '../albums/album_backup_actions.dart';
 import '../shared/issue_page_view.dart';
+import '../shared/selection_actions.dart';
+import 'board_actions.dart';
+import '../shared/selection_mode.dart';
 
 /// Serbest sayfalar (karar 42): story ya da gönderi boyutunda, üstüne pul ve şerit
 /// yerleştirilen sayfaların listesi.
@@ -40,7 +45,10 @@ class BoardsScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      SelectionHost(child: Builder(builder: _body));
+
+  Widget _body(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final library = AppScope.of(context);
     final c = context.colors;
@@ -50,16 +58,26 @@ class BoardsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-              child: Row(
-                children: [
-                  AppIconButton.plain(
-                    icon: AppIcons.back,
-                    semanticLabel: l10n.commonBack,
-                    onPressed: () => Navigator.of(context).maybePop(),
-                  ),
-                ],
+            SelectionHeader(
+              normal: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                child: Row(
+                  children: [
+                    AppIconButton.plain(
+                      icon: AppIcons.back,
+                      semanticLabel: l10n.commonBack,
+                      onPressed: () => Navigator.of(context).maybePop(),
+                    ),
+                  ],
+                ),
+              ),
+              onShare: (context, ids) => BoardActions.shareMany(
+                context,
+                SelectionActions.picked(library.boards, ids),
+              ),
+              onDelete: (context, ids) => SelectionActions.delete(
+                context,
+                SelectionActions.picked(library.boards, ids),
               ),
             ),
             Expanded(
@@ -99,7 +117,23 @@ class BoardsScreen extends StatelessWidget {
                       AppStaggerIn(
                         key: ValueKey(board.id),
                         index: i,
-                        child: _BoardCard(board: board),
+                        child: AppSwipeToDelete(
+                          enabled: !SelectionHost.of(context).active,
+                          key: ValueKey('swipe-${board.id}'),
+                          label: l10n.boardDelete,
+                          confirm: () => AppSwipeToDelete.confirmSheet(
+                            context,
+                            title: l10n.boardDelete,
+                            body: l10n.sheetDeleteBody(board.title),
+                            cancelLabel: l10n.commonCancel,
+                          ),
+                          onDelete: () => deleteWithUndo(context, board),
+                          child: SelectableRow(
+                            id: board.id,
+                            label: board.title,
+                            child: _BoardCard(board: board),
+                          ),
+                        ),
                       ),
                 ],
               ),
@@ -155,41 +189,21 @@ class _BoardCard extends StatelessWidget {
     }
   }
 
-  Future<void> _delete(BuildContext context) async {
+  static Future<bool> confirmDelete(BuildContext context, Issue board) {
     final l10n = AppLocalizations.of(context);
-    final library = AppScope.read(context);
-    final confirmed = await AppSheet.show<bool>(
+    return AppSwipeToDelete.confirmSheet(
       context,
       title: l10n.boardDelete,
-      builder: (sheetContext) => Text(
-        l10n.deleteIssueBody(board.title),
-        style: sheetContext.text.body.copyWith(
-          color: sheetContext.colors.textSecondary,
-        ),
-      ),
-      footer: Builder(
-        builder: (sheetContext) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AppButton.destructive(
-              label: l10n.boardDelete,
-              icon: AppIcons.trash,
-              fullWidth: true,
-              onPressed: () => Navigator.of(sheetContext).pop(true),
-            ),
-            AppButton.tertiary(
-              label: l10n.commonCancel,
-              fullWidth: true,
-              onPressed: () => Navigator.of(sheetContext).pop(false),
-            ),
-          ],
-        ),
-      ),
+      body: l10n.sheetDeleteBody(board.title),
+      cancelLabel: l10n.commonCancel,
     );
-    if (confirmed == true) {
-      await library.delete(board.id);
-      AppHaptics.success();
-    }
+  }
+
+  Future<void> _delete(BuildContext context) async {
+    final library = AppScope.read(context);
+    if (!await confirmDelete(context, board)) return;
+    await library.delete(board.id);
+    AppHaptics.success();
   }
 
   @override

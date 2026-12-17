@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../app/app_scope.dart';
+import '../../app/undo_bar.dart';
 import '../../core/data/issue_library.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
@@ -479,28 +480,22 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
     setState(() => _selected = null);
     AppHaptics.success();
     // Geri al: yalnızca bu öğe ve içeriği geri konur, arada yapılanlar korunur.
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.stickerRemoved),
-          action: SnackBarAction(
-            label: l10n.stickerUndo,
-            onPressed: () => _updatePage(
-              index,
-              (p) => p.copyWith(
-                stickers: [...p.stickers, sticker],
-                photos: {...p.photos, ...removed.photos},
-                texts: {...p.texts, ...removed.texts},
-                toggles: {...p.toggles, ...removed.toggles},
-                textColors: {...p.textColors, ...removed.textColors},
-                stampStyles: {...p.stampStyles, ...removed.stampStyles},
-                boothStyles: {...p.boothStyles, ...removed.boothStyles},
-              ),
-            ),
-          ),
+    UndoBar.show(
+      context,
+      message: l10n.stickerRemoved,
+      onUndo: () => _updatePage(
+        index,
+        (p) => p.copyWith(
+          stickers: [...p.stickers, sticker],
+          photos: {...p.photos, ...removed.photos},
+          texts: {...p.texts, ...removed.texts},
+          toggles: {...p.toggles, ...removed.toggles},
+          textColors: {...p.textColors, ...removed.textColors},
+          stampStyles: {...p.stampStyles, ...removed.stampStyles},
+          boothStyles: {...p.boothStyles, ...removed.boothStyles},
         ),
-      );
+      ),
+    );
   }
 
   /// Tek parmak taşır, iki parmak döndürür. Öğenin dışında başlayan tek parmak

@@ -102,6 +102,9 @@ class AppMotion {
       reduceMotion ? Duration.zero : springSnappyCurve.duration;
 
   /// Ekrana giren her şey.
+  /// Geri alma çubuğunun ekranda kaldığı süre (Reduce Motion'dan bağımsız).
+  static const Duration undoVisible = Duration(seconds: 4);
+
   static const Cubic enter = Cubic(0.16, 1, 0.3, 1);
 
   /// Ekrandan çıkan her şey.

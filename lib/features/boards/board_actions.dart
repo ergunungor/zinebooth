@@ -56,6 +56,47 @@ abstract final class BoardActions {
     }
   }
 
+  /// Seçilen sayfalar, her biri kendi boyutunda PNG, tek paylaşımda.
+  static Future<void> shareMany(
+    BuildContext context,
+    List<Issue> boards,
+  ) async {
+    if (boards.isEmpty) return;
+    if (boards.length == 1) return share(context, boards.single);
+    final l10n = AppLocalizations.of(context);
+    final library = AppScope.read(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = box == null
+        ? null
+        : box.localToGlobal(Offset.zero) & box.size;
+    AppHaptics.light();
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.socialPreparing)));
+    try {
+      final images = [
+        for (final b in boards)
+          if (layoutIssuePage(b, 0, library.catalog) case final list?)
+            await SocialPng.page(library, b, list),
+      ];
+      final files = await SocialPng.write(images, l10n.customizeBoards);
+      messenger.hideCurrentSnackBar();
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [for (final f in files) XFile(f.path, mimeType: 'image/png')],
+          sharePositionOrigin: origin,
+        ),
+      );
+    } catch (e) {
+      debugPrint('Sayfa görselleri hazırlanamadı: $e');
+      AppHaptics.error();
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.socialFailed)));
+    }
+  }
+
   /// Arka plan seçimi; seçilen arka plan hemen uygulanır.
   static Future<void> pickBackground(BuildContext context, Issue board) {
     final l10n = AppLocalizations.of(context);

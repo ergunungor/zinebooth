@@ -342,7 +342,7 @@ void main() {
       expect(library.issues.first.pages.length, 8);
       expect(library.issues.first.pages.any((p) => p.id == page2), isFalse);
 
-      await tester.tap(find.text('Geri al'));
+      await tester.tap(find.text('İptal et'));
       await tester.pumpAndSettle();
       expect(library.issues.first.pages[1].id, page2);
     },

@@ -27,6 +27,10 @@ import '../features/customize/customize_screen.dart';
 import '../features/home/home_screen.dart';
 import '../l10n/app_localizations.dart';
 import 'app_scope.dart';
+import 'undo_bar.dart';
+import '../core/design_system/components/feedback/app_undo_bar.dart';
+import '../core/design_system/foundations/app_haptics.dart';
+import '../core/design_system/tokens/app_motion.dart';
 
 /// Sekmeler (DECISIONS.md, karar 18).
 enum AppTab { home, albums, customize }
@@ -84,8 +88,12 @@ class _RootShellState extends State<RootShell> {
     unawaited(BackupFiles.listen());
   }
 
+  /// Sekme çubuğunun üstündeki geri alma çubuğu.
+  final UndoBar _undo = UndoBar();
+
   @override
   void dispose() {
+    _undo.dispose();
     _opened?.cancel();
     for (final h in _heroes.values) {
       h.dispose();
@@ -201,78 +209,137 @@ class _RootShellState extends State<RootShell> {
 
     return ShellScope(
       newAlbum: _newAlbum,
-      child: NavigatorPopHandler<Object?>(
-        onPopWithResult: (_) => _handleBack(),
-        child: Stack(
-          children: [
-            MediaQuery(
-              data: contentMedia,
-              child: IndexedStack(
-                index: _tab.index,
-                children: [
-                  for (final tab in AppTab.values)
-                    HeroControllerScope(
-                      controller: _heroes[tab]!,
-                      child: Navigator(
-                        key: _navigators[tab],
-                        onGenerateRoute: (settings) => MaterialPageRoute<void>(
-                          settings: settings,
-                          builder: (_) => _root(tab),
+      child: UndoBarScope(
+        bar: _undo,
+        child: NavigatorPopHandler<Object?>(
+          onPopWithResult: (_) => _handleBack(),
+          child: Stack(
+            children: [
+              MediaQuery(
+                data: contentMedia,
+                child: IndexedStack(
+                  index: _tab.index,
+                  children: [
+                    for (final tab in AppTab.values)
+                      HeroControllerScope(
+                        controller: _heroes[tab]!,
+                        child: Navigator(
+                          key: _navigators[tab],
+                          onGenerateRoute: (settings) =>
+                              MaterialPageRoute<void>(
+                                settings: settings,
+                                builder: (_) => _root(tab),
+                              ),
                         ),
                       ),
-                    ),
-                ],
-              ),
-            ),
-            if (library.saveError != null)
-              Positioned(
-                left: AppSpacing.screenPadding,
-                right: AppSpacing.screenPadding,
-                bottom: barTop + AppSpacing.sm,
-                child: AppBanner(
-                  message: l10n.saveFailed,
-                  actionLabel: l10n.commonRetry,
-                  onAction: library.retrySaves,
+                  ],
                 ),
               ),
-            Positioned(
-              left: AppSpacing.md,
-              right: AppSpacing.md,
-              bottom: barBottom,
-              child: AppGlassLayer(
-                child: AppGlassGroup(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: AppTabBar(
-                          selectedIndex: _tab.index,
-                          onSelected: _select,
-                          items: [
-                            AppTabItem(
-                              icon: AppIcons.home,
-                              label: l10n.tabHome,
-                            ),
-                            AppTabItem(
-                              icon: AppIcons.albums,
-                              label: l10n.tabAlbums,
-                            ),
-                            AppTabItem(
-                              icon: AppIcons.customize,
-                              label: l10n.tabCustomize,
-                            ),
-                          ],
+              if (library.saveError != null)
+                Positioned(
+                  left: AppSpacing.screenPadding,
+                  right: AppSpacing.screenPadding,
+                  bottom: barTop + AppSpacing.sm,
+                  child: AppBanner(
+                    message: l10n.saveFailed,
+                    actionLabel: l10n.commonRetry,
+                    onAction: library.retrySaves,
+                  ),
+                ),
+              Positioned(
+                left: AppSpacing.md,
+                right: AppSpacing.md,
+                bottom: barBottom,
+                child: AppGlassLayer(
+                  child: AppGlassGroup(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: AppTabBar(
+                            selectedIndex: _tab.index,
+                            onSelected: _select,
+                            items: [
+                              AppTabItem(
+                                icon: AppIcons.home,
+                                label: l10n.tabHome,
+                              ),
+                              AppTabItem(
+                                icon: AppIcons.albums,
+                                label: l10n.tabAlbums,
+                              ),
+                              AppTabItem(
+                                icon: AppIcons.customize,
+                                label: l10n.tabCustomize,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      _NewAlbumButton(onPressed: _newAlbum),
-                    ],
+                        const SizedBox(width: AppSpacing.sm),
+                        _NewAlbumButton(onPressed: _newAlbum),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+              Positioned(
+                left: AppSpacing.md,
+                right: AppSpacing.md,
+                bottom: barTop + AppSpacing.sm,
+                child: _UndoSlot(bar: _undo),
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Geri alma çubuğu: alttan kayarak ve belirerek gelir, aynı yoldan gider.
+class _UndoSlot extends StatelessWidget {
+  const _UndoSlot({required this.bar});
+
+  final UndoBar bar;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final motion = context.motion;
+    return ListenableBuilder(
+      listenable: bar,
+      builder: (context, _) {
+        final entry = bar.entry;
+        return AnimatedSwitcher(
+          duration: motion.reduceMotion ? motion.fast : motion.standard,
+          switchInCurve: AppMotion.enter,
+          switchOutCurve: AppMotion.exit,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: motion.reduceMotion
+                ? child
+                : SlideTransition(
+                    position: Tween(
+                      begin: const Offset(0, 0.4),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  ),
+          ),
+          child: entry == null
+              ? const SizedBox.shrink()
+              : AppGlassLayer(
+                  key: ObjectKey(entry),
+                  child: AppUndoBar(
+                    message: entry.message,
+                    actionLabel: l10n.undoCancel,
+                    onAction: () {
+                      AppHaptics.light();
+                      bar.undo();
+                    },
+                  ),
+                ),
+        );
+      },
     );
   }
 }

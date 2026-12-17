@@ -47,6 +47,39 @@ Future<File> exportIssuePdf({
       read: read,
     ),
   };
+  return _write(bytes, fileName);
+}
+
+/// Seçilen tabakaları sırayla tek okuma PDF'inde geçici klasöre yazar.
+Future<File> exportSheetsPdf({
+  required IssueLibrary library,
+  required List<Issue> sheets,
+  required String fileName,
+  required String creator,
+}) async {
+  final fonts = await PdfFontSet.load(rootBundle.load);
+  final store = library.store;
+  // Fotoğraf hangi tabakanınsa dosyası onun klasöründe.
+  final owner = {
+    for (final s in sheets)
+      for (final id in s.photos.keys) id: s.id,
+  };
+  final bytes = await ReadingPdf.buildMany(
+    issues: sheets,
+    title: fileName,
+    catalog: library.catalog,
+    fonts: fonts,
+    creator: creator,
+    pathOf: (p) => store.photoFile(owner[p.id]!, p).path,
+    read: (path) async {
+      final f = File(path);
+      return await f.exists() ? f.readAsBytes() : null;
+    },
+  );
+  return _write(bytes, fileName);
+}
+
+Future<File> _write(List<int> bytes, String fileName) async {
   final dir = Directory('${(await getTemporaryDirectory()).path}/pdf');
   // Önceki dışa aktarmalar silinir; geçici klasör büyümesin.
   if (await dir.exists()) await dir.delete(recursive: true);

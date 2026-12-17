@@ -5,6 +5,7 @@ import '../../core/design_system/tokens/app_motion.dart';
 import '../../core/design_system/components/motion/app_stagger_in.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
+import '../../core/design_system/components/feedback/app_swipe_to_delete.dart';
 import '../../core/design_system/components/feedback/app_sheet.dart';
 import '../../core/design_system/components/inputs/app_text_field.dart';
 import '../../core/design_system/components/selection/app_choice_chips.dart';
@@ -26,9 +27,12 @@ import '../../core/page_engine/page_content.dart';
 import '../../core/page_engine/page_layout.dart';
 import '../../core/page_engine/page_painter.dart';
 import '../../l10n/app_localizations.dart';
+import '../shared/delete_with_undo.dart';
 import '../shared/issue_page_view.dart';
 import 'stamp_sheet_screen.dart';
 import '../boards/boards_screen.dart';
+import '../shared/selection_actions.dart';
+import '../shared/selection_mode.dart';
 
 /// Özelleştir > Pul stilleri: pul tabakaları (karar 33) ve sekiz tipin önizlemesi
 /// (karar 32). Dokunulan tip yeni albüm ve tabakaların varsayılanı olur.
@@ -50,7 +54,10 @@ class StampStylesScreen extends StatelessWidget {
   };
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      SelectionHost(child: Builder(builder: _body));
+
+  Widget _body(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final library = AppScope.of(context);
     final c = context.colors;
@@ -59,16 +66,26 @@ class StampStylesScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-              child: Row(
-                children: [
-                  AppIconButton.plain(
-                    icon: AppIcons.back,
-                    semanticLabel: l10n.commonBack,
-                    onPressed: () => Navigator.of(context).maybePop(),
-                  ),
-                ],
+            SelectionHeader(
+              normal: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                child: Row(
+                  children: [
+                    AppIconButton.plain(
+                      icon: AppIcons.back,
+                      semanticLabel: l10n.commonBack,
+                      onPressed: () => Navigator.of(context).maybePop(),
+                    ),
+                  ],
+                ),
+              ),
+              onShare: (context, ids) => SelectionActions.shareSheets(
+                context,
+                SelectionActions.picked(library.sheets, ids),
+              ),
+              onDelete: (context, ids) => SelectionActions.delete(
+                context,
+                SelectionActions.picked(library.sheets, ids),
               ),
             ),
             Expanded(
@@ -139,7 +156,23 @@ class StampStylesScreen extends StatelessWidget {
                             AppStaggerIn(
                               key: ValueKey(sheet.id),
                               index: i,
-                              child: _SheetCard(sheet: sheet),
+                              child: AppSwipeToDelete(
+                                enabled: !SelectionHost.of(context).active,
+                                key: ValueKey('swipe-${sheet.id}'),
+                                label: l10n.sheetDeleteTitle,
+                                confirm: () => AppSwipeToDelete.confirmSheet(
+                                  context,
+                                  title: l10n.sheetDeleteTitle,
+                                  body: l10n.sheetDeleteBody(sheet.title),
+                                  cancelLabel: l10n.commonCancel,
+                                ),
+                                onDelete: () => deleteWithUndo(context, sheet),
+                                child: SelectableRow(
+                                  id: sheet.id,
+                                  label: sheet.title,
+                                  child: _SheetCard(sheet: sheet),
+                                ),
+                              ),
                             ),
                         const SizedBox(height: AppSpacing.lg),
                       ],

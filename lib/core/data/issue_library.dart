@@ -625,6 +625,27 @@ class IssueLibrary extends ChangeNotifier {
     return issue;
   }
 
+  /// Listeden çıkarır, diskte bırakır: kaydırarak silmede "Geri al" süresince.
+  /// Kalıcı silme sonra [delete] ile; uygulama bu arada kapanırsa kayıt geri gelir.
+  Issue? hide(String id) {
+    final issue = byId(id);
+    if (issue == null) return null;
+    _issues = [
+      for (final i in _issues)
+        if (i.id != id) i,
+    ];
+    notifyListeners();
+    return issue;
+  }
+
+  /// [hide] ile çıkarılanı listeye geri koyar.
+  void unhide(Issue issue) {
+    if (byId(issue.id) != null) return;
+    _issues = [issue, ..._issues]
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    notifyListeners();
+  }
+
   /// Dergiyi ve fotoğraflarını siler (onayı arayüz alır).
   Future<void> delete(String id) async {
     _timers.remove(id)?.cancel();

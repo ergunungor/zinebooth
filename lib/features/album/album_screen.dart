@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../app/app_scope.dart';
+import '../../app/undo_bar.dart';
 import '../../core/data/template_catalog.dart';
 import '../../core/design_system/components/buttons/app_button.dart';
 import '../../core/design_system/components/buttons/app_icon_button.dart';
@@ -552,20 +553,14 @@ class _AlbumScreenState extends State<AlbumScreen>
     final page = removed;
     if (page == null) return;
     AppHaptics.medium();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.albumPageDeleted),
-          action: SnackBarAction(
-            label: l10n.albumUndo,
-            onPressed: () {
-              if (!mounted) return;
-              _flipFor(() => library.restorePage(issue.id, index, page));
-            },
-          ),
-        ),
-      );
+    UndoBar.show(
+      context,
+      message: l10n.albumPageDeleted,
+      onUndo: () {
+        if (!mounted) return;
+        _flipFor(() => library.restorePage(issue.id, index, page));
+      },
+    );
   }
 
   Future<void> _addPage(Issue issue) async {

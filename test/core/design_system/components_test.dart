@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zine/core/design_system/components/buttons/app_button.dart';
 import 'package:zine/core/design_system/components/buttons/app_icon_button.dart';
+import 'package:zine/core/design_system/components/feedback/app_swipe_to_delete.dart';
 import 'package:zine/core/design_system/foundations/app_icons.dart';
 import 'package:zine/core/design_system/foundations/app_theme.dart';
 import 'package:zine/l10n/app_localizations.dart';
@@ -68,4 +69,43 @@ void main() {
     );
     handle.dispose();
   });
+
+  for (final accept in [true, false]) {
+    testWidgets(
+      'Kaydırarak silme: ${accept ? 'onaylanınca satır hemen kalkar' : 'vazgeçilince yerine döner'}',
+      (tester) async {
+        final items = ['a', 'b'];
+        await tester.pumpWidget(
+          _host(
+            StatefulBuilder(
+              builder: (context, setState) => ListView(
+                children: [
+                  for (final id in items)
+                    AppSwipeToDelete(
+                      key: ValueKey('swipe-$id'),
+                      label: 'Sil',
+                      confirm: () => AppSwipeToDelete.confirmSheet(
+                        context,
+                        title: 'Sil',
+                        body: 'Emin misin?',
+                        cancelLabel: 'Vazgeç',
+                      ),
+                      onDelete: () => setState(() => items.remove(id)),
+                      child: SizedBox(height: 60, child: Text('satır $id')),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.drag(find.text('satır a'), const Offset(-600, 0));
+        await tester.pumpAndSettle();
+        expect(find.text('Emin misin?'), findsOneWidget);
+        await tester.tap(find.text(accept ? 'Sil' : 'Vazgeç').last);
+        await tester.pumpAndSettle();
+        expect(find.text('satır a'), accept ? findsNothing : findsOneWidget);
+        expect(items, accept ? ['b'] : ['a', 'b']);
+      },
+    );
+  }
 }

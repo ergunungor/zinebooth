@@ -1591,6 +1591,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'1–4 karelik tek bir şerit, story ya da gönderi olarak paylaşmak için.'**
   String get boothSingleBody;
+
+  /// No description provided for @itemDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” silindi'**
+  String itemDeleted(String title);
+
+  /// No description provided for @undoCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal et'**
+  String get undoCancel;
+
+  /// No description provided for @selectionCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimi kapat'**
+  String get selectionCancel;
+
+  /// No description provided for @selectionCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} seçili'**
+  String selectionCount(int count);
+
+  /// No description provided for @selectionShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilenleri paylaş'**
+  String get selectionShare;
+
+  /// No description provided for @selectionDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilenleri sil'**
+  String get selectionDelete;
+
+  /// No description provided for @selectionStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seç'**
+  String get selectionStart;
+
+  /// No description provided for @selectionDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} öğe silindi'**
+  String selectionDeleted(int count);
+
+  /// No description provided for @selectionDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} öğeyi sil'**
+  String selectionDeleteTitle(int count);
+
+  /// No description provided for @selectionDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilen {count} öğe silinecek. Galerindeki fotoğraflar etkilenmez.'**
+  String selectionDeleteBody(int count);
+
+  /// No description provided for @sheetsPdfFileName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tabakalar'**
+  String get sheetsPdfFileName;
 }
 
 class _AppLocalizationsDelegate

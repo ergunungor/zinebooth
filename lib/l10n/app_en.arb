@@ -315,5 +315,16 @@
   "stampSingle": "Make a single stamp",
   "stampSingleBody": "One stamp, to share as a story or post.",
   "boothSingle": "Make a single strip",
-  "boothSingleBody": "One strip of 1–4 frames, to share as a story or post."
+  "boothSingleBody": "One strip of 1–4 frames, to share as a story or post.",
+  "itemDeleted": "“{title}” deleted",
+  "undoCancel": "Cancel",
+  "selectionCancel": "Exit selection",
+  "selectionCount": "{count} selected",
+  "selectionShare": "Share selected",
+  "selectionDelete": "Delete selected",
+  "selectionStart": "Select",
+  "selectionDeleted": "{count, plural, =1{1 item deleted} other{{count} items deleted}}",
+  "selectionDeleteTitle": "{count, plural, =1{Delete 1 item} other{Delete {count} items}}",
+  "selectionDeleteBody": "{count, plural, =1{The selected item will be deleted.} other{The {count} selected items will be deleted.}} Photos in your gallery aren't affected.",
+  "sheetsPdfFileName": "Sheets"
 }

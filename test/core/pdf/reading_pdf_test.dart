@@ -106,4 +106,60 @@ void main() {
     );
     expect(latin1.decode(bytes), isNot(contains('/Subtype/Image')));
   });
+
+  test(
+    'Birden çok dergi tek PDF\'te sırayla; her birinin fotoğrafı gömülü',
+    () async {
+      await setUpPageEngine();
+      final catalog = await TemplateCatalog.parse(
+        (f) => File('${TemplateCatalog.root}$f').readAsString(),
+      );
+      final fonts = await PdfFontSet.load(
+        (p) async => ByteData.sublistView(File(p).readAsBytesSync()),
+      );
+      final jpeg = Uint8List.fromList(
+        File('test/fixtures/exif_lisbon.jpg').readAsBytesSync(),
+      );
+      Issue sheet(String id, String photo) => Issue(
+        id: id,
+        title: id,
+        number: 1,
+        languageCode: 'tr',
+        createdAt: DateTime.utc(2026),
+        updatedAt: DateTime.utc(2026),
+        kind: IssueKind.stampSheet,
+        photos: {
+          photo: PhotoAsset(
+            id: photo,
+            fileName: '$photo.jpg',
+            widthPx: 400,
+            heightPx: 300,
+          ),
+        },
+        pages: [
+          IssuePage(
+            id: 'p',
+            templateId: 'sheet_large',
+            photos: {'s1': PhotoFill(photoId: photo)},
+          ),
+        ],
+      );
+      final read = <String>[];
+      final bytes = await ReadingPdf.buildMany(
+        issues: [sheet('x', 'a'), sheet('y', 'b')],
+        title: 'Tabakalar',
+        catalog: catalog,
+        fonts: fonts,
+        pathOf: (p) => p.fileName,
+        read: (path) async {
+          read.add(path);
+          return jpeg;
+        },
+        creator: 'Zine',
+      );
+      final text = latin1.decode(bytes);
+      expect(RegExp(r'/Type\s*/Page\b').allMatches(text).length, 2);
+      expect(read.toSet(), {'a.jpg', 'b.jpg'});
+    },
+  );
 }

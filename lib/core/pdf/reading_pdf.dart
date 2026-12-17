@@ -22,18 +22,42 @@ abstract final class ReadingPdf {
     required Future<Uint8List?> Function(String path) read,
     required String creator,
     JpegShrinker shrink = PdfPhotos.shrinkJpeg,
+  }) => buildMany(
+    issues: [issue],
+    title: issue.title,
+    catalog: catalog,
+    fonts: fonts,
+    pathOf: pathOf,
+    read: read,
+    creator: creator,
+    shrink: shrink,
+  );
+
+  /// Birden çok derginin sayfaları sırayla tek PDF'te (ör. seçilen tabakalar). Her
+  /// dergi kendi düzeniyle dizilir; fotoğraf kimlikleri dergiler arasında benzersizdir.
+  static Future<Uint8List> buildMany({
+    required List<Issue> issues,
+    required String title,
+    required TemplateCatalog catalog,
+    required PdfFontSet fonts,
+    required String Function(PhotoAsset) pathOf,
+    required Future<Uint8List?> Function(String path) read,
+    required String creator,
+    JpegShrinker shrink = PdfPhotos.shrinkJpeg,
   }) async {
     final pages = <DrawList>[
-      for (var i = 0; i < issue.pages.length; i++)
-        ?layoutIssuePage(issue, i, catalog),
+      for (final issue in issues)
+        for (var i = 0; i < issue.pages.length; i++)
+          ?layoutIssuePage(issue, i, catalog),
     ];
+    final photos = {for (final issue in issues) ...issue.photos};
     final document = PdfDocument();
     // Belgeye eklenmesi yeter; kaydederken /Info olarak yazılır.
-    PdfInfo(document, title: issue.title, creator: creator, producer: creator);
+    PdfInfo(document, title: title, creator: creator, producer: creator);
     final images = await PdfPhotos.embed(
       document,
-      shortSides: PdfPhotos.shortSides(pages, issue.photos),
-      photos: issue.photos,
+      shortSides: PdfPhotos.shortSides(pages, photos),
+      photos: photos,
       pathOf: pathOf,
       read: read,
       shrink: shrink,
