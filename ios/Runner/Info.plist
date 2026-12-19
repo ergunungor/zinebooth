@@ -54,6 +54,8 @@
 	</dict>
 	<key>FLTEnableFlutterGPU</key>
 	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Fotoğraflarının tarih ve konum bilgisini posta damgasında kullanmak için. Fotoğraflar cihazından çıkmaz.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
